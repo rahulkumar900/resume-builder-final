@@ -465,8 +465,8 @@ export const AtsCheckerClient: React.FC = () => {
         {/* Standalone Upload & Scanner Card */}
         <div className="bg-white dark:bg-[#161614] rounded-3xl border border-slate-200 dark:border-white/[0.08] shadow-xl overflow-hidden">
           {/* Header */}
-          <div className="p-6 sm:p-8 bg-gradient-to-r from-emerald-950 via-emerald-900 to-[#100F0C] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-            <div className="space-y-1.5">
+          <div className="p-6 sm:p-8 bg-gradient-to-r from-emerald-950 via-emerald-900 to-[#100F0C] text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-1.5 max-w-xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-bold">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
                 <span>Dedicated External ATS Scanner</span>
@@ -480,41 +480,41 @@ export const AtsCheckerClient: React.FC = () => {
             </div>
 
             {/* Mode Switcher */}
-            <div className="flex items-center gap-1 bg-white/10 backdrop-blur-md p-1 rounded-xl border border-white/20 text-xs font-bold shrink-0">
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 bg-white/10 backdrop-blur-md p-1.5 rounded-xl border border-white/20 text-xs font-bold w-full sm:w-auto shrink-0">
               <button
                 onClick={() => setInputMode('upload')}
-                className={`px-3 py-2 sm:px-4 sm:py-2 rounded-lg transition-all flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer min-h-[36px] ${
+                className={`flex-1 sm:flex-initial px-3.5 py-2 rounded-lg transition-all flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer min-h-[36px] ${
                   inputMode === 'upload'
                     ? 'bg-white text-slate-900 shadow-sm'
                     : 'text-slate-200 hover:text-white'
                 }`}
               >
-                <Upload className="w-3.5 h-3.5" />
+                <Upload className="w-3.5 h-3.5 shrink-0" />
                 <span>Upload Document</span>
               </button>
 
               <button
                 onClick={() => setInputMode('paste')}
-                className={`px-3 py-2 sm:px-4 sm:py-2 rounded-lg transition-all flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer min-h-[36px] ${
+                className={`flex-1 sm:flex-initial px-3.5 py-2 rounded-lg transition-all flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer min-h-[36px] ${
                   inputMode === 'paste'
                     ? 'bg-white text-slate-900 shadow-sm'
                     : 'text-slate-200 hover:text-white'
                 }`}
               >
-                <FileCode className="w-3.5 h-3.5" />
+                <FileCode className="w-3.5 h-3.5 shrink-0" />
                 <span>Paste Text</span>
               </button>
 
               {savedResumes.length > 0 && (
                 <button
                   onClick={() => setInputMode('saved')}
-                  className={`px-3 py-2 sm:px-4 sm:py-2 rounded-lg transition-all flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer min-h-[36px] ${
+                  className={`flex-1 sm:flex-initial px-3.5 py-2 rounded-lg transition-all flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer min-h-[36px] ${
                     inputMode === 'saved'
                       ? 'bg-white text-slate-900 shadow-sm'
                       : 'text-slate-200 hover:text-white'
                   }`}
                 >
-                  <FileCheck className="w-3.5 h-3.5" />
+                  <FileCheck className="w-3.5 h-3.5 shrink-0" />
                   <span>Saved ({savedResumes.length})</span>
                 </button>
               )}

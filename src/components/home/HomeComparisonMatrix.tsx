@@ -24,7 +24,7 @@ const MATRIX_ROWS = [
   },
   {
     feature: 'ATS Diagnostic Engine',
-    us: '5-Pillar Score with Workday / Taleo Rules',
+    us: '30-Point Semantic Rules & Header Audit',
     competitors: 'Basic Keyword Matcher Behind Paywall',
     usCheck: true,
   },
@@ -35,8 +35,8 @@ const MATRIX_ROWS = [
     usCheck: true,
   },
   {
-    feature: 'Data Privacy & Cloud Sync',
-    us: 'Instant Local Drafts + Cloud Encryption',
+    feature: 'Data Privacy & Local Storage',
+    us: 'Browser Local Storage + Encrypted Cloud',
     competitors: 'Forced Email Lock-in Before Preview',
     usCheck: true,
   },
@@ -54,7 +54,7 @@ export function HomeComparisonMatrix() {
           Why Job Seekers Switch to Our Free Resume Builder<span className="text-emerald-700 dark:text-emerald-400">.</span>
         </h2>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-xl mx-auto font-sans leading-relaxed">
-          No surprise subscriptions when you click download. The modern online resume builder engineered for career impact and 98%+ ATS pass rates.
+          No surprise subscriptions when you click download. An online resume builder engineered for ATS readability and ₹0 paywalls.
         </p>
       </div>
 
@@ -63,7 +63,7 @@ export function HomeComparisonMatrix() {
         {MATRIX_ROWS.map((row, idx) => (
           <div
             key={idx}
-            className="p-4 rounded-2xl border border-border bg-white/95 dark:bg-[#161614] shadow-sm space-y-2.5"
+            className="p-4 rounded-2xl border border-border bg-card shadow-sm space-y-2.5"
           >
             <div className="text-xs font-mono uppercase tracking-wider font-bold text-slate-900 dark:text-white">
               {row.feature}
@@ -101,11 +101,11 @@ export function HomeComparisonMatrix() {
       </div>
 
       {/* Desktop / Tablet Full Table (Visible on sm and up) */}
-      <div className="hidden sm:block overflow-hidden rounded-3xl border border-border bg-white/90 dark:bg-[#161614] shadow-xl backdrop-blur-xs">
+      <div className="hidden sm:block overflow-hidden rounded-3xl border border-border bg-card shadow-xl backdrop-blur-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs sm:text-sm">
             <thead>
-              <tr className="border-b border-border bg-black/[0.02] dark:bg-white/[0.02]">
+              <tr className="border-b border-border bg-slate-50 dark:bg-white/[0.02]">
                 <th className="py-4 px-6 font-mono text-xs uppercase tracking-wider text-slate-500 font-semibold">
                   Feature / Capability
                 </th>
@@ -117,9 +117,9 @@ export function HomeComparisonMatrix() {
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-black/[0.05] dark:divide-white/[0.05]">
+            <tbody className="divide-y divide-border">
               {MATRIX_ROWS.map((row, idx) => (
-                <tr key={idx} className="hover:bg-black/[0.01] dark:hover:bg-white/[0.02] transition-colors">
+                <tr key={idx} className="hover:bg-slate-50/50 dark:hover:bg-white/[0.01] transition-colors">
                   <td className="py-4 px-6 font-medium text-slate-900 dark:text-white">
                     {row.feature}
                   </td>

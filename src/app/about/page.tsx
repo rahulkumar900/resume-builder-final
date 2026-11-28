@@ -9,26 +9,21 @@ import {
   ShieldCheck,
   Target,
   FileText,
-  CheckCircle2,
   ArrowRight,
-  Zap,
   Users,
-  Award,
-  Layers,
-  HeartHandshake,
-  Mail,
   Lock,
   Globe2,
+  Mail,
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'About Us & Mission',
+  title: 'About Us & Mission | ResumeBabu',
   description:
     'Learn about ResumeBabu. We are on a mission to democratize job interview access with ATS-engineered resumes and free vector PDF downloads.',
   openGraph: {
     title: 'About Us & Mission | ResumeBabu',
     description:
-      'Democratizing job interview access with ATS-engineered resumes, responsible AI, and 100% free vector PDF downloads.',
+      'Democratizing career opportunities with ATS precision, verifiable engineering standards, and 100% free vector PDF downloads.',
     type: 'website',
     url: 'https://resumebabu.com/about',
     images: [
@@ -45,7 +40,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'About Us & Mission | ResumeBabu',
     description:
-      'Democratizing job interview access with ATS-engineered resumes, responsible AI, and 100% free vector PDF downloads.',
+      'Democratizing career opportunities with ATS precision, verifiable engineering standards, and 100% free vector PDF downloads.',
     images: ['https://resumebabu.com/og-image.png'],
   },
   alternates: {
@@ -54,21 +49,51 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  const breadcrumbJsonLd = {
+  const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
+    '@graph': [
       {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: 'https://resumebabu.com',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://resumebabu.com',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'About',
+            item: 'https://resumebabu.com/about',
+          },
+        ],
       },
       {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'About',
-        item: 'https://resumebabu.com/about',
+        '@type': 'AboutPage',
+        name: 'About Us & Mission | ResumeBabu',
+        url: 'https://resumebabu.com/about',
+        mainEntity: {
+          '@type': 'Organization',
+          name: 'ResumeBabu Technologies',
+          url: 'https://resumebabu.com',
+          founder: {
+            '@type': 'Person',
+            name: 'Rahul Kumar',
+            jobTitle: 'Founder & Engineering Lead',
+          },
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: 'Bengaluru',
+            addressRegion: 'Karnataka',
+            addressCountry: 'IN',
+          },
+          contactPoint: {
+            '@type': 'ContactPoint',
+            email: 'support@resumebabu.com',
+            contactType: 'customer support',
+          },
+        },
       },
     ],
   };
@@ -77,7 +102,7 @@ export default function AboutPage() {
     <div className="min-h-screen bg-background text-slate-900 dark:text-slate-100 flex flex-col font-sans pt-16 transition-colors duration-300 selection:bg-emerald-500 selection:text-white">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Navbar />
 
@@ -96,23 +121,23 @@ export default function AboutPage() {
               <span className="italic font-serif text-emerald-700 dark:text-emerald-400 font-medium">ATS precision</span>.
             </h1>
             <p className="mt-6 text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto font-normal leading-relaxed">
-              We started ResumeBabu with a simple belief: qualified job seekers should never get rejected simply because of broken formatting, opaque ATS bots, or paywalls holding PDFs hostage.
+              We started ResumeBabu with a simple belief: qualified job seekers should never lose out on interviews because of broken PDF formatting, unsearchable resume layouts, or paywalls holding their files hostage.
             </p>
 
             {/* Key Metric Stats Strip */}
             <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center">
               <div className="bg-card/90 backdrop-blur-xs p-6 rounded-2xl border border-border shadow-xs space-y-1">
-                <div className="font-serif text-3xl sm:text-4xl font-bold text-emerald-700 dark:text-emerald-400">{SITE_STATS.resumesCreated}</div>
-                <div className="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300">Resumes Crafted</div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400">By candidates worldwide</div>
+                <div className="font-serif text-3xl sm:text-4xl font-bold text-emerald-700 dark:text-emerald-400">30-Point</div>
+                <div className="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300">ATS Parser Audit</div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400">Checks hierarchy, fonts &amp; tags</div>
               </div>
               <div className="bg-card/90 backdrop-blur-xs p-6 rounded-2xl border border-border shadow-xs space-y-1">
-                <div className="font-serif text-3xl sm:text-4xl font-bold text-emerald-600 dark:text-emerald-400">{SITE_STATS.atsCompatibilityScore}</div>
+                <div className="font-serif text-3xl sm:text-4xl font-bold text-emerald-600 dark:text-emerald-400">95%+</div>
                 <div className="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300">ATS Compliance</div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400">Tested across major scanners</div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400">Tested across major parsers</div>
               </div>
               <div className="bg-card/90 backdrop-blur-xs p-6 rounded-2xl border border-border shadow-xs space-y-1">
-                <div className="font-serif text-3xl sm:text-4xl font-bold text-emerald-700 dark:text-emerald-400">{SITE_STATS.templatesCount}</div>
+                <div className="font-serif text-3xl sm:text-4xl font-bold text-emerald-700 dark:text-emerald-400">50+</div>
                 <div className="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300">Recruiter Layouts</div>
                 <div className="text-[11px] text-slate-500 dark:text-slate-400">From FAANG to campus TPO</div>
               </div>
@@ -136,7 +161,7 @@ export default function AboutPage() {
                 Why most resumes fail before reaching a human recruiter<span className="text-rose-600 dark:text-rose-400">.</span>
               </h2>
               <p className="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-                Every month, millions of applicants apply to jobs online. Over 75% of those resumes are filtered out automatically by Applicant Tracking Systems (ATS) like Workday, Taleo, Greenhouse, Lever, and Naukri.
+                Every month, millions of applicants apply to jobs online. When recruiters search their Applicant Tracking Systems (ATS) like Workday, Taleo, Greenhouse, Lever, and Naukri, poorly structured resumes fail to parse cleanly—causing qualified candidates to get buried in search results.
               </p>
             </div>
 
@@ -144,7 +169,7 @@ export default function AboutPage() {
               <div className="p-6 rounded-2xl bg-[#F8F7F3] dark:bg-[#161512] border border-border space-y-2">
                 <div className="font-bold text-slate-900 dark:text-white text-base">Broken Graphic Columns</div>
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Design tools like Canva generate image-based or complex floating divs that ATS parsers read scrambled or out of chronological order.
+                  Design tools like Canva often export flattened graphics or complex floating layers that ATS parsers read scrambled or out of chronological order.
                 </p>
               </div>
               <div className="p-6 rounded-2xl bg-[#F8F7F3] dark:bg-[#161512] border border-border space-y-2">
@@ -181,7 +206,7 @@ export default function AboutPage() {
               </div>
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">1. ATS Engineering First</h3>
               <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                Every template in our library is rigorously benchmarked against the parsing algorithms of major enterprise ATS software. Our semantic single- and dual-column layouts ensure 100% text readability.
+                Every template in our library is benchmarked against the text-extraction engines used by major enterprise ATS software. Our semantic single- and dual-column layouts ensure 100% selectable, accurately ordered text.
               </p>
             </div>
 
@@ -201,7 +226,7 @@ export default function AboutPage() {
               </div>
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">3. 100% Free Vector PDF Downloads</h3>
               <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                We believe basic access to a professional resume is a right, not a luxury. Create, edit, and download crisp, watermark-free vector PDFs without ever entering a credit card.
+                We believe basic access to a professional resume is a right, not a luxury. Create, edit, and download crisp, 1200 DPI watermark-free vector PDFs without ever entering a credit card.
               </p>
             </div>
 
@@ -211,7 +236,7 @@ export default function AboutPage() {
               </div>
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">4. Tailored for Every Career Stage</h3>
               <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                From Indian campus placement rules (TPO cell compliance, 10th/12th/CGPA tables) to Wall Street Ivy League standards and Silicon Valley tech formats, we support candidates at all milestones.
+                From Indian campus placement rules (TPO cell compliance, 10th/12th/CGPA tables) to Wall Street finance standards and Silicon Valley tech formats, we support candidates at every milestone.
               </p>
             </div>
           </div>
@@ -234,7 +259,7 @@ export default function AboutPage() {
                 </div>
                 <h4 className="font-bold text-slate-900 dark:text-white text-base">Your Data Stays Yours</h4>
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Drafts are saved locally in your browser storage. If you sign in, cloud sync is secured with Supabase row-level security. We never sell candidate data or train public models on your resume.
+                  Drafts are saved locally in your browser storage by default. If you choose to sign in, cloud sync is protected with Supabase row-level security. We never sell candidate data or train public models on your resume.
                 </p>
                 <Link href="/privacy" className="inline-flex text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">
                   Read our full Privacy Policy &rarr;
@@ -247,10 +272,10 @@ export default function AboutPage() {
                 </div>
                 <h4 className="font-bold text-slate-900 dark:text-white text-base">Editorial &amp; Engineering Team</h4>
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Engineered by modern software practitioners and technical recruiters across India and globally who experienced broken hiring funnels first-hand.
+                  Built in Bengaluru, India by Rahul Kumar and the ResumeBabu engineering team, software practitioners and hiring reviewers who experienced broken applicant funnels first-hand.
                 </p>
                 <Link href="/blog" className="inline-flex text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">
-                  Explore our career research &rarr;
+                  Explore our career guides &rarr;
                 </Link>
               </div>
 
@@ -260,14 +285,14 @@ export default function AboutPage() {
                 </div>
                 <h4 className="font-bold text-slate-900 dark:text-white text-base">Open Contact &amp; Support</h4>
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Questions, feedback, or need help with a custom template? Reach our dedicated support team anytime at{' '}
+                  Questions, feedback, or need help with a custom template? Reach our support team anytime at{' '}
                   <a href="mailto:support@resumebabu.com" className="font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">
                     support@resumebabu.com
                   </a>
                   .
                 </p>
                 <div className="text-xs text-slate-500 dark:text-slate-400 pt-1">
-                  Average response time: &lt; 24 hours
+                  (Average response time: under 24 hours)
                 </div>
               </div>
             </div>
@@ -280,7 +305,7 @@ export default function AboutPage() {
               Ready to create a resume that gets you hired<span className="text-emerald-700 dark:text-emerald-400">?</span>
             </h2>
             <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed">
-              Join tens of thousands of software engineers, analysts, college freshers, and professionals who have built winning resumes with us.
+              Built for software engineers, analysts, college freshers, and professionals who want a clean, recruiter-ready resume without hidden fees.
             </p>
             <div className="flex justify-center">
               <Link
