@@ -34,7 +34,7 @@ export function AtsSampleReportShowcase() {
             Senior Full-Stack Engineer Resume Audit
           </h3>
           <p className="text-xs sm:text-sm text-slate-300 max-w-xl font-sans">
-            Calibrated against Workday, Greenhouse &amp; Taleo parsing rules. Target Job: Staff / Senior Engineer.
+            Checked against common Workday, Greenhouse &amp; Taleo parsing rules. Target role: Staff / Senior Engineer.
           </p>
         </div>
 

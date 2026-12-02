@@ -151,7 +151,7 @@ export const BuilderNavbar: React.FC<BuilderNavbarProps> = ({
 
   return (
     <header className={cn(
-      "h-14 bg-white dark:bg-card border-b border-slate-200/90 dark:border-border px-3 sm:px-5 flex items-center justify-between sticky top-0 z-40 shrink-0 transition-all duration-200",
+      "h-14 bg-card border-b border-border px-3 sm:px-5 flex items-center justify-between sticky top-0 z-40 shrink-0 transition-all duration-200",
       isInputFocused && "h-12"
     )}>
       {/* 1. Left: Back Button, Editable Title & Save Status */}
@@ -234,14 +234,14 @@ export const BuilderNavbar: React.FC<BuilderNavbarProps> = ({
 
       {/* 2. Center: Mode Switcher (Write vs Design vs Check) - Desktop Only */}
       {onSwitchMode && (
-        <div className="hidden lg:flex items-center p-0.5 sm:p-1 bg-slate-100/90 dark:bg-muted rounded-xl border border-slate-200/80 dark:border-border shadow-2xs gap-0.5 shrink-0">
+        <div className="hidden lg:flex items-center p-1 bg-muted rounded-full border border-border shadow-2xs gap-0.5 shrink-0">
           <button
             type="button"
             onClick={() => onSwitchMode('content')}
-            className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1 xl:py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
               editorMode === 'content'
-                ? 'bg-white dark:bg-card text-foreground shadow-xs font-bold'
-                : 'text-slate-600 dark:text-muted-foreground hover:text-foreground'
+                ? 'bg-[#0f2219] dark:bg-[#e9f2ed] text-[#f3f6f4] dark:text-[#0f2219] shadow-xs font-bold'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             <PenLine className="w-3.5 h-3.5 shrink-0" />
@@ -250,10 +250,10 @@ export const BuilderNavbar: React.FC<BuilderNavbarProps> = ({
           <button
             type="button"
             onClick={() => onSwitchMode('design')}
-            className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1 xl:py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
               editorMode === 'design'
-                ? 'bg-white dark:bg-card text-foreground shadow-xs font-bold'
-                : 'text-slate-600 dark:text-muted-foreground hover:text-foreground'
+                ? 'bg-[#0f2219] dark:bg-[#e9f2ed] text-[#f3f6f4] dark:text-[#0f2219] shadow-xs font-bold'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             <Palette className="w-3.5 h-3.5 shrink-0" />
@@ -262,16 +262,16 @@ export const BuilderNavbar: React.FC<BuilderNavbarProps> = ({
           <button
             type="button"
             onClick={() => onSwitchMode('check')}
-            className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1 xl:py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
               editorMode === 'check'
-                ? 'bg-white dark:bg-card text-foreground shadow-xs font-bold'
-                : 'text-slate-600 dark:text-muted-foreground hover:text-foreground'
+                ? 'bg-[#0f2219] dark:bg-[#e9f2ed] text-[#f3f6f4] dark:text-[#0f2219] shadow-xs font-bold'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             <CheckSquare className="w-3.5 h-3.5 shrink-0" />
             <span className="whitespace-nowrap">Check</span>
             {atsResult.suggestions.length > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-amber-200 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200 shrink-0">
+              <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-[#f2b632] text-[#0f2219] shrink-0">
                 {atsResult.suggestions.length}
               </span>
             )}
@@ -279,22 +279,22 @@ export const BuilderNavbar: React.FC<BuilderNavbarProps> = ({
           <button
             type="button"
             onClick={() => onSwitchMode('match')}
-            className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1 xl:py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
               editorMode === 'match'
-                ? 'bg-white dark:bg-card text-foreground shadow-xs font-bold'
-                : 'text-slate-600 dark:text-muted-foreground hover:text-foreground'
+                ? 'bg-[#0f2219] dark:bg-[#e9f2ed] text-[#f3f6f4] dark:text-[#0f2219] shadow-xs font-bold'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
-            <Target className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <Target className="w-3.5 h-3.5 shrink-0" />
             <span className="whitespace-nowrap"><span className="hidden xl:inline">JD </span>Match</span>
             {jdMatchRate !== null ? (
               <span
                 className={cn(
                   'px-1.5 py-0.2 rounded-full text-[10px] font-bold shrink-0',
                   jdMatchRate >= 75
-                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                    ? 'bg-secondary text-accent-foreground'
                     : jdMatchRate >= 50
-                    ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+                    ? 'bg-[#f2b632] text-[#0f2219]'
                     : 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
                 )}
               >
@@ -329,16 +329,16 @@ export const BuilderNavbar: React.FC<BuilderNavbarProps> = ({
             variant="outline"
             size="sm"
             onClick={onShare}
-            className="hidden xl:inline-flex items-center gap-1.5 text-xs font-semibold h-8 px-2.5 border-slate-200 dark:border-border text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-accent cursor-pointer shrink-0 whitespace-nowrap"
+            className="hidden xl:inline-flex items-center gap-1.5 text-xs font-semibold h-8 px-3 rounded-full border-border text-foreground hover:bg-secondary cursor-pointer shrink-0 whitespace-nowrap"
           >
-            <Share2 className="w-3.5 h-3.5 text-slate-500 dark:text-muted-foreground shrink-0" />
+            <Share2 className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
             <span className="whitespace-nowrap">Share</span>
           </Button>
         )}
 
         {/* Unified Download & Print Split Button with Dropdown */}
         <div className="inline-flex relative items-center shrink-0" ref={exportMenuRef}>
-          <div className="inline-flex items-center rounded-lg shadow-xs bg-emerald-700 hover:bg-emerald-800 transition-colors overflow-hidden shrink-0">
+          <div className="inline-flex items-center rounded-full shadow-xs bg-[#14805a] hover:bg-[#0c5c40] transition-colors overflow-hidden shrink-0">
             {/* Primary Action: Download PDF */}
             <button
               type="button"
@@ -347,7 +347,7 @@ export const BuilderNavbar: React.FC<BuilderNavbarProps> = ({
                 onDownloadPdf();
               }}
               disabled={isDownloading}
-              className="inline-flex items-center gap-1.5 text-white font-medium text-xs h-8 px-2.5 sm:px-3 transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 text-white font-semibold text-xs h-8 px-3 sm:px-3.5 transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0"
               title="Download PDF"
             >
               {isDownloading ? (
@@ -369,7 +369,7 @@ export const BuilderNavbar: React.FC<BuilderNavbarProps> = ({
               type="button"
               onClick={() => setExportMenuOpen(!exportMenuOpen)}
               disabled={isDownloading}
-              className="inline-flex items-center justify-center text-white h-8 px-2 border-l border-emerald-600 hover:bg-emerald-800 active:bg-emerald-900 transition-colors cursor-pointer shrink-0"
+              className="inline-flex items-center justify-center text-white h-8 px-2.5 border-l border-white/20 hover:bg-[#0c5c40] transition-colors cursor-pointer shrink-0"
               title="More export options"
             >
               <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-150 shrink-0 ${exportMenuOpen ? 'rotate-180' : ''}`} />

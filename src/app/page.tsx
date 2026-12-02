@@ -4,17 +4,17 @@ import { TechStudioLanding } from '@/components/home/TechStudioLanding';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Free Resume Builder & ATS Checker | ResumeBabu',
+    absolute: 'Resume Builder with ATS Checker & 50 Templates | ResumeBabu',
   },
   description:
-    'Build an ATS-friendly resume free: pick a single or dual-column template, tailor it to target job keywords, and export a 1200 DPI vector PDF. Zero watermarks, zero paywalls.',
+    'Online resume builder with 50 ATS-friendly resume templates, a live ATS score and job description keyword match. Download your resume as PDF or Word.',
   alternates: {
     canonical: 'https://resumebabu.com',
   },
   openGraph: {
-    title: 'Free Resume Builder & ATS Checker | ResumeBabu',
+    title: 'ResumeBabu – Online resume builder with a live ATS check',
     description:
-      'Build an ATS-friendly resume free: pick a single or dual-column template, tailor it to target job keywords, and export a 1200 DPI vector PDF. Zero watermarks, zero paywalls.',
+      'Online resume builder with 50 ATS-friendly templates, a live ATS score and job description match.',
     url: 'https://resumebabu.com',
     siteName: 'ResumeBabu',
     locale: 'en_US',
@@ -24,16 +24,16 @@ export const metadata: Metadata = {
         url: 'https://resumebabu.com/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Free Resume Builder & ATS Checker - ResumeBabu',
+        alt: 'Resume Builder with ATS Checker & 50 Templates - ResumeBabu',
         type: 'image/png',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free Resume Builder & ATS Checker | ResumeBabu',
+    title: 'Resume Builder with ATS Checker & 50 Templates | ResumeBabu',
     description:
-      'Build an ATS-friendly resume free: pick a single or dual-column template, tailor it to target job keywords, and export a 1200 DPI vector PDF. Zero watermarks, zero paywalls.',
+      'Online resume builder with 50 ATS-friendly templates, a live ATS score and job description match.',
     images: ['https://resumebabu.com/og-image.png'],
   },
 };

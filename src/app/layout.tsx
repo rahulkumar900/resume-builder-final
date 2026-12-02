@@ -15,6 +15,8 @@ import {
   Outfit,
   Plus_Jakarta_Sans,
   Source_Serif_4,
+  Bricolage_Grotesque,
+  Figtree,
 } from 'next/font/google';
 import './globals.css';
 import { AppProviders } from '@/components/providers/AppProviders';
@@ -113,6 +115,20 @@ const sourceSerif4 = Source_Serif_4({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-source-serif',
+});
+
+const bricolage = Bricolage_Grotesque({
+  weight: ['500', '700', '800'],
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-bricolage',
+});
+
+const figtree = Figtree({
+  weight: ['400', '500', '600', '700', '800'],
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-figtree',
 });
 
 export const metadata: Metadata = {
@@ -281,7 +297,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`h-full antialiased ${inter.variable} ${roboto.variable} ${sourcesans.variable} ${poppins.variable} ${montserrat.variable} ${lato.variable} ${raleway.variable} ${rubik.variable} ${opensans.variable} ${garamond.variable} ${playfair.variable} ${outfit.variable} ${jakarta.variable} ${sourceSerif4.variable}`}
+      className={`h-full antialiased ${inter.variable} ${roboto.variable} ${sourcesans.variable} ${poppins.variable} ${montserrat.variable} ${lato.variable} ${raleway.variable} ${rubik.variable} ${opensans.variable} ${garamond.variable} ${playfair.variable} ${outfit.variable} ${jakarta.variable} ${sourceSerif4.variable} ${bricolage.variable} ${figtree.variable}`}
     >
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />

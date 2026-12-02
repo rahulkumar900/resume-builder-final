@@ -153,7 +153,7 @@ export default async function ResumeExampleDetailPage({ params }: PageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col font-sans text-slate-900 dark:text-slate-100 pt-16 transition-colors duration-300">
+    <div className="min-h-screen bg-background flex flex-col font-sans text-foreground pt-16 transition-colors duration-300">
       {/* Google Rich Snippet Structured Data */}
       <script
         type="application/ld+json"

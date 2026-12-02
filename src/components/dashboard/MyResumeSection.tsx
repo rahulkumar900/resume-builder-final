@@ -105,13 +105,13 @@ export const MyResumeSection: React.FC<MyResumeSectionProps> = ({
   };
 
   return (
-    <section className="mb-12">
+    <section>
       {/* Sub Header, Search & Filter Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 border-b border-slate-200/80 pb-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 border-b border-border pb-4">
         {/* Left: Section Title & Tabs */}
         <div className="flex flex-wrap items-center gap-4 sm:gap-6">
           <div className="flex items-center gap-2.5">
-            <h2 className="text-lg font-black text-slate-900 dark:text-white tracking-tight">
+            <h2 className="text-xl font-extrabold text-foreground tracking-tight">
               My Resumes
             </h2>
             {onRefreshCloud && (
@@ -119,42 +119,42 @@ export const MyResumeSection: React.FC<MyResumeSectionProps> = ({
                 type="button"
                 onClick={onRefreshCloud}
                 disabled={isSyncingCloud}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium text-slate-500 hover:text-emerald-700 dark:text-slate-400 dark:hover:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 border border-slate-200/60 dark:border-white/[0.08] transition-all cursor-pointer disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium text-muted-foreground hover:text-accent-foreground hover:bg-secondary border border-border transition-all cursor-pointer disabled:opacity-60"
                 title="Sync and refresh resumes from database"
               >
-                <RefreshCw className={cn("w-3.5 h-3.5", isSyncingCloud && "animate-spin text-emerald-600")} />
+                <RefreshCw className={cn("w-3.5 h-3.5", isSyncingCloud && "animate-spin text-ring")} />
                 <span className="hidden sm:inline">{isSyncingCloud ? 'Syncing...' : 'Sync Cloud'}</span>
               </button>
             )}
           </div>
 
-          <div className="flex items-center gap-1.5 p-1 bg-secondary rounded-xl border border-black/[0.05] dark:border-white/[0.05]">
+          <div className="flex items-center gap-1.5 p-1 bg-card rounded-full border border-border">
             <button
               onClick={() => setActiveTab('all')}
-              className={`px-3 py-1 rounded-lg text-xs font-semibold font-mono transition-all cursor-pointer ${
+              className={`px-3.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === 'all'
-                  ? 'bg-emerald-700 text-white shadow-2xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-[#14805a] text-white shadow-2xs'
+                  : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               All ({resumes.length})
             </button>
             <button
               onClick={() => setActiveTab('draft')}
-              className={`px-3 py-1 rounded-lg text-xs font-semibold font-mono transition-all cursor-pointer ${
+              className={`px-3.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === 'draft'
-                  ? 'bg-emerald-700 text-white shadow-2xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-[#14805a] text-white shadow-2xs'
+                  : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               Drafts ({draftCount})
             </button>
             <button
               onClick={() => setActiveTab('completed')}
-              className={`px-3 py-1 rounded-lg text-xs font-semibold font-mono transition-all cursor-pointer ${
+              className={`px-3.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === 'completed'
-                  ? 'bg-emerald-700 text-white shadow-2xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-[#14805a] text-white shadow-2xs'
+                  : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               Completed ({completedCount})
@@ -165,13 +165,13 @@ export const MyResumeSection: React.FC<MyResumeSectionProps> = ({
         {/* Right: Real Search Bar */}
         {resumes.length > 0 && (
           <div className="relative w-full md:w-64">
-            <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <input
               type="text"
               placeholder="Search resumes by title or role..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 bg-white dark:bg-[#161614] border border-slate-200 dark:border-white/[0.08] rounded-xl text-xs text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all shadow-2xs"
+              className="w-full pl-9 pr-4 py-2 bg-card border border-border rounded-full text-xs text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/25 focus:border-ring transition-all shadow-2xs"
             />
           </div>
         )}
@@ -180,7 +180,7 @@ export const MyResumeSection: React.FC<MyResumeSectionProps> = ({
       {/* Grid of Resumes */}
       {filteredResumes.length === 0 ? (
         isSyncingCloud && resumes.length === 0 ? (
-          <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
             {[1, 2, 3, 4, 5].map((n) => (
               <div
                 key={n}
@@ -202,11 +202,11 @@ export const MyResumeSection: React.FC<MyResumeSectionProps> = ({
             <div className="w-14 h-14 rounded-2xl bg-emerald-100/80 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-center text-emerald-700 dark:text-emerald-400 mb-4 shadow-xs">
               <FileText className="w-7 h-7 stroke-[1.75]" />
             </div>
-            <h3 className="font-serif text-xl font-bold text-slate-900 dark:text-white mb-1.5">
-              No resumes created yet
+            <h3 className="font-serif text-xl font-bold text-foreground mb-1.5">
+              You don&apos;t have any resumes yet
             </h3>
-            <p className="text-xs text-slate-600 dark:text-slate-400 max-w-md mx-auto mb-6 leading-relaxed">
-              Start building your first job-winning resume with real-time ATS scoring, section AI assistants, and pixel-exact A4 exports.
+            <p className="text-[15px] text-muted-foreground max-w-md mx-auto mb-6 leading-relaxed">
+              Create your first resume from scratch or upload an existing one. Check your ATS score as you write and download as PDF or Word.
             </p>
             <div className="flex flex-col sm:flex-row items-center gap-3">
               <button
@@ -233,7 +233,7 @@ export const MyResumeSection: React.FC<MyResumeSectionProps> = ({
           </div>
         )
       ) : (
-        <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
           {filteredResumes.map((resume) => {
             const atsScore = atsScores.get(resume.id) ?? 0;
             const badge = getAtsBadge(atsScore);
@@ -245,7 +245,7 @@ export const MyResumeSection: React.FC<MyResumeSectionProps> = ({
               <div
                 key={resume.id}
                 className={cn(
-                  "group bg-white dark:bg-[#161614] rounded-2xl border border-slate-200/80 dark:border-white/[0.08] shadow-2xs hover:shadow-md hover:border-emerald-500 dark:hover:border-emerald-500/50 transition-all flex flex-col relative cursor-pointer h-[340px]",
+                  "group bg-card rounded-2xl border border-border shadow-2xs hover:shadow-md hover:border-ring/60 transition-all flex flex-col relative cursor-pointer h-[340px]",
                   isMenuOpen ? "z-30 overflow-visible" : "overflow-hidden"
                 )}
                 onClick={() => router.push(`/builder/${encodeURIComponent(resume.id)}`)}

@@ -555,15 +555,15 @@ function CreateResumeFlow() {
   ];
 
   return (
-    <div className="min-h-screen bg-background flex flex-col font-sans text-slate-900 dark:text-slate-100 transition-colors duration-300">
+    <div className="min-h-screen bg-background flex flex-col font-sans text-foreground transition-colors duration-300">
       {/* Top Header */}
-      <header className="w-full bg-[#F8F7F3]/95 dark:bg-[#100F0C]/95 backdrop-blur-md border-b border-border sticky top-0 z-30 shadow-2xs">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <header className="w-full bg-background/90 backdrop-blur-md border-b border-border sticky top-0 z-30">
+        <div className="max-w-[1160px] mx-auto px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={handleBack}
-              className="p-2 rounded-full hover:bg-black/[0.04] dark:hover:bg-white/[0.06] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors flex items-center gap-1.5 text-xs font-semibold cursor-pointer"
+              className="px-3 py-1.5 rounded-full hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1.5 text-sm font-semibold cursor-pointer"
               title="Back"
               aria-label="Back"
             >
@@ -574,49 +574,57 @@ function CreateResumeFlow() {
 
           {/* Stepper Progress */}
           {extractedReview ? (
-            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100/80 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-mono font-semibold">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+            <div className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary border border-ring/25 text-accent-foreground text-xs font-semibold">
+              <Sparkles className="w-3.5 h-3.5" />
               <span>Reviewing Extracted Resume</span>
             </div>
           ) : (
-            <div className="flex items-center gap-2 sm:gap-4 text-xs font-mono font-semibold overflow-x-auto">
+            <div className="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm font-semibold overflow-x-auto no-scrollbar">
               {stepTitles.map((title, index) => {
                 const num = index + 1;
                 const isActive = step === num;
                 const isPast = step > num;
                 return (
-                  <div key={num} className="flex items-center gap-2 sm:gap-4">
+                  <div key={num} className="flex items-center gap-2 sm:gap-3">
                     <button
                       onClick={() => setStep(num)}
-                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all whitespace-nowrap cursor-pointer ${
+                      className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full transition-all whitespace-nowrap cursor-pointer ${
                         isActive
-                          ? 'bg-emerald-700 dark:bg-emerald-600 text-white shadow-xs'
+                          ? 'bg-[#14805a] text-white shadow-xs'
                           : isPast
-                          ? 'bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-200/80'
-                          : 'bg-secondary text-slate-500 dark:text-slate-400 hover:bg-black/[0.08]'
+                          ? 'bg-secondary text-accent-foreground border border-ring/25'
+                          : 'bg-card text-muted-foreground border border-border hover:border-ring/40'
                       }`}
                     >
-                      <span className={`w-4 h-4 rounded-full text-center flex items-center justify-center text-[10px] ${isActive ? 'bg-white/20' : isPast ? 'bg-emerald-200 dark:bg-emerald-800' : 'bg-black/[0.08] dark:bg-white/[0.1] text-slate-500'}`}>
+                      <span
+                        className={`w-5 h-5 rounded-full text-center flex items-center justify-center text-xs font-bold ${
+                          isActive
+                            ? 'bg-[#f2b632] text-[#0f2219]'
+                            : isPast
+                            ? 'bg-ring/20 text-accent-foreground'
+                            : 'bg-muted text-muted-foreground'
+                        }`}
+                      >
                         {num}
                       </span>
                       <span className="hidden sm:inline">{title}</span>
-                      {isPast && <CheckCircle2 className="w-3.5 h-3.5 ml-0.5 hidden sm:inline" />}
+                      {isPast && <CheckCircle2 className="w-3.5 h-3.5 hidden sm:inline" />}
                     </button>
-                    {num < 4 && <div className="w-4 sm:w-8 h-0.5 bg-black/[0.08] dark:bg-white/[0.08] shrink-0"></div>}
+                    {num < 4 && <div className="w-4 sm:w-7 h-0.5 bg-border shrink-0" />}
                   </div>
                 );
               })}
             </div>
           )}
 
-          <div className="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 hidden md:block">
+          <div className="text-sm font-semibold text-muted-foreground hidden md:block">
             {extractedReview ? 'Review Mode' : `Step ${step} of 4`}
           </div>
         </div>
       </header>
 
       {/* Main Flow Content */}
-      <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-10 flex flex-col justify-center">
+      <main className="flex-1 max-w-[1160px] w-full mx-auto px-6 py-10 flex flex-col justify-center">
         {hasPendingJd && !extractedReview && (
           <div className="max-w-2xl mx-auto w-full mb-6 p-4 rounded-2xl bg-gradient-to-r from-emerald-100/60 to-emerald-50/40 dark:from-emerald-950/40 dark:to-emerald-900/20 border border-emerald-300/60 dark:border-emerald-800/40 flex items-center justify-between gap-3 text-xs shadow-2xs">
             <div className="flex items-center gap-2.5">
@@ -991,37 +999,38 @@ function CreateResumeFlow() {
           <>
             {step === 2 && (
               <div className="max-w-2xl mx-auto w-full space-y-8 animate-in fade-in slide-in-from-right-4 duration-300">
-                <div className="text-center space-y-2">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold border border-emerald-200 dark:border-emerald-800">
+                <div className="text-center space-y-3">
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-secondary text-accent-foreground text-xs font-semibold border border-ring/25">
                     <Briefcase className="w-3.5 h-3.5" />
                     Career Target
                   </span>
-                  <h1 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
-                    What job role are you applying for?
+                  <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
+                    What job role are you{' '}
+                    <mark className="mark-gold">applying for?</mark>
                   </h1>
-              <p className="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
-                We'll use this to tailor your suggested skills, summary, and recommend the best templates.
+              <p className="text-base text-muted-foreground max-w-md mx-auto">
+                We&apos;ll use this to tailor your suggested skills, summary, and recommend the best templates.
               </p>
             </div>
 
-            <div className="bg-white dark:bg-[#161614] p-6 rounded-2xl border border-slate-200/80 dark:border-white/[0.08] shadow-xs space-y-5">
+            <div className="bg-card p-6 sm:p-7 rounded-3xl border border-border shadow-xs space-y-5">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2">
                   Target Job Title
                 </label>
                 <JobTitleAutocomplete
                   value={targetRole}
                   onChange={setTargetRole}
                   placeholder="e.g. Senior Frontend Engineer"
-                  icon={<Briefcase className="w-4 h-4 text-slate-400" />}
+                  icon={<Briefcase className="w-4 h-4 text-muted-foreground" />}
                   autoFocus
-                  className="py-2.5 bg-slate-50/50 dark:bg-[#100F0C] border-slate-200 dark:border-white/[0.08] rounded-xl text-sm font-semibold text-slate-900 dark:text-white"
+                  className="py-3 bg-background border-border rounded-xl text-sm font-semibold text-foreground"
                   onKeyDown={(e) => e.key === 'Enter' && targetRole && handleNext()}
                 />
               </div>
 
               <div>
-                <span className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider block mb-2">
+                <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider block mb-2.5">
                   Popular Roles
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -1030,10 +1039,10 @@ function CreateResumeFlow() {
                       key={role}
                       type="button"
                       onClick={() => setTargetRole(role)}
-                      className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all cursor-pointer ${
+                      className={`text-sm px-4 py-1.5 rounded-full font-medium transition-all cursor-pointer ${
                         targetRole === role
-                          ? 'bg-emerald-700 text-white font-bold shadow-xs'
-                          : 'bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-white/[0.1]'
+                          ? 'bg-[#14805a] text-white font-semibold shadow-xs'
+                          : 'bg-muted text-foreground hover:bg-secondary'
                       }`}
                     >
                       {role}
@@ -1173,15 +1182,16 @@ function CreateResumeFlow() {
 
         {step === 3 && (
           <div className="max-w-2xl mx-auto w-full space-y-8 animate-in fade-in slide-in-from-right-4 duration-300">
-            <div className="text-center space-y-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold border border-emerald-200 dark:border-emerald-800">
+            <div className="text-center space-y-3">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-secondary text-accent-foreground text-xs font-semibold border border-ring/25">
                 <TrendingUp className="w-3.5 h-3.5" />
                 Background
               </span>
-              <h1 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
-                What is your experience level?
+              <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
+                What is your{' '}
+                <mark className="mark-gold">experience level?</mark>
               </h1>
-              <p className="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+              <p className="text-base text-muted-foreground max-w-md mx-auto">
                 This helps us structure your resume sections. For example, freshers should highlight projects and education first.
               </p>
             </div>
@@ -1195,31 +1205,31 @@ function CreateResumeFlow() {
                     <div
                       key={lvl.id}
                       onClick={() => setExperienceLevel(lvl.id as any)}
-                      className={`p-5 rounded-2xl border-2 cursor-pointer transition-all flex flex-col justify-between ${
+                      className={`p-6 rounded-2xl border-2 cursor-pointer transition-all flex flex-col justify-between ${
                         isSelected
-                          ? 'bg-emerald-50/40 dark:bg-emerald-950/20 border-emerald-600 shadow-md'
-                          : 'bg-white dark:bg-[#161614] border-slate-200 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/[0.15]'
+                          ? 'bg-secondary/50 border-ring shadow-md'
+                          : 'bg-card border-border hover:border-ring/40'
                       }`}
                     >
                       <div className="flex items-start justify-between mb-3">
                         <div className="flex items-center gap-3">
                           <div
-                            className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                              isSelected ? 'bg-emerald-700 text-white shadow-sm' : 'bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400'
+                            className={`w-10 h-10 rounded-full flex items-center justify-center ${
+                              isSelected ? 'bg-[#14805a] text-white shadow-sm' : 'bg-muted text-muted-foreground'
                             }`}
                           >
                             <Icon className="w-5 h-5" />
                           </div>
                           <div>
-                            <div className="text-sm font-bold text-slate-900 dark:text-white">{lvl.label}</div>
-                            <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">{lvl.years}</span>
+                            <div className="text-base font-bold text-foreground">{lvl.label}</div>
+                            <span className="text-xs font-semibold text-accent-foreground">{lvl.years}</span>
                           </div>
                         </div>
-                        <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${isSelected ? 'border-emerald-700 bg-emerald-700' : 'border-slate-300 dark:border-white/20'}`}>
+                        <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${isSelected ? 'border-[#14805a] bg-[#14805a]' : 'border-border'}`}>
                           {isSelected && <Check className="w-3.5 h-3.5 text-white" />}
                         </div>
                       </div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{lvl.desc}</p>
+                      <p className="text-[15px] text-muted-foreground leading-relaxed">{lvl.desc}</p>
                     </div>
                   );
                 })}
@@ -1254,15 +1264,16 @@ function CreateResumeFlow() {
 
         {step === 1 && (
           <div className="max-w-2xl mx-auto w-full space-y-8 animate-in fade-in slide-in-from-right-4 duration-300">
-             <div className="text-center space-y-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold border border-emerald-200 dark:border-emerald-800">
+             <div className="text-center space-y-3">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-secondary text-accent-foreground text-xs font-semibold border border-ring/25">
                 <FileText className="w-3.5 h-3.5" />
                 Creation Method
               </span>
-              <h1 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
-                How would you like to start?
+              <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
+                How would you like to{' '}
+                <mark className="mark-gold">start?</mark>
               </h1>
-              <p className="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+              <p className="text-base text-muted-foreground max-w-md mx-auto">
                 We can pre-fill your resume with AI suggestions or import an existing document.
               </p>
             </div>
@@ -1272,25 +1283,25 @@ function CreateResumeFlow() {
                 onClick={() => setCreationMethod('new')}
                 className={`p-6 rounded-2xl border-2 cursor-pointer transition-all flex items-center gap-4 ${
                   creationMethod === 'new'
-                    ? 'bg-emerald-50/40 dark:bg-emerald-950/20 border-emerald-600 shadow-md'
-                    : 'bg-white dark:bg-[#161614] border-slate-200 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/[0.15]'
+                    ? 'bg-secondary/50 border-ring shadow-md'
+                    : 'bg-card border-border hover:border-ring/40'
                 }`}
               >
-                <div className={`w-12 h-12 shrink-0 rounded-full flex items-center justify-center ${creationMethod === 'new' ? 'bg-emerald-700 text-white' : 'bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400'}`}>
+                <div className={`w-12 h-12 shrink-0 rounded-full flex items-center justify-center ${creationMethod === 'new' ? 'bg-[#14805a] text-white' : 'bg-muted text-muted-foreground'}`}>
                   <Sparkles className="w-6 h-6" />
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-sm font-bold text-slate-900 dark:text-white">Create New Resume</span>
-                    <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300">
+                    <span className="text-base font-bold text-foreground">Create New Resume</span>
+                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-secondary text-accent-foreground border border-ring/25">
                       Recommended
                     </span>
                   </div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                  <p className="text-[15px] text-muted-foreground leading-relaxed">
                     Start with a fresh clean resume tailored for your target role. Add your details with on-demand AI assistance and instant ATS scoring.
                   </p>
                 </div>
-                <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${creationMethod === 'new' ? 'border-emerald-700 bg-emerald-700' : 'border-slate-300 dark:border-white/20'}`}>
+                <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 ${creationMethod === 'new' ? 'border-[#14805a] bg-[#14805a]' : 'border-border'}`}>
                   {creationMethod === 'new' && <Check className="w-3.5 h-3.5 text-white" />}
                 </div>
               </div>
@@ -1299,23 +1310,23 @@ function CreateResumeFlow() {
                 onClick={() => setCreationMethod('upload')}
                 className={`p-6 rounded-2xl border-2 cursor-pointer transition-all flex flex-col gap-4 ${
                   creationMethod === 'upload'
-                    ? 'bg-emerald-50/40 dark:bg-emerald-950/20 border-emerald-600 shadow-md'
-                    : 'bg-white dark:bg-[#161614] border-slate-200 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/[0.15]'
+                    ? 'bg-secondary/50 border-ring shadow-md'
+                    : 'bg-card border-border hover:border-ring/40'
                 }`}
               >
                 <div className="flex items-center gap-4">
-                  <div className={`w-12 h-12 shrink-0 rounded-full flex items-center justify-center ${creationMethod === 'upload' ? 'bg-emerald-700 text-white' : 'bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400'}`}>
+                  <div className={`w-12 h-12 shrink-0 rounded-full flex items-center justify-center ${creationMethod === 'upload' ? 'bg-[#14805a] text-white' : 'bg-muted text-muted-foreground'}`}>
                     <FileText className="w-6 h-6" />
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="text-sm font-bold text-slate-900 dark:text-white">Upload Existing Resume</span>
+                      <span className="text-base font-bold text-foreground">Upload Existing Resume</span>
                     </div>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                      Paste your old resume text below (PDF upload coming soon) and we will instantly build a new resume.
+                    <p className="text-[15px] text-muted-foreground leading-relaxed">
+                      Upload a PDF/DOCX or paste your old resume text below and we will instantly build a new resume.
                     </p>
                   </div>
-                  <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${creationMethod === 'upload' ? 'border-emerald-700 bg-emerald-700' : 'border-slate-300 dark:border-white/20'}`}>
+                  <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 ${creationMethod === 'upload' ? 'border-[#14805a] bg-[#14805a]' : 'border-border'}`}>
                     {creationMethod === 'upload' && <Check className="w-3.5 h-3.5 text-white" />}
                   </div>
                 </div>
@@ -1387,58 +1398,59 @@ function CreateResumeFlow() {
         )}
 
         {step === 4 && (
-          <div className="max-w-6xl mx-auto w-full space-y-6 animate-in fade-in slide-in-from-right-4 duration-300">
-            <div className="text-center space-y-2 mb-8">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold border border-emerald-200 dark:border-emerald-800">
+          <div className="w-full space-y-6 animate-in fade-in slide-in-from-right-4 duration-300">
+            <div className="text-center space-y-3 mb-8">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-secondary text-accent-foreground text-xs font-semibold border border-ring/25">
                 <Layers className="w-3.5 h-3.5" />
                 Template
               </span>
-              <h1 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
-                Choose your template
+              <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
+                Choose your{' '}
+                <mark className="mark-gold">template</mark>
               </h1>
-              <p className="text-sm text-slate-500 dark:text-slate-400 max-w-lg mx-auto">
-                We've recommended templates that perform best for {targetRole || 'your role'}.
+              <p className="text-base text-muted-foreground max-w-lg mx-auto">
+                We&apos;ve recommended templates that perform best for {targetRole || 'your role'}.
               </p>
             </div>
 
             {/* Template Filters */}
-            <div className="flex items-center justify-center gap-2 pb-4">
+            <div className="flex flex-wrap items-center justify-center gap-2 pb-4">
               <button
                 onClick={() => setCategoryFilter('recommended')}
-                className={`text-xs px-3 py-1.5 rounded-full font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                className={`text-sm px-4 py-2 rounded-full font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
                   categoryFilter === 'recommended'
-                    ? 'bg-emerald-800 dark:bg-emerald-600 text-white'
-                    : 'bg-white dark:bg-[#161614] border border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.04]'
+                    ? 'bg-[#14805a] text-white shadow-xs'
+                    : 'bg-card border border-border text-muted-foreground hover:text-foreground'
                 }`}
               >
                 <Star className="w-3.5 h-3.5" /> Recommended
               </button>
               <button
                 onClick={() => setCategoryFilter('all')}
-                className={`text-xs px-3 py-1.5 rounded-full font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                className={`text-sm px-4 py-2 rounded-full font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
                   categoryFilter === 'all'
-                    ? 'bg-emerald-800 dark:bg-emerald-600 text-white'
-                    : 'bg-white dark:bg-[#161614] border border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.04]'
+                    ? 'bg-[#14805a] text-white shadow-xs'
+                    : 'bg-card border border-border text-muted-foreground hover:text-foreground'
                 }`}
               >
                 All Templates
               </button>
               <button
                 onClick={() => setCategoryFilter('ats')}
-                className={`text-xs px-3 py-1.5 rounded-full font-bold transition-all ${
+                className={`text-sm px-4 py-2 rounded-full font-semibold transition-all cursor-pointer ${
                   categoryFilter === 'ats'
-                    ? 'bg-slate-900 text-white'
-                    : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
+                    ? 'bg-[#14805a] text-white shadow-xs'
+                    : 'bg-card border border-border text-muted-foreground hover:text-foreground'
                 }`}
               >
                 ATS-Friendly
               </button>
               <button
                 onClick={() => setCategoryFilter('creative')}
-                className={`text-xs px-3 py-1.5 rounded-full font-bold transition-all ${
+                className={`text-sm px-4 py-2 rounded-full font-semibold transition-all cursor-pointer ${
                   categoryFilter === 'creative'
-                    ? 'bg-slate-900 text-white'
-                    : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
+                    ? 'bg-[#14805a] text-white shadow-xs'
+                    : 'bg-card border border-border text-muted-foreground hover:text-foreground'
                 }`}
               >
                 Creative
@@ -1473,13 +1485,13 @@ function CreateResumeFlow() {
     {/* Floating Navigation Footer */}
     {!extractedReview && (
       <>
-        <div className="fixed bottom-0 left-0 right-0 p-4 bg-white/90 dark:bg-[#100F0C]/90 backdrop-blur-md border-t border-slate-200 dark:border-white/10 flex justify-center z-40">
-          <div className="max-w-4xl w-full flex items-center justify-between">
+        <div className="fixed bottom-0 left-0 right-0 p-4 bg-background/90 backdrop-blur-md border-t border-border flex justify-center z-40">
+          <div className="max-w-[1160px] px-2 w-full flex items-center justify-between">
             <button
               onClick={handleBack}
               disabled={step === 1}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition-all ${
-                step === 1 ? 'opacity-0 pointer-events-none' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10'
+              className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-sm transition-all cursor-pointer ${
+                step === 1 ? 'opacity-0 pointer-events-none' : 'text-foreground bg-card border border-border hover:bg-secondary'
               }`}
             >
               <ArrowLeft className="w-4 h-4" /> Back
@@ -1489,7 +1501,7 @@ function CreateResumeFlow() {
               <button
                 onClick={handleNext}
                 disabled={step === 2 && !targetRole.trim()}
-                className="flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-sm text-white bg-emerald-700 hover:bg-emerald-800 shadow-sm transition-all disabled:opacity-50"
+                className="flex items-center gap-2 px-7 py-3 rounded-full font-semibold text-sm text-white bg-[#14805a] hover:bg-[#0c5c40] shadow-sm transition-all disabled:opacity-50 cursor-pointer"
               >
                 Continue <ArrowRight className="w-4 h-4" />
               </button>
@@ -1497,7 +1509,7 @@ function CreateResumeFlow() {
               <button
                 onClick={() => handleFinishAndCreate(selectedTemplate, selectedColor)}
                 disabled={isCreating}
-                className="flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-sm text-white bg-emerald-700 hover:bg-emerald-800 shadow-md transition-all disabled:opacity-50 cursor-pointer"
+                className="flex items-center gap-2 px-7 py-3 rounded-full font-semibold text-sm text-white bg-[#14805a] hover:bg-[#0c5c40] shadow-md transition-all disabled:opacity-50 cursor-pointer"
               >
                 {isCreating ? (
                   <>

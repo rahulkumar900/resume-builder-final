@@ -6,25 +6,27 @@
 @layer base {
   :root,
   [data-theme="emerald"] {
-    --background: #F8F7F3;
-    --foreground: #0f172a;
+    --background: #f3f6f4;
+    --foreground: #0f2219;
     --card: #ffffff;
-    --card-foreground: #0f172a;
+    --card-foreground: #0f2219;
     --popover: #ffffff;
-    --popover-foreground: #0f172a;
-    --primary: #047857;
+    --popover-foreground: #0f2219;
+    --primary: #14805a;
     --primary-foreground: #ffffff;
-    --secondary: rgba(0, 0, 0, 0.04);
-    --secondary-foreground: #1e293b;
-    --muted: #f1f0eb;
-    --muted-foreground: #475569;
-    --accent: rgba(4, 120, 87, 0.08);
-    --accent-foreground: #047857;
+    --secondary: #dcf4e8;
+    --secondary-foreground: #0f2219;
+    --muted: #e6ede9;
+    --muted-foreground: #51655a;
+    --accent: #dcf4e8;
+    --accent-foreground: #0f7050;
     --destructive: #dc2626;
     --destructive-foreground: #ffffff;
-    --border: rgba(0, 0, 0, 0.06);
-    --input: rgba(0, 0, 0, 0.08);
-    --ring: #047857;
+    --border: #d8e2dc;
+    --input: #d8e2dc;
+    --ring: #0f7050;
+    --gold: #f2b632;
+    --mint: #dcf4e8;
     --radius: 0.75rem;
     --font-merriweather: 'Merriweather', Georgia, Cambria, serif;
     --font-dm-serif: 'DM Serif Display', Georgia, serif;
@@ -35,25 +37,26 @@
 
   .dark,
   .dark[data-theme="emerald"] {
-    --background: #100F0C;
-    --foreground: #ffffff;
-    --card: #141310;
-    --card-foreground: #ffffff;
-    --popover: #141310;
-    --popover-foreground: #ffffff;
-    --primary: #059669;
+    --background: #0b1511;
+    --foreground: #e9f2ed;
+    --card: #12201a;
+    --card-foreground: #e9f2ed;
+    --popover: #12201a;
+    --popover-foreground: #e9f2ed;
+    --primary: #14805a;
     --primary-foreground: #ffffff;
-    --secondary: rgba(255, 255, 255, 0.06);
-    --secondary-foreground: #f1f5f9;
-    --muted: #1c1a16;
-    --muted-foreground: #94a3b8;
-    --accent: rgba(5, 150, 105, 0.15);
-    --accent-foreground: #34d399;
+    --secondary: #163226;
+    --secondary-foreground: #e9f2ed;
+    --muted: #163226;
+    --muted-foreground: #9bb1a5;
+    --accent: #163226;
+    --accent-foreground: #3ddc97;
     --destructive: #ef4444;
     --destructive-foreground: #ffffff;
-    --border: rgba(255, 255, 255, 0.08);
-    --input: rgba(255, 255, 255, 0.1);
-    --ring: #059669;
+    --border: #243830;
+    --input: #243830;
+    --ring: #3ddc97;
+    --mint: #163226;
   }
 
   /* Zinc Theme Preset */
@@ -80,16 +83,16 @@
     --ring: hsl(263.4 70% 50.4%);
   }
 
-  /* Emerald Theme Preset */
+  /* Emerald Theme Preset (Matches Landing Design System) */
   [data-theme="emerald"] {
-    --primary: hsl(142.1 76.2% 36.3%);
-    --primary-foreground: hsl(355.7 100% 97.3%);
-    --ring: hsl(142.1 76.2% 36.3%);
+    --primary: #14805a;
+    --primary-foreground: #ffffff;
+    --ring: #0f7050;
   }
   .dark[data-theme="emerald"] {
-    --primary: hsl(142.1 70.6% 45.3%);
-    --primary-foreground: hsl(144.9 80.4% 10%);
-    --ring: hsl(142.4 71.8% 29.2%);
+    --primary: #14805a;
+    --primary-foreground: #ffffff;
+    --ring: #3ddc97;
   }
 
   /* Rose Theme Preset */
@@ -146,8 +149,24 @@
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-figtree), Figtree, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-bricolage), "Bricolage Grotesque", var(--font-figtree), Figtree, system-ui, sans-serif;
+}
+
+.mark-gold {
+  background: linear-gradient(transparent 66%, rgba(242, 182, 50, 0.8) 66%, rgba(242, 182, 50, 0.8) 94%, transparent 94%);
+  color: inherit;
+  padding: 0 0.08em;
+}
+
+.dark .mark-gold {
+  background: linear-gradient(transparent 72%, rgba(242, 182, 50, 0.5) 72%, rgba(242, 182, 50, 0.5) 94%, transparent 94%);
 }
 
 .font-inter {
@@ -252,11 +271,11 @@ body {
 }
 
 .font-serif {
-  font-family: var(--font-fraunces), var(--font-playfair), var(--font-merriweather), var(--font-garamond), Georgia, Cambria, serif;
+  font-family: var(--font-bricolage), "Bricolage Grotesque", var(--font-fraunces), var(--font-playfair), Georgia, Cambria, serif;
 }
 
 .font-sans {
-  font-family: var(--font-inter), var(--font-jakarta), var(--font-outfit), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-figtree), Figtree, var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 /* Resume document font inheritance guarantee:
@@ -267,6 +286,15 @@ body {
   font-family: var(--resume-font, var(--font-inter), sans-serif);
 }
 
+#a4-resume-document h1,
+#a4-resume-document h2,
+#a4-resume-document h3,
+.a4-page-sheet h1,
+.a4-page-sheet h2,
+.a4-page-sheet h3,
+[data-ghost-measurer="true"] h1,
+[data-ghost-measurer="true"] h2,
+[data-ghost-measurer="true"] h3,
 #a4-resume-document .font-sans,
 .a4-page-sheet .font-sans,
 [data-ghost-measurer="true"] .font-sans {

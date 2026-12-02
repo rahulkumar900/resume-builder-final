@@ -116,35 +116,35 @@ export default function AboutPage() {
               <Sparkles className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
               <span>Our Purpose &amp; Story</span>
             </div>
-            <h1 className="font-serif text-4xl sm:text-6xl xl:text-7xl font-normal tracking-tight text-slate-900 dark:text-white leading-[1.08] max-w-4xl mx-auto">
-              Democratizing career opportunities with{' '}
-              <span className="italic font-serif text-emerald-700 dark:text-emerald-400 font-medium">ATS precision</span>.
+            <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-foreground leading-[1.08] max-w-4xl mx-auto">
+              A free resume builder with{' '}
+              <mark className="mark-gold">no paywalls</mark> at download.
             </h1>
-            <p className="mt-6 text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto font-normal leading-relaxed">
-              We started ResumeBabu with a simple belief: qualified job seekers should never lose out on interviews because of broken PDF formatting, unsearchable resume layouts, or paywalls holding their files hostage.
+            <p className="mt-6 text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto font-normal leading-relaxed">
+              We built ResumeBabu for one simple reason: job seekers shouldn&apos;t spend an hour writing their resume only to hit a subscription wall when they click Download.
             </p>
 
             {/* Key Metric Stats Strip */}
             <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center">
-              <div className="bg-card/90 backdrop-blur-xs p-6 rounded-2xl border border-border shadow-xs space-y-1">
-                <div className="font-serif text-3xl sm:text-4xl font-bold text-emerald-700 dark:text-emerald-400">30-Point</div>
-                <div className="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300">ATS Parser Audit</div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400">Checks hierarchy, fonts &amp; tags</div>
+              <div className="bg-card p-6 rounded-2xl border border-border border-t-[3px] border-t-[#f2b632] shadow-xs space-y-1">
+                <div className="text-3xl sm:text-4xl font-extrabold text-accent-foreground">30-Point</div>
+                <div className="text-sm font-semibold text-foreground">ATS Check</div>
+                <div className="text-xs text-muted-foreground">Checks layout, headings &amp; keywords</div>
               </div>
-              <div className="bg-card/90 backdrop-blur-xs p-6 rounded-2xl border border-border shadow-xs space-y-1">
-                <div className="font-serif text-3xl sm:text-4xl font-bold text-emerald-600 dark:text-emerald-400">95%+</div>
-                <div className="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300">ATS Compliance</div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400">Tested across major parsers</div>
+              <div className="bg-card p-6 rounded-2xl border border-border border-t-[3px] border-t-[#f2b632] shadow-xs space-y-1">
+                <div className="text-3xl sm:text-4xl font-extrabold text-accent-foreground">95%+</div>
+                <div className="text-sm font-semibold text-foreground">Parse Rate</div>
+                <div className="text-xs text-muted-foreground">Tested on major ATS tools</div>
               </div>
-              <div className="bg-card/90 backdrop-blur-xs p-6 rounded-2xl border border-border shadow-xs space-y-1">
-                <div className="font-serif text-3xl sm:text-4xl font-bold text-emerald-700 dark:text-emerald-400">50+</div>
-                <div className="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300">Recruiter Layouts</div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400">From FAANG to campus TPO</div>
+              <div className="bg-card p-6 rounded-2xl border border-border border-t-[3px] border-t-[#f2b632] shadow-xs space-y-1">
+                <div className="text-3xl sm:text-4xl font-extrabold text-accent-foreground">50+</div>
+                <div className="text-sm font-semibold text-foreground">Templates</div>
+                <div className="text-xs text-muted-foreground">Single-column, two-column &amp; creative</div>
               </div>
-              <div className="bg-card/90 backdrop-blur-xs p-6 rounded-2xl border border-border shadow-xs space-y-1">
-                <div className="font-serif text-3xl sm:text-4xl font-bold text-emerald-700 dark:text-emerald-400">₹0</div>
-                <div className="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300">Ransom Paywalls</div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400">Vector PDF exports are free</div>
+              <div className="bg-card p-6 rounded-2xl border border-border border-t-[3px] border-t-[#f2b632] shadow-xs space-y-1">
+                <div className="text-3xl sm:text-4xl font-extrabold text-accent-foreground">₹0</div>
+                <div className="text-sm font-semibold text-foreground">Download Fees</div>
+                <div className="text-xs text-muted-foreground">PDF &amp; Word exports are free</div>
               </div>
             </div>
           </div>

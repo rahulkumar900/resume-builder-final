@@ -55,7 +55,7 @@ export const BlogIndexClient: React.FC<BlogIndexClientProps> = ({ posts }) => {
   const regularPosts = filteredPosts.filter((p) => p.slug !== featuredPost.slug || selectedCategory !== 'All' || searchQuery !== '');
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div className="max-w-[1160px] mx-auto px-6 py-12">
       {/* Category Pills & Search Bar */}
       <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-10">
         {/* Category filters */}
@@ -66,10 +66,10 @@ export const BlogIndexClient: React.FC<BlogIndexClientProps> = ({ posts }) => {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+                className={`px-4 py-2 rounded-full text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? 'bg-emerald-700 text-white shadow-xs'
-                    : 'bg-white dark:bg-[#161614] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1f1e1a] border border-border'
+                    ? 'bg-[#14805a] text-white shadow-xs'
+                    : 'bg-card text-foreground hover:border-ring border border-border'
                 }`}
               >
                 {cat}
@@ -80,13 +80,13 @@ export const BlogIndexClient: React.FC<BlogIndexClientProps> = ({ posts }) => {
 
         {/* Search input */}
         <div className="relative w-full md:w-72">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder="Search articles & keywords..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 text-xs bg-white dark:bg-[#161614] border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent text-slate-800 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500"
+            className="w-full pl-10 pr-4 py-2 text-sm bg-card border border-border rounded-full focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent text-foreground placeholder:text-muted-foreground"
           />
         </div>
       </div>
@@ -143,18 +143,18 @@ export const BlogIndexClient: React.FC<BlogIndexClientProps> = ({ posts }) => {
               </div>
 
               {/* Stat card on right */}
-              <div className="lg:col-span-4 bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 text-white p-6 sm:p-8 rounded-2xl space-y-4 border border-white/10 shadow-lg">
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 font-mono uppercase tracking-wider">
-                  <Award className="w-4 h-4 text-emerald-400" />
-                  <span>Ivy League Standards</span>
+              <div className="lg:col-span-4 bg-[#0c5c40] text-white p-6 sm:p-8 rounded-2xl space-y-4 border border-white/10 shadow-lg">
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#f2b632] uppercase tracking-wider">
+                  <Award className="w-4 h-4 text-[#f2b632]" />
+                  <span>Career Center Guide</span>
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-white">Harvard FAS Framework</div>
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  Grounded in Harvard FAS Mignone Center for Career Success guidelines: &quot;Express, don&apos;t impress&quot;, action verbs first, zero personal pronouns, and calibrated vector ATS formatting.
+                <div className="text-2xl sm:text-3xl font-extrabold text-white">Harvard Resume Rules</div>
+                <p className="text-xs text-white/85 leading-relaxed">
+                  Based on Harvard FAS Mignone Center for Career Success guidelines: clear action verbs, no personal pronouns, and clean single-column formatting that recruiters and scanners can read fast.
                 </p>
                 <Link
                   href={`/blog/${featuredPost.slug}`}
-                  className="block w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl text-center transition shadow-xs"
+                  className="block w-full py-2.5 px-4 bg-[#f2b632] hover:bg-[#ffc94d] text-[#0f2219] text-xs font-semibold rounded-full text-center transition shadow-xs"
                 >
                   Read Flagship Guide
                 </Link>
@@ -302,46 +302,46 @@ export const BlogIndexClient: React.FC<BlogIndexClientProps> = ({ posts }) => {
             {(selectedCategory === 'All' && !searchQuery ? regularPosts : filteredPosts).map((post) => (
               <article
                 key={post.slug}
-                className="bg-white dark:bg-[#161614] rounded-2xl border border-border p-6 shadow-xs hover:shadow-md hover:border-emerald-500 dark:hover:border-emerald-500/80 transition-all flex flex-col justify-between group"
+                className="bg-card rounded-2xl border border-border p-6 shadow-xs hover:shadow-md hover:border-ring/60 transition-all flex flex-col justify-between group"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300">
+                    <span className="text-xs font-semibold px-3 py-1 rounded-full bg-secondary text-accent-foreground">
                       {post.category}
                     </span>
-                    <span className="text-[11px] text-slate-400 dark:text-slate-400 flex items-center gap-1">
-                      <Clock className="w-3 h-3" />
+                    <span className="text-xs text-muted-foreground flex items-center gap-1">
+                      <Clock className="w-3.5 h-3.5" />
                       {post.readTime}
                     </span>
                   </div>
 
                   <Link href={`/blog/${post.slug}`} className="block">
-                    <h4 className="text-base font-bold text-slate-900 dark:text-white leading-snug group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors line-clamp-2">
+                    <h4 className="text-lg font-bold text-foreground leading-snug group-hover:text-accent-foreground transition-colors line-clamp-2">
                       {post.title}
                     </h4>
                   </Link>
 
-                  <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-3 leading-relaxed">
+                  <p className="text-[15px] text-muted-foreground line-clamp-3 leading-relaxed">
                     {post.excerpt}
                   </p>
                 </div>
 
                 <div className="pt-5 mt-5 border-t border-border flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-full bg-slate-100 dark:bg-white/[0.08] text-slate-700 dark:text-slate-300 font-bold flex items-center justify-center text-[10px]">
+                    <div className="w-7 h-7 rounded-full bg-secondary text-accent-foreground font-bold flex items-center justify-center text-xs">
                       {post.author.name.charAt(0)}
                     </div>
-                    <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">
+                    <span className="text-xs font-semibold text-foreground">
                       {post.author.name}
                     </span>
                   </div>
 
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 dark:text-emerald-400 group-hover:text-emerald-800 dark:group-hover:text-emerald-300 transition"
+                    className="inline-flex items-center gap-1 text-sm font-bold text-accent-foreground transition"
                   >
                     <span>Read</span>
-                    <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                    <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                   </Link>
                 </div>
               </article>
@@ -351,30 +351,30 @@ export const BlogIndexClient: React.FC<BlogIndexClientProps> = ({ posts }) => {
       </div>
 
       {/* Career Advice Action Banner */}
-      <div className="mt-16 bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 rounded-3xl p-8 sm:p-12 text-white shadow-xl border border-emerald-800/40">
+      <div className="mt-16 bg-[#0c5c40] rounded-3xl p-8 sm:p-12 text-white shadow-xl">
         <div className="max-w-3xl mx-auto text-center space-y-4">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/30">
-            <Award className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Harvard FAS &amp; ATS-Tested Standards</span>
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 text-[#f2b632] text-xs font-bold">
+            <Award className="w-4 h-4 text-[#f2b632]" />
+            <span>Recruiter-Tested Templates</span>
           </div>
-          <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-            Build Your Recruiter-Approved Resume in Minutes
+          <h3 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+            Put these tips into your resume
           </h3>
-          <p className="text-slate-300 text-xs sm:text-sm max-w-xl mx-auto leading-relaxed">
-            Apply these exact Harvard FAS guidelines, metric bullet formulas, and keyword optimization strategies using our free resume builder.
+          <p className="text-white/85 text-base max-w-xl mx-auto leading-relaxed">
+            Pick a clean template, write stronger bullet points, and download your resume as a PDF or Word file for free.
           </p>
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <Link
               href="/create"
-              className="px-6 py-3 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs sm:text-sm hover:bg-emerald-400 transition shadow-md"
+              className="px-7 py-3.5 rounded-full bg-[#f2b632] hover:bg-[#ffc94d] text-[#0f2219] font-semibold text-sm transition shadow-md"
             >
               Build Free Resume Now
             </Link>
             <Link
               href="/templates"
-              className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs sm:text-sm border border-white/20 transition"
+              className="px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/25 transition"
             >
-              Browse 12 Verified Templates
+              Browse 50+ Verified Templates
             </Link>
           </div>
         </div>

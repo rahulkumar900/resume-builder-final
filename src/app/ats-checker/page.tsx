@@ -153,26 +153,41 @@ export default function AtsCheckerPage() {
       {/* Primary Global Navigation */}
       <Navbar />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-20 relative">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 pointer-events-none -z-10 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(16,185,129,0.08),rgba(248,247,243,0))] dark:bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(16,185,129,0.06),rgba(16,15,12,0))]" />
+      <main className="flex-1 max-w-[1160px] w-full mx-auto px-6 py-12 sm:py-16 space-y-20 relative">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1160px] h-96 pointer-events-none -z-10 bg-[radial-gradient(closest-side,var(--mint),transparent)] opacity-80" />
 
         {/* Hero Section */}
         <section className="text-center space-y-6 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100/80 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-300 text-xs font-mono font-medium shadow-2xs mb-2">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
-            <span>2026 AI-Powered ATS Diagnostic Engine</span>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary border border-ring/25 text-accent-foreground text-xs font-semibold shadow-2xs mb-2">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Free ATS Resume Checker</span>
           </div>
 
-          <h1 className="font-serif text-4xl sm:text-6xl font-normal text-slate-900 dark:text-white tracking-tight leading-[1.08]">
-            Free ATS Resume Checker &amp; <br className="hidden sm:inline" />
-            <span className="italic font-serif text-emerald-700 dark:text-emerald-400 font-medium">
-              Live Score Optimizer.
-            </span>
+          <h1 className="text-4xl sm:text-6xl font-extrabold text-foreground tracking-tight leading-[1.08]">
+            See what the ATS sees in{' '}
+            <mark className="mark-gold">
+              your resume.
+            </mark>
           </h1>
 
-          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto font-sans">
-            Upload your resume (PDF, Word, or text) to check your score against Workday, Taleo, and Greenhouse. Update your bullet points, summary, and missing keywords directly on the page and re-check your score in real time.
+          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+            Upload your PDF or Word resume—or paste your text—to check your score against Workday, Taleo, and Greenhouse. Fix weak bullets and missing keywords right on the page.
           </p>
+
+          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-muted-foreground pt-1">
+            <li className="flex items-center gap-1.5">
+              <Check className="w-4 h-4 text-ring" />
+              <span>30-point ATS audit</span>
+            </li>
+            <li className="flex items-center gap-1.5">
+              <Check className="w-4 h-4 text-ring" />
+              <span>Live job description match</span>
+            </li>
+            <li className="flex items-center gap-1.5">
+              <Check className="w-4 h-4 text-ring" />
+              <span>100% free, no signup required</span>
+            </li>
+          </ul>
         </section>
 
         {/* Interactive Client Application */}
@@ -183,14 +198,14 @@ export default function AtsCheckerPage() {
         {/* Sample Diagnostic Report Showcase */}
         <section className="space-y-8 pt-4">
           <div className="text-center space-y-2 max-w-2xl mx-auto">
-            <span className="font-mono text-xs uppercase tracking-widest text-emerald-700 dark:text-emerald-400 font-semibold block">
-              Sample Diagnostic Report
+            <span className="text-xs uppercase tracking-widest text-accent-foreground font-bold block">
+              Sample Report
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
-              What an In-Depth ATS Report Looks Like<span className="text-emerald-700 dark:text-emerald-400">.</span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+              What your ATS report looks like
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 font-sans">
-              Our 30-point parser checks your resume across 5 critical dimensions and surfaces actionable inline fixes.
+            <p className="text-base text-muted-foreground">
+              Our 30-point check scores your resume across five areas and shows how to fix each issue.
             </p>
           </div>
 
@@ -202,81 +217,81 @@ export default function AtsCheckerPage() {
           {/* The 5 Pillars of ATS Scoring */}
           <div className="space-y-12">
             <div className="text-center space-y-3 max-w-2xl mx-auto">
-              <span className="font-mono text-xs uppercase tracking-widest text-emerald-700 dark:text-emerald-400 font-semibold block">
-                Evaluation Criteria
+              <span className="text-xs uppercase tracking-widest text-accent-foreground font-bold block">
+                How Scoring Works
               </span>
-              <h2 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white">
-                How Our ATS Diagnostic Engine Scores Your Resume<span className="text-emerald-700 dark:text-emerald-400">.</span>
+              <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground">
+                What our ATS checker looks for
               </h2>
-              <p className="text-base text-slate-600 dark:text-slate-400 font-sans">
-                Evaluation methodology calibrated against enterprise applicant tracking systems including Workday, Taleo, Greenhouse, iCIMS, and Lever.
+              <p className="text-base text-muted-foreground">
+                We test your resume against the same rules used by Workday, Taleo, Greenhouse, iCIMS, and Lever.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <div className="p-6 sm:p-7 rounded-2xl bg-card/90 backdrop-blur-xs border border-border shadow-xs space-y-3 hover:border-emerald-500/40 transition">
-                <div className="w-10 h-10 rounded-xl bg-emerald-100/80 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-300 flex items-center justify-center font-mono font-bold text-sm">
+              <div className="p-6 sm:p-7 rounded-2xl bg-card border border-border border-t-[3px] border-t-[#f2b632] shadow-xs space-y-3 hover:border-ring/50 transition">
+                <div className="w-9 h-9 rounded-full bg-[#f2b632] text-[#0f2219] flex items-center justify-center font-bold text-sm">
                   01
                 </div>
-                <h3 className="font-serif text-lg font-bold text-slate-900 dark:text-white">Keyword &amp; Skill Taxonomy Density</h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
-                  ATS parsers map your skills and job titles against targeted taxonomy dictionaries. We verify essential hard skills, frameworks, cloud platforms, and domain expertise.
+                <h3 className="text-xl font-bold text-foreground">Skills &amp; job keywords</h3>
+                <p className="text-[15px] text-muted-foreground leading-relaxed">
+                  Scanners match your skills and job titles against the posting. We check for the tools, frameworks, and core skills the role asks for.
                 </p>
               </div>
 
-              <div className="p-6 sm:p-7 rounded-2xl bg-card/90 backdrop-blur-xs border border-border shadow-xs space-y-3 hover:border-emerald-500/40 transition">
-                <div className="w-10 h-10 rounded-xl bg-emerald-100/80 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-300 flex items-center justify-center font-mono font-bold text-sm">
+              <div className="p-6 sm:p-7 rounded-2xl bg-card border border-border border-t-[3px] border-t-[#f2b632] shadow-xs space-y-3 hover:border-ring/50 transition">
+                <div className="w-9 h-9 rounded-full bg-[#f2b632] text-[#0f2219] flex items-center justify-center font-bold text-sm">
                   02
                 </div>
-                <h3 className="font-serif text-lg font-bold text-slate-900 dark:text-white">Google X-Y-Z Metric Impact</h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
-                  Top tier resumes begin with power action verbs and contain measurable impact: <em>&quot;Accomplished [X] as measured by [Y], by doing [Z]&quot;</em>. We detect numbers, percentages, and scale indicators.
+                <h3 className="text-xl font-bold text-foreground">Numbers &amp; measurable results</h3>
+                <p className="text-[15px] text-muted-foreground leading-relaxed">
+                  Strong bullets open with an action verb and show a real result: how many, how much, or how fast. We look for percentages, counts, and scale.
                 </p>
               </div>
 
-              <div className="p-6 sm:p-7 rounded-2xl bg-card/90 backdrop-blur-xs border border-border shadow-xs space-y-3 hover:border-emerald-500/40 transition">
-                <div className="w-10 h-10 rounded-xl bg-emerald-100/80 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-300 flex items-center justify-center font-mono font-bold text-sm">
+              <div className="p-6 sm:p-7 rounded-2xl bg-card border border-border border-t-[3px] border-t-[#f2b632] shadow-xs space-y-3 hover:border-ring/50 transition">
+                <div className="w-9 h-9 rounded-full bg-[#f2b632] text-[#0f2219] flex items-center justify-center font-bold text-sm">
                   03
                 </div>
-                <h3 className="font-serif text-lg font-bold text-slate-900 dark:text-white">ATS Format &amp; DOM Architecture</h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
-                  Ensures text is rendered in clean, linear vector DOM order without floating text boxes or rasterized images that cause parsers to scramble column text.
+                <h3 className="text-xl font-bold text-foreground">Clean reading order</h3>
+                <p className="text-[15px] text-muted-foreground leading-relaxed">
+                  We check that your text reads cleanly from top to bottom without floating text boxes or images that scramble columns when parsed.
                 </p>
               </div>
 
-              <div className="p-6 sm:p-7 rounded-2xl bg-card/90 backdrop-blur-xs border border-border shadow-xs space-y-3 hover:border-emerald-500/40 transition">
-                <div className="w-10 h-10 rounded-xl bg-emerald-100/80 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-300 flex items-center justify-center font-mono font-bold text-sm">
+              <div className="p-6 sm:p-7 rounded-2xl bg-card border border-border border-t-[3px] border-t-[#f2b632] shadow-xs space-y-3 hover:border-ring/50 transition">
+                <div className="w-9 h-9 rounded-full bg-[#f2b632] text-[#0f2219] flex items-center justify-center font-bold text-sm">
                   04
                 </div>
-                <h3 className="font-serif text-lg font-bold text-slate-900 dark:text-white">Duplicate &amp; Language Quality</h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
-                  Avoid sounding repetitive. Highlights overused action verbs, repeated sentences, buzzwords, and fuzzy phrase duplicates that lower recruiter impressions.
+                <h3 className="text-xl font-bold text-foreground">Clear, non-repetitive wording</h3>
+                <p className="text-[15px] text-muted-foreground leading-relaxed">
+                  Repeating the same opening verb or filler buzzword weakens your resume. We flag overused verbs and duplicate phrases.
                 </p>
               </div>
 
-              <div className="p-6 sm:p-7 rounded-2xl bg-card/90 backdrop-blur-xs border border-border shadow-xs space-y-3 hover:border-emerald-500/40 transition md:col-span-2 lg:col-span-1">
-                <div className="w-10 h-10 rounded-xl bg-emerald-100/80 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-300 flex items-center justify-center font-mono font-bold text-sm">
+              <div className="p-6 sm:p-7 rounded-2xl bg-card border border-border border-t-[3px] border-t-[#f2b632] shadow-xs space-y-3 hover:border-ring/50 transition md:col-span-2 lg:col-span-1">
+                <div className="w-9 h-9 rounded-full bg-[#f2b632] text-[#0f2219] flex items-center justify-center font-bold text-sm">
                   05
                 </div>
-                <h3 className="font-serif text-lg font-bold text-slate-900 dark:text-white">Section &amp; Contact Completeness</h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
-                  Verifies standard H2 section naming conventions and confirms the complete 4-point contact matrix: professional email, phone number, location, and verified portfolio/LinkedIn.
+                <h3 className="text-xl font-bold text-foreground">Standard headings &amp; contact info</h3>
+                <p className="text-[15px] text-muted-foreground leading-relaxed">
+                  We verify plain headings like Experience and Education, plus your email, phone number, location, and LinkedIn or portfolio link.
                 </p>
               </div>
             </div>
           </div>
 
           {/* ATS Pitfalls to Avoid */}
-          <div className="p-7 sm:p-10 bg-card/90 backdrop-blur-xs rounded-3xl space-y-8 shadow-xs border border-border">
+          <div className="p-7 sm:p-10 bg-card rounded-3xl space-y-8 shadow-xs border border-border">
             <div className="max-w-2xl space-y-3">
-              <span className="font-mono text-xs uppercase tracking-widest text-rose-600 dark:text-rose-400 font-semibold block">
-                Critical Pitfalls
+              <span className="text-xs uppercase tracking-widest text-rose-600 dark:text-rose-400 font-bold block">
+                Common Traps
               </span>
-              <h3 className="font-serif text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
-                4 Mistakes That Cause Immediate ATS Rejection<span className="text-rose-600 dark:text-rose-400">.</span>
+              <h3 className="text-2xl sm:text-4xl font-extrabold text-foreground tracking-tight">
+                4 formatting mistakes that trip up resume scanners
               </h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 font-sans leading-relaxed">
-                Ensure your resume avoids these technical traps that crash ATS parsers:
+              <p className="text-base text-muted-foreground leading-relaxed">
+                Avoid these layout issues that cause older applicant tracking systems to misread your file:
               </p>
             </div>
 
@@ -381,20 +396,19 @@ export default function AtsCheckerPage() {
           </div>
 
           {/* Bottom CTA Card */}
-          <div className="py-16 sm:py-20 px-6 sm:px-12 rounded-3xl relative overflow-hidden border border-border text-center space-y-6">
-            <div className="absolute inset-0 pointer-events-none -z-10 bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgba(16,185,129,0.08),rgba(248,247,243,0))] dark:bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgba(16,185,129,0.06),rgba(16,15,12,0))]" />
-            <h3 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Ready to Build an <span className="italic font-serif text-emerald-700 dark:text-emerald-400 font-medium">ATS-Proof Resume?</span>
+          <div className="py-16 sm:py-20 px-6 sm:px-12 rounded-3xl relative overflow-hidden bg-[#0c5c40] text-white text-center space-y-5 shadow-lg">
+            <h3 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+              Ready to build a clean, ATS-friendly resume?
             </h3>
-            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-xl mx-auto font-sans leading-relaxed">
-              Use our 100% free resume builder with pre-built ATS compliant templates, real-time diagnostic checks, and instant PDF download.
+            <p className="text-base sm:text-lg text-white/85 max-w-xl mx-auto leading-relaxed">
+              Use our free resume builder with 50 templates, live formatting checks, and instant PDF or Word download.
             </p>
             <div className="pt-2">
               <Link
                 href="/create"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-bold text-sm rounded-xl shadow-lg shadow-emerald-700/20 transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-[#f2b632] hover:bg-[#ffc94d] text-[#0f2219] font-semibold text-base rounded-full shadow-md transition-all cursor-pointer"
               >
-                <span>Create Free ATS Resume</span>
+                <span>Build my resume</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

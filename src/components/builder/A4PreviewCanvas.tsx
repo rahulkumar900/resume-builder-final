@@ -8,6 +8,10 @@ import {
   ChevronLeft,
   ChevronRight,
   Layers,
+  Maximize2,
+  Minimize2,
+  Minus,
+  Plus,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -18,6 +22,8 @@ interface A4PreviewCanvasProps {
   onFitToScreen?: () => void;
   onFormatChange?: (format: PageFormat) => void;
   isMobileCustomizing?: boolean;
+  isExpanded?: boolean;
+  onToggleExpand?: () => void;
 }
 
 export const A4PreviewCanvas: React.FC<A4PreviewCanvasProps> = ({
@@ -27,8 +33,11 @@ export const A4PreviewCanvas: React.FC<A4PreviewCanvasProps> = ({
   onFitToScreen,
   onFormatChange,
   isMobileCustomizing = false,
+  isExpanded = false,
+  onToggleExpand,
 }) => {
   const docRef = useRef<HTMLDivElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [pageCount, setPageCount] = useState<number>(1);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [viewMode, setViewMode] = useState<'single' | 'all'>('single');
@@ -68,12 +77,18 @@ export const A4PreviewCanvas: React.FC<A4PreviewCanvasProps> = ({
     setCurrentPage((prev) => Math.min(pageCount, prev + 1));
   };
 
-  // Keyboard navigation for pages
+  // Keyboard navigation for pages & Escape to exit expanded preview
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       // Avoid intercepting if user is typing in an input/textarea
       const tag = (e.target as HTMLElement)?.tagName?.toLowerCase();
       if (tag === 'input' || tag === 'textarea' || (e.target as HTMLElement)?.isContentEditable) {
+        return;
+      }
+
+      if (e.key === 'Escape' && isExpanded && onToggleExpand) {
+        e.preventDefault();
+        onToggleExpand();
         return;
       }
 
@@ -90,161 +105,224 @@ export const A4PreviewCanvas: React.FC<A4PreviewCanvasProps> = ({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [pageCount]);
+  }, [pageCount, isExpanded, onToggleExpand]);
+
+  // Ctrl/Cmd + Scroll wheel zoom support
+  useEffect(() => {
+    const container = scrollContainerRef.current;
+    if (!container || !setScale) return;
+
+    const handleWheel = (e: WheelEvent) => {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      e.preventDefault();
+      const delta = e.deltaY > 0 ? -0.05 : 0.05;
+      const next = Math.min(1.4, Math.max(0.35, parseFloat((scale + delta).toFixed(2))));
+      setScale(next);
+    };
+
+    container.addEventListener('wheel', handleWheel, { passive: false });
+    return () => container.removeEventListener('wheel', handleWheel);
+  }, [scale, setScale]);
 
   return (
-    <div className="relative w-full h-full flex flex-col items-center justify-start p-2 sm:p-6 overflow-y-auto select-none">
-      {/* Dynamic Scaled Canvas Container */}
+    <div className="relative w-full h-full flex flex-col overflow-hidden select-none">
+      {/* Studio Drafting Backdrop + Scrollable Paper Viewport */}
       <div
-        className="transition-all duration-150 flex justify-center shrink-0 my-2 sm:my-auto mb-16"
+        ref={scrollContainerRef}
+        className="w-full h-full flex-1 overflow-auto flex flex-col items-center justify-start px-3 pt-4 pb-24 sm:px-8 sm:pt-7 sm:pb-24 bg-[#e9eee9] dark:bg-[#08100d]"
         style={{
-          width: `${formatConfig.widthMm * scale}mm`,
-          height: viewMode === 'all'
-            ? `${(formatConfig.heightMm * pageCount + (pageCount - 1) * 8) * scale}mm`
-            : `${formatConfig.heightMm * scale}mm`,
-          position: 'relative',
+          backgroundImage: 'radial-gradient(circle, rgba(20, 128, 90, 0.14) 1px, transparent 1px)',
+          backgroundSize: '20px 20px',
         }}
       >
+        {/* Dynamic Scaled Canvas Container */}
         <div
+          className="transition-all duration-150 flex justify-center shrink-0 my-auto"
           style={{
-            width: `${formatConfig.widthMm}mm`,
-            transform: `scale(${scale})`,
-            transformOrigin: 'top center',
+            width: `${formatConfig.widthMm * scale}mm`,
+            height: viewMode === 'all'
+              ? `${(formatConfig.heightMm * pageCount + (pageCount - 1) * 8) * scale}mm`
+              : `${formatConfig.heightMm * scale}mm`,
+            position: 'relative',
           }}
         >
-          <ResumeRenderer
-            ref={docRef}
-            data={resume}
-            isPrint={false}
-            activePage={viewMode === 'all' ? undefined : currentPage}
-            onPageCountChange={(count) => {
-              setPageCount(count);
-              setCurrentPage((prev) => (prev > count ? count : Math.max(1, prev)));
+          <div
+            className="rounded-[2px] shadow-[0_20px_50px_-12px_rgba(15,34,25,0.22)] dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,0.7)] ring-1 ring-black/5"
+            style={{
+              width: `${formatConfig.widthMm}mm`,
+              transform: `scale(${scale})`,
+              transformOrigin: 'top center',
             }}
-          />
+          >
+            <ResumeRenderer
+              ref={docRef}
+              data={resume}
+              isPrint={false}
+              activePage={viewMode === 'all' ? undefined : currentPage}
+              onPageCountChange={(count) => {
+                setPageCount(count);
+                setCurrentPage((prev) => (prev > count ? count : Math.max(1, prev)));
+              }}
+            />
+          </div>
         </div>
       </div>
 
-      {/* Floating Bottom Center Minimal Control Dock (Zoom, Page switcher & Format) */}
+      {/* Floating Bottom Center Control Dock */}
       <div
         className={cn(
-          'sticky bottom-4 sm:bottom-6 z-30 flex items-center bg-white/95 dark:bg-[#161614]/95 hover:bg-slate-50 dark:hover:bg-[#1f1f1d] text-slate-700 dark:text-zinc-200 rounded-full px-3 py-1 shadow-lg border border-slate-200/90 dark:border-white/[0.1] gap-2 text-xs select-none transition-all backdrop-blur-md',
+          'pointer-events-none absolute inset-x-0 bottom-4 sm:bottom-5 z-30 flex justify-center px-3',
           isMobileCustomizing && 'hidden sm:flex'
         )}
       >
-        {/* Zoom Out Button (-) */}
-        <button
-          type="button"
-          onClick={() => setScale && setScale(Math.max(0.35, parseFloat((scale - 0.1).toFixed(2))))}
-          className="w-6 h-6 rounded-full hover:bg-slate-100 dark:hover:bg-accent flex items-center justify-center text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
-          title="Zoom Out"
-        >
-          <span className="text-base font-bold leading-none">&minus;</span>
-        </button>
-
-        {/* Fit Button */}
-        {onFitToScreen && (
+        <div className="pointer-events-auto flex items-center bg-card/95 text-foreground rounded-full px-2.5 py-1.5 shadow-xl border border-border gap-1.5 sm:gap-2 text-xs select-none transition-all backdrop-blur-md">
+          {/* Zoom Out Button (-) */}
           <button
             type="button"
-            onClick={onFitToScreen}
-            className="px-2 py-0.5 rounded text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-accent transition-colors cursor-pointer"
-            title="Fit to Screen"
+            onClick={() => setScale && setScale(Math.max(0.35, parseFloat((scale - 0.1).toFixed(2))))}
+            disabled={scale <= 0.35}
+            className="w-7 h-7 rounded-full hover:bg-muted disabled:opacity-35 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+            title="Zoom out (Ctrl + Scroll)"
           >
-            Fit
+            <Minus className="w-3.5 h-3.5" />
           </button>
-        )}
 
-        {/* Zoom In Button (+) */}
-        <button
-          type="button"
-          onClick={() => setScale && setScale(Math.min(1.4, parseFloat((scale + 0.1).toFixed(2))))}
-          className="w-6 h-6 rounded-full hover:bg-slate-100 dark:hover:bg-accent flex items-center justify-center text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
-          title="Zoom In"
-        >
-          <span className="text-base font-bold leading-none">&#43;</span>
-        </button>
+          {/* Zoom Percentage Readout */}
+          <button
+            type="button"
+            onClick={() => setScale && setScale(1)}
+            className="min-w-[42px] px-1.5 py-1 rounded-full text-xs font-bold tabular-nums text-foreground hover:bg-muted transition-colors cursor-pointer text-center"
+            title="Reset zoom to 100%"
+          >
+            {Math.round(scale * 100)}%
+          </button>
 
-        <span className="h-3 w-[1px] bg-slate-200 dark:bg-border mx-0.5" />
+          {/* Zoom In Button (+) */}
+          <button
+            type="button"
+            onClick={() => setScale && setScale(Math.min(1.4, parseFloat((scale + 0.1).toFixed(2))))}
+            disabled={scale >= 1.4}
+            className="w-7 h-7 rounded-full hover:bg-muted disabled:opacity-35 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+            title="Zoom in (Ctrl + Scroll)"
+          >
+            <Plus className="w-3.5 h-3.5" />
+          </button>
 
-        {/* Page Count Indicator / Switcher */}
-        {pageCount > 1 ? (
-          <div className="flex items-center gap-1">
+          {/* Fit Button */}
+          {onFitToScreen && (
             <button
               type="button"
-              onClick={handlePrevPage}
-              disabled={currentPage <= 1}
-              className="p-1 hover:text-primary disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
-              title="Previous Page"
+              onClick={onFitToScreen}
+              className="px-2.5 py-1 rounded-full text-xs font-semibold text-foreground bg-muted/70 hover:bg-secondary hover:text-[#14805a] dark:hover:text-[#5ad1a2] transition-colors cursor-pointer"
+              title="Fit page to screen"
             >
-              <ChevronLeft className="w-3.5 h-3.5" />
+              Fit
             </button>
-            <span className="text-[11px] font-medium text-slate-600 dark:text-slate-300 px-0.5">
-              {currentPage} / {pageCount} pages
-            </span>
-            <button
-              type="button"
-              onClick={handleNextPage}
-              disabled={currentPage >= pageCount}
-              className="p-1 hover:text-primary disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
-              title="Next Page"
-            >
-              <ChevronRight className="w-3.5 h-3.5" />
-            </button>
-            <span className="h-3 w-[1px] bg-slate-200 dark:bg-border mx-0.5" />
-            <button
-              type="button"
-              onClick={() => setViewMode((prev) => (prev === 'all' ? 'single' : 'all'))}
-              className={cn(
-                "px-1.5 py-0.5 rounded text-[10px] font-semibold transition-colors cursor-pointer flex items-center gap-1",
-                viewMode === 'all'
-                  ? "bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold"
-                  : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-accent"
-              )}
-              title={viewMode === 'all' ? "View Single Page" : "View All Pages Simultaneously"}
-            >
-              <Layers className="w-3 h-3" />
-              <span>{viewMode === 'all' ? 'All' : '1-by-1'}</span>
-            </button>
-          </div>
-        ) : (
-          <span className="text-[11px] font-medium text-slate-500 dark:text-muted-foreground px-1">
-            1 page
-          </span>
-        )}
-        {/* Quick Format Switcher */}
-        {onFormatChange && (
-          <>
-            <span className="h-3 w-[1px] bg-slate-200 dark:bg-border mx-0.5" />
-            <div className="flex items-center bg-slate-100 dark:bg-zinc-800 rounded-full p-0.5 text-[10px] font-semibold">
+          )}
+
+          <span className="h-4 w-[1px] bg-border mx-0.5" />
+
+          {/* Page Count Indicator / Switcher */}
+          {pageCount > 1 ? (
+            <div className="flex items-center gap-1">
               <button
                 type="button"
-                onClick={() => onFormatChange('A4')}
-                className={cn(
-                  'px-2 py-0.5 rounded-full transition-all cursor-pointer',
-                  currentFormat === 'A4'
-                    ? 'bg-white dark:bg-zinc-700 text-emerald-700 dark:text-emerald-400 font-bold shadow-2xs'
-                    : 'text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-zinc-200'
-                )}
-                title="A4 Format (210 × 297 mm)"
+                onClick={handlePrevPage}
+                disabled={currentPage <= 1}
+                className="w-7 h-7 rounded-full hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-colors"
+                title="Previous page (Left Arrow)"
               >
-                A4
+                <ChevronLeft className="w-3.5 h-3.5" />
+              </button>
+              <span className="text-xs font-semibold tabular-nums text-foreground px-1">
+                {currentPage} / {pageCount}
+              </span>
+              <button
+                type="button"
+                onClick={handleNextPage}
+                disabled={currentPage >= pageCount}
+                className="w-7 h-7 rounded-full hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-colors"
+                title="Next page (Right Arrow)"
+              >
+                <ChevronRight className="w-3.5 h-3.5" />
               </button>
               <button
                 type="button"
-                onClick={() => onFormatChange('Letter')}
+                onClick={() => setViewMode((prev) => (prev === 'all' ? 'single' : 'all'))}
                 className={cn(
-                  'px-2 py-0.5 rounded-full transition-all cursor-pointer',
-                  currentFormat === 'Letter'
-                    ? 'bg-white dark:bg-zinc-700 text-emerald-700 dark:text-emerald-400 font-bold shadow-2xs'
-                    : 'text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-zinc-200'
+                  "px-2.5 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1",
+                  viewMode === 'all'
+                    ? "bg-[#0f2219] dark:bg-[#e9f2ed] text-[#f3f6f4] dark:text-[#0f2219] font-bold"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}
-                title="US Letter Format (8.5 × 11 in)"
+                title={viewMode === 'all' ? "View one page at a time" : "View all pages stacked"}
               >
-                Letter
+                <Layers className="w-3 h-3" />
+                <span>{viewMode === 'all' ? 'All' : '1-by-1'}</span>
               </button>
             </div>
-          </>
-        )}
+          ) : (
+            <span className="text-xs font-medium text-muted-foreground px-1.5 whitespace-nowrap">
+              1 page
+            </span>
+          )}
+
+          {/* Quick Format Switcher */}
+          {onFormatChange && (
+            <>
+              <span className="h-4 w-[1px] bg-border mx-0.5" />
+              <div className="flex items-center bg-muted rounded-full p-0.5 text-[11px] font-semibold">
+                <button
+                  type="button"
+                  onClick={() => onFormatChange('A4')}
+                  className={cn(
+                    'px-2.5 py-0.5 rounded-full transition-all cursor-pointer',
+                    currentFormat === 'A4'
+                      ? 'bg-card text-[#14805a] dark:text-[#5ad1a2] font-bold shadow-xs'
+                      : 'text-muted-foreground hover:text-foreground'
+                  )}
+                  title="A4 Format (210 × 297 mm)"
+                >
+                  A4
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onFormatChange('Letter')}
+                  className={cn(
+                    'px-2.5 py-0.5 rounded-full transition-all cursor-pointer',
+                    currentFormat === 'Letter'
+                      ? 'bg-card text-[#14805a] dark:text-[#5ad1a2] font-bold shadow-xs'
+                      : 'text-muted-foreground hover:text-foreground'
+                  )}
+                  title="US Letter Format (8.5 × 11 in)"
+                >
+                  Letter
+                </button>
+              </div>
+            </>
+          )}
+
+          {/* Desktop Expand / Focus View Toggle */}
+          {onToggleExpand && (
+            <>
+              <span className="hidden lg:inline-block h-4 w-[1px] bg-border mx-0.5" />
+              <button
+                type="button"
+                onClick={onToggleExpand}
+                className={cn(
+                  'hidden lg:flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer',
+                  isExpanded
+                    ? 'bg-[#f2b632] text-[#0f2219] font-bold'
+                    : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                )}
+                title={isExpanded ? 'Exit full preview (Esc)' : 'Expand preview'}
+              >
+                {isExpanded ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
+                <span>{isExpanded ? 'Split' : 'Expand'}</span>
+              </button>
+            </>
+          )}
+        </div>
       </div>
     </div>
   );

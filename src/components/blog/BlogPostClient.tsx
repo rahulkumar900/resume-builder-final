@@ -110,10 +110,10 @@ export const BlogPostClient: React.FC<BlogPostClientProps> = ({ post }) => {
       <div className="bg-slate-900 dark:bg-[#141412] rounded-2xl p-5 text-white shadow-md border border-slate-800 dark:border-white/10 space-y-3">
         <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-400">
           <Award className="w-3.5 h-3.5 text-emerald-400" />
-          <span>Ivy League Standards</span>
+          <span>Career Center Guide</span>
         </div>
         <h4 className="text-sm font-bold text-slate-100">
-          Harvard FAS Resume Rules
+          Harvard Resume Rules
         </h4>
         <ul className="text-xs text-slate-300 space-y-2.5">
           <li className="flex items-start gap-2">
@@ -163,26 +163,26 @@ export const BlogPostClient: React.FC<BlogPostClientProps> = ({ post }) => {
             href="/templates"
             className="text-[11px] font-semibold text-slate-500 hover:text-emerald-700 dark:hover:text-emerald-400 transition"
           >
-            Explore all 30+ ATS templates →
+            Explore all 50 ATS templates →
           </Link>
         </div>
       </div>
 
       {/* Sidebar Tooling CTA */}
-      <div className="bg-gradient-to-br from-emerald-700 via-emerald-600 to-teal-700 rounded-2xl p-5 text-white shadow-md space-y-3">
-        <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-200">
-          <Sparkles className="w-3.5 h-3.5 text-emerald-200" />
-          <span>Free Resume Tool</span>
+      <div className="bg-[#0c5c40] rounded-2xl p-5 text-white shadow-md space-y-3">
+        <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#f2b632]">
+          <Sparkles className="w-3.5 h-3.5 text-[#f2b632]" />
+          <span>Free Resume Builder</span>
         </div>
-        <h4 className="text-base font-black leading-snug">
-          Build Your ATS-Ready Resume Today
+        <h4 className="text-base font-extrabold leading-snug">
+          Build an ATS-ready resume today
         </h4>
-        <p className="text-xs text-emerald-100 leading-relaxed">
-          Zero paywalls, instant vector PDF export, and built-in Harvard FAS action verb suggestions.
+        <p className="text-xs text-white/85 leading-relaxed">
+          No paywalls at download. Clean PDF &amp; Word exports with built-in action verb ideas.
         </p>
         <Link
           href="/create"
-          className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 px-4 bg-white text-emerald-800 hover:bg-emerald-50 text-xs font-bold rounded-xl transition shadow-xs"
+          className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 px-4 bg-[#f2b632] text-[#0f2219] hover:bg-[#ffc94d] text-xs font-semibold rounded-full transition shadow-xs"
         >
           <span>Create My Resume Free</span>
           <ArrowRight className="w-3.5 h-3.5" />

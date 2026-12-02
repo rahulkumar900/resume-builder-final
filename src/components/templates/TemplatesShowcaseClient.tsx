@@ -26,7 +26,15 @@ const PALETTES = [
   { name: 'Ruby Rose', hex: '#e11d48' },
 ];
 
-export function TemplatesShowcaseClient() {
+interface TemplatesShowcaseClientProps {
+  embedded?: boolean;
+  limit?: number;
+}
+
+export function TemplatesShowcaseClient({
+  embedded = false,
+  limit,
+}: TemplatesShowcaseClientProps = {}) {
   const router = useRouter();
   const [activeFilter, setActiveFilter] = useState<'all' | 'single' | 'double' | 'ats' | 'executive' | 'creative'>('all');
   const [selectedColor, setSelectedColor] = useState('#15803d');
@@ -44,97 +52,83 @@ export function TemplatesShowcaseClient() {
     return true;
   });
 
-  return (
-    <div className="min-h-screen bg-background flex flex-col font-sans text-slate-900 dark:text-slate-100 pt-16 transition-colors duration-300">
-      <Navbar />
+  const displayedTemplates = limit ? filtered.slice(0, limit) : filtered;
 
-      {/* Hero Header */}
-      <section className="bg-transparent border-b border-border py-14 px-4 sm:px-6 lg:px-8 text-center">
-        <div className="max-w-4xl mx-auto space-y-3">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-mono font-semibold border border-emerald-300 dark:border-emerald-800 shadow-2xs">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            Recruiter-Approved &amp; ATS Friendly
-          </span>
-          <h1 className="font-serif text-3xl sm:text-5xl font-bold text-slate-900 dark:text-white tracking-tight">
-            Professional Resume Templates
-          </h1>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            Every layout is engineered to pass Applicant Tracking Systems (ATS) while presenting your career achievements with visual polish and precise A4 pagination.
-          </p>
-        </div>
-      </section>
-
-      {/* Showcase Workspace */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-        {/* Controls Bar: Filters & Live Color Picker */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white/80 dark:bg-[#161614] backdrop-blur-xs p-4 rounded-2xl border border-border shadow-xs">
-          {/* Category Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
-            {[
-              { id: 'all', label: `All Templates (${TEMPLATES.length})` },
-              { id: 'single', label: 'Single-Column' },
-              { id: 'double', label: 'Two-Column Modern' },
-              { id: 'ats', label: 'ATS-Optimized' },
-              { id: 'executive', label: 'Executive & Senior' },
-              { id: 'creative', label: 'Creative & Tech' },
-            ].map((tab) => (
+  const showcaseContent = (
+    <div className="w-full space-y-8">
+      {/* Controls Bar: Clean Pill Filters & Live Color Picker */}
+      <div className="flex flex-col lg:flex-row items-center justify-between gap-4">
+        {/* Category Pills */}
+        <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+          {[
+            { id: 'all', label: `All (${TEMPLATES.length})` },
+            { id: 'ats', label: 'ATS-friendly' },
+            { id: 'single', label: 'Single column' },
+            { id: 'double', label: 'Two column' },
+            { id: 'creative', label: 'Creative' },
+            { id: 'executive', label: 'Executive' },
+          ].map((tab) => {
+            const isActive = activeFilter === tab.id;
+            return (
               <button
                 key={tab.id}
+                type="button"
                 onClick={() => setActiveFilter(tab.id as any)}
-                className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wider rounded-lg whitespace-nowrap transition-all cursor-pointer ${
-                  activeFilter === tab.id
-                    ? 'bg-emerald-700 dark:bg-emerald-600 text-white font-semibold shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.05]'
+                className={`px-5 py-2.5 text-sm font-semibold rounded-full border whitespace-nowrap transition-all cursor-pointer ${
+                  isActive
+                    ? 'bg-[#0f2219] dark:bg-[#e9f2ed] text-[#f3f6f4] dark:text-[#0f2219] border-[#0f2219] dark:border-[#e9f2ed] shadow-xs'
+                    : 'bg-card text-foreground border-border hover:border-ring'
                 }`}
               >
                 {tab.label}
               </button>
+            );
+          })}
+        </div>
+
+        {/* Color Switcher */}
+        <div className="flex items-center gap-2.5 shrink-0 px-4 py-2 rounded-full bg-card border border-border">
+          <span className="text-xs font-semibold text-muted-foreground flex items-center gap-1.5 whitespace-nowrap">
+            <Sliders className="w-3.5 h-3.5" />
+            <span>Palette:</span>
+          </span>
+          <div className="flex items-center gap-1.5">
+            {PALETTES.map((p) => (
+              <button
+                key={p.hex}
+                type="button"
+                onClick={() => setSelectedColor(p.hex)}
+                title={p.name}
+                style={{ backgroundColor: p.hex }}
+                className={`w-5 h-5 rounded-full transition-transform flex items-center justify-center cursor-pointer ${
+                  selectedColor === p.hex
+                    ? 'scale-110 ring-2 ring-offset-2 ring-ring dark:ring-offset-[#0b1511]'
+                    : 'hover:scale-105'
+                }`}
+              >
+                {selectedColor === p.hex && <Check className="w-3 h-3 text-white stroke-[3]" />}
+              </button>
             ))}
           </div>
-
-          {/* Color Switcher */}
-          <div className="flex items-center gap-2 shrink-0 self-end md:self-auto">
-            <span className="text-xs font-mono font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1">
-              <Sliders className="w-3.5 h-3.5" />
-              Palette Preview:
-            </span>
-            <div className="flex items-center gap-1.5">
-              {PALETTES.map((p) => (
-                <button
-                  key={p.hex}
-                  onClick={() => setSelectedColor(p.hex)}
-                  title={p.name}
-                  style={{ backgroundColor: p.hex }}
-                  className={`w-6 h-6 rounded-full transition-transform flex items-center justify-center cursor-pointer ${
-                    selectedColor === p.hex
-                      ? 'scale-110 ring-2 ring-offset-2 ring-emerald-500 dark:ring-offset-[#100F0C]'
-                      : 'hover:scale-105'
-                  }`}
-                >
-                  {selectedColor === p.hex && <Check className="w-3.5 h-3.5 text-white stroke-[3]" />}
-                </button>
-              ))}
-            </div>
-          </div>
         </div>
+      </div>
 
-        {/* Templates Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filtered.map((tpl) => (
-            <ResumeTemplateCard
-              key={tpl.id}
-              template={tpl}
-              initialColor={selectedColor}
-              onSelect={(tplId, color) => {
-                router.push(`/create?template=${tplId}&color=${encodeURIComponent(color)}`);
-              }}
-              onPreview={(template, color) => {
-                setPreviewModalTemplate({ template, color });
-              }}
-            />
-          ))}
-        </div>
-      </main>
+      {/* Templates Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {displayedTemplates.map((tpl) => (
+          <ResumeTemplateCard
+            key={tpl.id}
+            template={tpl}
+            initialColor={selectedColor}
+            onSelect={(tplId, color) => {
+              router.push(`/create?template=${tplId}&color=${encodeURIComponent(color)}`);
+            }}
+            onPreview={(template, color) => {
+              setPreviewModalTemplate({ template, color });
+            }}
+          />
+        ))}
+      </div>
 
       {/* High-Resolution Template Fullscreen Preview Modal (Mobile & Desktop) */}
       {previewModalTemplate && (
@@ -200,6 +194,37 @@ export function TemplatesShowcaseClient() {
           </div>
         </div>
       )}
+    </div>
+  );
+
+  if (embedded) {
+    return showcaseContent;
+  }
+
+  return (
+    <div className="min-h-screen bg-background flex flex-col font-sans text-slate-900 dark:text-slate-100 pt-16 transition-colors duration-300">
+      <Navbar />
+
+      {/* Hero Header */}
+      <section className="bg-transparent border-b border-border py-14 px-6 text-center">
+        <div className="max-w-[1160px] mx-auto space-y-4">
+          <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-secondary text-accent-foreground text-xs font-semibold border border-ring/25 shadow-2xs">
+            <ShieldCheck className="w-4 h-4" />
+            50 ATS-Friendly Templates
+          </span>
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-foreground tracking-tight">
+            Resume <mark className="mark-gold">templates</mark> for every role
+          </h1>
+          <p className="text-base sm:text-[17px] text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            Pick a single-column, two-column, or creative layout. Switch templates anytime without losing what you wrote, and download as PDF or Word.
+          </p>
+        </div>
+      </section>
+
+      {/* Showcase Workspace */}
+      <main className="flex-1 max-w-[1160px] w-full mx-auto px-6 py-10">
+        {showcaseContent}
+      </main>
 
       <Footer />
     </div>

@@ -106,21 +106,21 @@ export default function BlogIndexPage() {
       <main className="flex-1">
         {/* Blog Header Hero */}
         <section className="relative overflow-hidden bg-transparent border-b border-border pt-14 pb-16 sm:pt-20 sm:pb-20">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100/80 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-mono font-semibold mb-6 shadow-2xs">
-              <BookOpen className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-              <span>Harvard FAS Frameworks · Recruiter-Backed ATS Intel</span>
+          <div className="max-w-[1160px] mx-auto px-6 text-center">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary border border-ring/25 text-accent-foreground text-xs font-semibold mb-6 shadow-2xs">
+              <BookOpen className="w-4 h-4" />
+              <span>Resume &amp; Career Guides</span>
             </div>
 
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 dark:text-white tracking-tight leading-[1.1] max-w-4xl mx-auto">
-              Career &amp; Resume{' '}
-              <span className="italic text-emerald-700 dark:text-emerald-400">
-                Strategy Blog
-              </span>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-foreground tracking-tight leading-[1.1] max-w-4xl mx-auto">
+              Practical resume{' '}
+              <mark className="mark-gold">
+                advice &amp; guides
+              </mark>
             </h1>
 
-            <p className="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-              No generic fluff. Grounded in Harvard FAS Mignone Center for Career Success guidelines and Fortune 500 ATS parsing intel. Learn how to write specific, active, and fact-based resumes that win interviews.
+            <p className="mt-5 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+              Straightforward guides on writing stronger bullets, passing ATS checks, and tailoring your resume for the job you want.
             </p>
           </div>
         </section>

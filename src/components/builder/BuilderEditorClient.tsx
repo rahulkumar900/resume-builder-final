@@ -100,6 +100,7 @@ export const BuilderEditorClient: React.FC<BuilderEditorClientProps> = ({ id }) 
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [isInputFocused, setIsInputFocused] = useState(false);
+  const [isPreviewExpanded, setIsPreviewExpanded] = useState(false);
 
   // Monitor virtual keyboard focus on mobile/tablet to auto-compact headers
   useEffect(() => {
@@ -230,7 +231,7 @@ export const BuilderEditorClient: React.FC<BuilderEditorClientProps> = ({ id }) 
   }, [resume?.id]);
 
   // Calculate scale to fit cleanly within preview viewport without awkward overflow
-  const calculateFitScale = () => {
+  const calculateFitScale = (expandedOverride?: boolean) => {
     if (typeof window === 'undefined') return 0.75;
     const isMobile = window.innerWidth < 1024;
     if (isMobile) {
@@ -240,12 +241,15 @@ export const BuilderEditorClient: React.FC<BuilderEditorClientProps> = ({ id }) 
       return Math.max(0.40, Math.min(1.0, parseFloat(fitMobileScale.toFixed(2))));
     }
 
+    const expanded = expandedOverride ?? isPreviewExpanded;
     // Available height: viewport height (100vh) - navbar (64px) - indicator badge & padding (~110px)
     const availableHeight = window.innerHeight - 64 - 110;
     const fitScaleHeight = availableHeight / 1123; // Single A4 page height at 96 DPI is 1123px (297mm)
 
-    // Check available width in split layout (approx 62% width for right column on desktop)
-    const availableWidth = (window.innerWidth * 0.62) - 48;
+    // Check available width in split layout vs expanded layout
+    const availableWidth = expanded
+      ? window.innerWidth - 96
+      : (window.innerWidth * 0.62) - 48;
     const fitScaleWidth = availableWidth / 794;
 
     const computed = Math.min(fitScaleHeight, fitScaleWidth);
@@ -260,7 +264,7 @@ export const BuilderEditorClient: React.FC<BuilderEditorClientProps> = ({ id }) 
     updateScale();
     window.addEventListener('resize', updateScale);
     return () => window.removeEventListener('resize', updateScale);
-  }, [activeTab]);
+  }, [activeTab, isPreviewExpanded]);
 
   if (!resume) {
     return <BuilderSkeleton />;
@@ -315,7 +319,7 @@ export const BuilderEditorClient: React.FC<BuilderEditorClientProps> = ({ id }) 
   }
 
   return (
-    <div className="h-screen w-screen overflow-hidden bg-slate-100 dark:bg-slate-950 flex flex-col font-sans">
+    <div className="h-screen w-screen overflow-hidden bg-background flex flex-col font-sans text-foreground">
       {/* Top Builder Navigation */}
       <BuilderNavbar
         resume={resume}
@@ -439,6 +443,7 @@ export const BuilderEditorClient: React.FC<BuilderEditorClientProps> = ({ id }) 
           className={cn(
             "w-full h-full flex flex-col border-slate-200 dark:border-border bg-background overflow-hidden min-h-0",
             "lg:w-[480px] xl:w-[520px] 2xl:w-[560px] lg:shrink-0 lg:border-r",
+            isPreviewExpanded && "lg:hidden",
             activeTab === 'preview' ? "hidden lg:flex" : "flex"
           )}
         >
@@ -487,7 +492,7 @@ export const BuilderEditorClient: React.FC<BuilderEditorClientProps> = ({ id }) 
         {/* Right Column: Live A4 Preview Canvas & Controls */}
         <div
           className={cn(
-            "flex-1 bg-slate-100/90 dark:bg-muted/30 flex flex-col h-full overflow-hidden",
+            "flex-1 bg-muted/40 flex flex-col h-full overflow-hidden",
             activeTab === 'edit' ? "hidden lg:flex" : "flex"
           )}
         >
@@ -512,6 +517,8 @@ export const BuilderEditorClient: React.FC<BuilderEditorClientProps> = ({ id }) 
                   });
                 }}
                 isMobileCustomizing={isMobileDesignSheetOpen}
+                isExpanded={isPreviewExpanded}
+                onToggleExpand={() => setIsPreviewExpanded((prev) => !prev)}
               />
             )}
           </div>

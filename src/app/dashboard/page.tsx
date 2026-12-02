@@ -216,11 +216,11 @@ export default function DashboardPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-background flex flex-col font-sans text-slate-900 dark:text-slate-100 pt-16 transition-colors duration-300">
+      <div className="min-h-screen bg-background flex flex-col font-sans text-foreground pt-16 transition-colors duration-300">
         <Navbar />
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-24 flex flex-col items-center justify-center text-center">
-          <Loader2 className="w-8 h-8 animate-spin text-emerald-700 dark:text-emerald-400 mb-3" />
-          <p className="text-sm font-semibold text-slate-500">Loading your dashboard...</p>
+          <Loader2 className="w-8 h-8 animate-spin text-primary mb-3" />
+          <p className="text-sm font-semibold text-muted-foreground">Loading your dashboard...</p>
         </main>
         <Footer />
       </div>
@@ -229,55 +229,60 @@ export default function DashboardPage() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-background flex flex-col font-sans text-slate-900 dark:text-slate-100 pt-16 transition-colors duration-300">
+      <div className="min-h-screen bg-background flex flex-col font-sans text-foreground pt-16 transition-colors duration-300">
         <Navbar />
         <main className="flex-1 max-w-xl w-full mx-auto px-4 py-16 sm:py-24 flex flex-col items-center justify-center text-center">
-          <div className="w-16 h-16 rounded-2xl bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mb-5 shadow-xs border border-emerald-300/80 dark:border-emerald-800">
-            <ShieldCheck className="w-8 h-8" />
-          </div>
-          <h1 className="font-serif text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
-            Sign In to Access Your Dashboard
-          </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400 mt-2.5 mb-8 max-w-md leading-relaxed">
-            Your resume dashboard and cloud backups are saved securely to your account. Please sign in or create a free account to view and manage your resumes.
-          </p>
+          <div className="w-full bg-card border border-border rounded-3xl p-8 sm:p-10 shadow-xs flex flex-col items-center">
+            <div className="w-16 h-16 rounded-2xl bg-secondary text-accent-foreground flex items-center justify-center mb-5 shadow-xs border border-ring/25">
+              <ShieldCheck className="w-8 h-8" />
+            </div>
+            <h1 className="text-2xl sm:text-4xl font-extrabold text-foreground tracking-tight">
+              Sign In to Access Your{' '}
+              <mark className="mark-gold">
+                Dashboard
+              </mark>
+            </h1>
+            <p className="text-sm text-muted-foreground mt-3 mb-8 max-w-md leading-relaxed">
+              Your resume dashboard and cloud backups are saved securely to your account. Please sign in or create a free account to view and manage your resumes.
+            </p>
 
-          <div className="flex flex-col sm:flex-row items-center gap-3 w-full max-w-sm">
-            <button
-              onClick={() => openAuthModal('signin', 'Sign in to access your resumes and dashboard.')}
-              className="w-full py-2.5 px-4 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold rounded-full shadow-xs transition-all cursor-pointer"
-            >
-              Sign In to Your Account
-            </button>
-            <button
-              onClick={() => router.push('/')}
-              className="w-full py-2.5 px-4 bg-white/80 dark:bg-[#161614] hover:bg-white text-slate-700 dark:text-slate-200 text-sm font-semibold rounded-full border border-black/[0.08] dark:border-white/[0.08] transition-all cursor-pointer"
-            >
-              Back to Home
-            </button>
-          </div>
+            <div className="flex flex-col sm:flex-row items-center gap-3 w-full max-w-sm">
+              <button
+                onClick={() => openAuthModal('signin', 'Sign in to access your resumes and dashboard.')}
+                className="w-full py-3 px-5 bg-[#14805a] hover:bg-[#0c5c40] text-white text-sm font-semibold rounded-full shadow-xs transition-all cursor-pointer"
+              >
+                Sign In to Your Account
+              </button>
+              <button
+                onClick={() => router.push('/')}
+                className="w-full py-3 px-5 bg-card hover:bg-secondary text-foreground text-sm font-semibold rounded-full border border-border transition-all cursor-pointer"
+              >
+                Back to Home
+              </button>
+            </div>
 
-          <div className="mt-8 pt-6 border-t border-border w-full text-xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center justify-center gap-4">
-            <button
-              onClick={() => router.push('/create')}
-              className="hover:text-emerald-700 dark:hover:text-emerald-400 font-semibold transition-colors cursor-pointer"
-            >
-              + Create New Resume
-            </button>
-            <span>&bull;</span>
-            <button
-              onClick={() => router.push('/templates')}
-              className="hover:text-emerald-700 dark:hover:text-emerald-400 font-semibold transition-colors cursor-pointer"
-            >
-              Browse 28+ Templates
-            </button>
-            <span>&bull;</span>
-            <button
-              onClick={() => router.push('/examples')}
-              className="hover:text-emerald-700 dark:hover:text-emerald-400 font-semibold transition-colors cursor-pointer"
-            >
-              Resume Examples
-            </button>
+            <div className="mt-8 pt-6 border-t border-border w-full text-xs text-muted-foreground flex flex-wrap items-center justify-center gap-4">
+              <button
+                onClick={() => router.push('/create')}
+                className="hover:text-accent-foreground font-semibold transition-colors cursor-pointer"
+              >
+                + Create New Resume
+              </button>
+              <span>&bull;</span>
+              <button
+                onClick={() => router.push('/templates')}
+                className="hover:text-accent-foreground font-semibold transition-colors cursor-pointer"
+              >
+                Browse 50+ Templates
+              </button>
+              <span>&bull;</span>
+              <button
+                onClick={() => router.push('/examples')}
+                className="hover:text-accent-foreground font-semibold transition-colors cursor-pointer"
+              >
+                Resume Examples
+              </button>
+            </div>
           </div>
         </main>
         <Footer />
@@ -288,12 +293,12 @@ export default function DashboardPage() {
   const userName = profile?.full_name || user?.user_metadata?.full_name || user?.email?.split('@')[0];
 
   return (
-    <div className="min-h-screen bg-background flex flex-col font-sans text-slate-900 dark:text-slate-100 pt-16 transition-colors duration-300">
+    <div className="min-h-screen bg-background flex flex-col font-sans text-foreground pt-16 transition-colors duration-300">
       {/* Clean Authenticated Navbar */}
       <Navbar onOpenScore={() => handleOpenScore()} />
 
-      {/* Main Dashboard Canvas */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      {/* Main Dashboard Canvas (Aligned with 1160px header/footer container) */}
+      <main className="flex-1 max-w-[1160px] w-full mx-auto px-6 pt-10 pb-20 space-y-10">
         {/* Real Metrics Header (With single prominent + Create New Resume button) */}
         <HeaderSection
           userName={userName}
@@ -325,18 +330,18 @@ export default function DashboardPage() {
         />
 
         {/* Clean Template Discovery Banner */}
-        <div className="bg-gradient-to-r from-emerald-100/60 to-emerald-50/40 dark:from-emerald-950/40 dark:to-emerald-900/20 rounded-2xl border border-emerald-300/60 dark:border-emerald-800/40 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs mb-6">
+        <div className="bg-[#0c5c40] text-white rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 shadow-md">
           <div>
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-              Looking for a different layout? Explore all 28+ ATS-Compliant Templates
+            <h3 className="text-lg font-extrabold text-white">
+              Want to try a different layout? Browse all 50 templates
             </h3>
-            <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-              Verified single and two-column layouts tested against Workday, Taleo, and Greenhouse parsers.
+            <p className="text-sm text-white/80 mt-1">
+              Switch between single-column, two-column, and creative layouts anytime without losing your text.
             </p>
           </div>
           <button
             onClick={() => router.push('/templates')}
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-full shadow-2xs transition-all self-start sm:self-center cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1.5 px-6 py-3 bg-[#f2b632] hover:bg-[#ffc94d] text-[#0f2219] text-sm font-semibold rounded-full shadow-xs transition-all self-start sm:self-center cursor-pointer shrink-0"
           >
             <span>Browse Templates</span>
           </button>
