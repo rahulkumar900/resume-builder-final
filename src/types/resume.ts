@@ -1,54 +1,25 @@
 export type TemplateId =
-  | 'prawira'
-  | 'chastain'
-  | 'rahadian'
-  | 'santoso'
+  | 'classic'
+  | 'modern'
+  | 'side'
   | 'ats'
-  | 'stockholm'
-  | 'dublin'
-  | 'sydney'
-  | 'vienna'
-  | 'madrid'
-  | 'traditional'
-  | 'naukri'
-  | 'fresher'
-  | 'sarkari'
-  | 'harvard'
-  | 'cascade'
-  | 'novoresume'
-  | 'toronto'
-  | 'enhancv'
-  | 'flow'
-  | 'silicon'
-  | 'oxford'
-  | 'canva'
-  | 'europass'
-  | 'canvapastel'
-  | 'canvanotebook'
-  | 'canvaeditorial'
-  | 'canvaretro'
-  | 'canvaaesthetic'
-  | 'ribbon'
-  | 'marigold'
-  | 'stamp'
-  | 'accentbar'
-  | 'numbered'
-  | 'neon_creative'
-  | 'neobrutalist'
-  | 'academic_teaching'
-  | 'boxed_engineer'
-  | 'clinical_healthcare'
-  | 'gov_traditional'
-  | 'editorial_hr'
-  | 'creative_portfolio'
-  | 'executive_finance'
-  | 'infrastructure_engineer'
-  | 'marginalia'
-  | 'dossier'
-  | 'career_gantt'
+  | 'elegant'
+  | 'banner'
+  | 'timeline'
+  | 'dark'
+  | 'right'
+  | 'bars'
+  | 'exec'
+  | 'duo'
+  | 'profile'
+  | 'label'
+  | 'split'
+  | 'bento'
+  | 'nova'
+  | 'aurora'
   | 'monogram'
-  | 'binder_tabs'
-  | 'competency_radar';
+  | 'ribbon'
+  | 'obsidian';
 
 export type FontFamily =
   | 'inter'
@@ -70,7 +41,8 @@ export type FontFamily =
   | 'space_grotesk'
   | 'fraunces'
   | 'dm_serif'
-  | 'source_serif';
+  | 'source_serif'
+  | 'lora';
 
 export interface PersonalInfo {
   fullName: string;
@@ -552,7 +524,8 @@ export interface TypographySettings {
 }
 
 export interface LayoutSettings {
-  format?: 'A4' | 'Letter';
+  format?: 'A4' | 'Letter' | 'Legal';
+  fitToOnePage?: boolean;
   dateFormat?: 'Short Name (Jan YYYY)' | 'Numeric (01/2023)' | 'Year Only (2023)' | 'Hidden';
 
   margins?: {

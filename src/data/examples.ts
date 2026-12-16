@@ -5,7 +5,7 @@ export interface ResumeExample {
   title: string;
   role: string;
   experienceLevel: string;
-  category: 'tech' | 'fresher' | 'data' | 'business' | 'finance' | 'marketing';
+  category: 'tech' | 'classic' | 'data' | 'business' | 'finance' | 'marketing';
   metaDescription: string;
   targetKeywords: string[];
   recommendedTemplate: TemplateId;
@@ -30,7 +30,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
       'typescript', 'react', 'node.js', 'postgresql', 'redis', 'docker', 'aws eks',
       'microservices', 'rest api', 'ci/cd', 'distributed systems', 'system design',
     ],
-    recommendedTemplate: 'prawira',
+    recommendedTemplate: 'classic',
     whyItWorks: [
       {
         title: 'Quantified System Scale & ROI',
@@ -96,7 +96,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
       title: 'Software Engineer - Resume Example',
       status: 'completed',
       updatedAt: 'Just now',
-      templateId: 'prawira',
+      templateId: 'classic',
       themeColor: '#2563eb',
       fontFamily: 'inter',
       spacing: 'normal',
@@ -202,13 +202,13 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
     title: 'B.Tech / BE Fresher Resume Format (TPO & Campus Approved)',
     role: 'B.Tech Fresher (CS / IT / ECE)',
     experienceLevel: 'Entry Level (0 Years)',
-    category: 'fresher',
+    category: 'classic',
     metaDescription: 'Strict 1-page B.Tech fresher resume format approved by college TPO cells. Standard CGPA tables, SIH hackathons, and LeetCode profile integration.',
     targetKeywords: [
       'data structures', 'algorithms', 'java', 'python', 'c++', 'sql', 'dbms',
       'object oriented programming', 'git', 'github', 'smart india hackathon', 'leetcode',
     ],
-    recommendedTemplate: 'traditional',
+    recommendedTemplate: 'classic',
     whyItWorks: [
       {
         title: 'Strict 1-Page Constraint',
@@ -272,7 +272,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
       title: 'B.Tech Fresher - Resume Example',
       status: 'completed',
       updatedAt: 'Just now',
-      templateId: 'traditional',
+      templateId: 'classic',
       themeColor: '#0f172a',
       fontFamily: 'garamond',
       spacing: 'compact',
@@ -379,7 +379,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
       'react', 'next.js', 'typescript', 'tailwind css', 'redux', 'core web vitals',
       'lcp', 'fid', 'inp', 'responsive design', 'jest', 'playwright', 'web accessibility', 'wcag',
     ],
-    recommendedTemplate: 'stockholm',
+    recommendedTemplate: 'side',
     whyItWorks: [
       {
         title: 'Core Web Vitals Metric Focus',
@@ -439,7 +439,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
       title: 'Frontend Developer - Resume Example',
       status: 'completed',
       updatedAt: 'Just now',
-      templateId: 'stockholm',
+      templateId: 'side',
       themeColor: '#1e293b',
       fontFamily: 'sourcesans',
       spacing: 'normal',
@@ -533,7 +533,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
       'sql', 'python', 'pandas', 'numpy', 'tableau', 'power bi', 'etl pipelines',
       'excel', 'data modeling', 'business intelligence', 'statistics', 'a/b testing',
     ],
-    recommendedTemplate: 'traditional',
+    recommendedTemplate: 'classic',
     whyItWorks: [
       {
         title: 'Business Metric & Revenue Attribution',
@@ -587,7 +587,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
       title: 'Data Analyst - Resume Example',
       status: 'completed',
       updatedAt: 'Just now',
-      templateId: 'traditional',
+      templateId: 'classic',
       themeColor: '#0f172a',
       fontFamily: 'garamond',
       spacing: 'normal',
@@ -678,10 +678,10 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
     category: 'tech',
     metaDescription: 'ATS resume format optimized for Naukri.com, Instahyre, and Indian recruiters. Includes notice period tags, skills, and recruiter contact conventions.',
     targetKeywords: [
-      'naukri', 'instahyre', 'notice period', 'immediate joiner', 'full stack developer',
+      'modern', 'instahyre', 'notice period', 'immediate joiner', 'full stack developer',
       'java', 'spring boot', 'react', 'microservices', 'bengaluru', 'hyderabad', 'pune',
     ],
-    recommendedTemplate: 'traditional',
+    recommendedTemplate: 'classic',
     whyItWorks: [
       {
         title: 'Optimized for Indian Recruiter Search Filters',
@@ -735,7 +735,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
       title: 'Naukri Format - Resume Example',
       status: 'completed',
       updatedAt: 'Just now',
-      templateId: 'traditional',
+      templateId: 'classic',
       themeColor: '#0f172a',
       fontFamily: 'garamond',
       spacing: 'normal',
@@ -828,7 +828,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
       'product management', 'product strategy', 'mba', 'roadmap', 'user research',
       'kpis', 'a/b testing', 'agile', 'scrum', 'sql', 'gtm', 'cross-functional leadership',
     ],
-    recommendedTemplate: 'oxford',
+    recommendedTemplate: 'elegant',
     whyItWorks: [
       {
         title: 'Executive Serif Typography',
@@ -881,7 +881,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
       title: 'MBA Product Manager - Resume Example',
       status: 'completed',
       updatedAt: 'Just now',
-      templateId: 'oxford',
+      templateId: 'elegant',
       themeColor: '#1e293b',
       fontFamily: 'playfair',
       spacing: 'normal',
@@ -978,7 +978,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
     title: 'BCA Fresher Resume Example & IT Placement Guide',
     role: 'BCA Graduate (Software Developer)',
     experienceLevel: 'Fresher (0–1 Year)',
-    category: 'fresher',
+    category: 'classic',
     metaDescription: 'ATS-compliant resume template and guide for BCA freshers in India. Features core Java, Python, SQL, full-stack projects, and campus interview tips.',
     targetKeywords: [
       'bca fresher resume', 'bca resume format', 'java', 'python', 'sql', 'react',
@@ -1298,13 +1298,13 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
     title: 'Mechanical Engineer Fresher Resume Example & CAD Guide',
     role: 'Mechanical Engineer (Fresher)',
     experienceLevel: 'Fresher (0–1 Year)',
-    category: 'fresher',
+    category: 'classic',
     metaDescription: 'Recruiter-tested Mechanical Engineering fresher resume example. Covers AutoCAD, SolidWorks, CATIA, ANSYS FEA, GD&T, and manufacturing skills.',
     targetKeywords: [
       'mechanical engineer fresher resume', 'mechanical engineering resume format', 'autocad',
       'solidworks', 'catia', 'ansys fea', 'gd&t', 'manufacturing engineering', 'production engineer', 'cnc programming'
     ],
-    recommendedTemplate: 'dublin',
+    recommendedTemplate: 'side',
     whyItWorks: [
       {
         title: 'CAD & Simulation Software Authority',
@@ -1358,7 +1358,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
       title: 'Mechanical Engineer Fresher - Resume Example',
       status: 'completed',
       updatedAt: 'Just now',
-      templateId: 'dublin',
+      templateId: 'side',
       themeColor: '#1e3a8a',
       fontFamily: 'sourcesans',
       spacing: 'normal',
@@ -1443,13 +1443,13 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
     title: 'CGPA Resume Format for Indian College Placements',
     role: 'Graduate Trainee (High CGPA Format)',
     experienceLevel: 'Fresher / Campus Placements',
-    category: 'fresher',
+    category: 'classic',
     metaDescription: 'Optimized CGPA resume format for Indian campus placements (IIT, NIT, BITS, VIT). Features Dean list honors, SIH hackathons, and placement compliance.',
     targetKeywords: [
       'cgpa resume format', 'cgpa format resume', 'btech resume format', 'campus placement resume',
       'indian college resume format', 'tier 1 college resume', 'fresher placement format', 'smart india hackathon'
     ],
-    recommendedTemplate: 'traditional',
+    recommendedTemplate: 'classic',
     whyItWorks: [
       {
         title: 'Placement Cell & Recruiter Alignment',
@@ -1498,7 +1498,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
       title: 'CGPA Placement Format - Graduate Trainee Resume',
       status: 'completed',
       updatedAt: 'Just now',
-      templateId: 'traditional',
+      templateId: 'classic',
       themeColor: '#0f172a',
       fontFamily: 'garamond',
       spacing: 'normal',
@@ -1597,7 +1597,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
       'backend developer resume', 'backend engineer resume', 'java spring boot', 'microservices',
       'node.js', 'postgresql', 'kafka', 'redis', 'docker', 'aws eks', 'system design', 'rest api', 'grpc'
     ],
-    recommendedTemplate: 'stockholm',
+    recommendedTemplate: 'side',
     whyItWorks: [
       {
         title: 'Microservices & High Concurrency Metrics',
@@ -1647,7 +1647,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
       title: 'Backend Developer - Resume Example',
       status: 'completed',
       updatedAt: 'Just now',
-      templateId: 'stockholm',
+      templateId: 'side',
       themeColor: '#059669',
       fontFamily: 'sourcesans',
       spacing: 'normal',
@@ -1743,7 +1743,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
       'hr resume', 'talent acquisition resume', 'human resources resume', 'recruiter resume',
       'naukri resdex', 'linkedin recruiter', 'darwinbox', 'zoho people', 'payroll', 'posh compliance', 'onboarding'
     ],
-    recommendedTemplate: 'chastain',
+    recommendedTemplate: 'side',
     whyItWorks: [
       {
         title: 'Recruitment Funnel & Metric Clarity',
@@ -1793,7 +1793,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
       title: 'HR Executive - Talent Acquisition Resume',
       status: 'completed',
       updatedAt: 'Just now',
-      templateId: 'chastain',
+      templateId: 'side',
       themeColor: '#7c3aed',
       fontFamily: 'inter',
       spacing: 'normal',
@@ -1888,7 +1888,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
       'digital marketing resume', 'performance marketing resume', 'seo resume', 'google ads',
       'meta ads manager', 'google analytics 4', 'cro', 'roas', 'hubspot', 'ahrefs', 'content marketing'
     ],
-    recommendedTemplate: 'chastain',
+    recommendedTemplate: 'side',
     whyItWorks: [
       {
         title: 'ROAS & Revenue Attribution Focus',
@@ -1938,7 +1938,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
       title: 'Digital Marketing Specialist - Resume Example',
       status: 'completed',
       updatedAt: 'Just now',
-      templateId: 'chastain',
+      templateId: 'side',
       themeColor: '#e11d48',
       fontFamily: 'jakarta',
       spacing: 'normal',
@@ -2027,7 +2027,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
       'accountant resume', 'senior accountant resume', 'tally prime', 'gst returns',
       'gstr 1', 'gstr 3b', 'tds compliance', 'income tax filing', 'balance sheet finalization', 'mis reports', 'sap fico'
     ],
-    recommendedTemplate: 'vienna',
+    recommendedTemplate: 'modern',
     whyItWorks: [
       {
         title: 'Statutory Indian Tax Mastery',
@@ -2077,7 +2077,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
       title: 'Senior Accountant - Resume Example',
       status: 'completed',
       updatedAt: 'Just now',
-      templateId: 'vienna',
+      templateId: 'modern',
       themeColor: '#0f172a',
       fontFamily: 'playfair',
       spacing: 'normal',
@@ -2180,7 +2180,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
       'sales resume', 'business development resume', 'b2b sales resume', 'saas sales resume',
       'salesforce crm', 'lead generation', 'cold calling', 'pipeline management', 'revenue quota', 'deal closing'
     ],
-    recommendedTemplate: 'sydney',
+    recommendedTemplate: 'right',
     whyItWorks: [
       {
         title: 'Quota & Closed-Won Revenue Numbers',
@@ -2229,7 +2229,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
       title: 'B2B Sales Executive - Resume Example',
       status: 'completed',
       updatedAt: 'Just now',
-      templateId: 'sydney',
+      templateId: 'right',
       themeColor: '#0284c7',
       fontFamily: 'outfit',
       spacing: 'normal',
@@ -2313,7 +2313,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
     title: 'Fresher Resume Format India (Campus & Off-Campus IT Guide)',
     role: 'Associate Software Engineer (Fresher)',
     experienceLevel: '0–1 Years Experience',
-    category: 'fresher',
+    category: 'classic',
     metaDescription: 'Complete fresher resume format for Indian engineers and graduates. Tailored for TCS, Infosys, Wipro, Accenture, Cognizant, and product startups.',
     targetKeywords: [
       'fresher resume india', 'resume for freshers', 'resume format for freshers', 'it fresher resume',

@@ -14,7 +14,13 @@ export const RichText: React.FC<RichTextProps> = ({
 }) => {
   if (!content) return null;
 
-  const hasHtml = /<[a-z][\s\S]*>/i.test(content);
+  // Decode double-escaped safe rich-text tags (e.g. &lt;ul&gt;&lt;li&gt;... from earlier plain-text renders)
+  const normalized = content.replace(
+    /&lt;(\/?(?:b|strong|i|em|u|br|p|ul|ol|li)\s*\/?)&gt;/gi,
+    '<$1>'
+  );
+
+  const hasHtml = /<[a-z][\s\S]*>/i.test(normalized);
 
   if (hasHtml) {
     return (
@@ -31,10 +37,10 @@ export const RichText: React.FC<RichTextProps> = ({
           '[&_p]:mb-1 last:[&_p]:mb-0',
           className
         )}
-        dangerouslySetInnerHTML={{ __html: content }}
+        dangerouslySetInnerHTML={{ __html: normalized }}
       />
     );
   }
 
-  return <Component className={className}>{content}</Component>;
+  return <Component className={className}>{normalized}</Component>;
 };

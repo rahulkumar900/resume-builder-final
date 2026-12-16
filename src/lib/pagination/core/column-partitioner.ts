@@ -160,7 +160,7 @@ class PartitionSession {
  * - Tier 3B: Break Sub-Block (Continuous Text) -> split narrative paragraphs at sentence/word cuts.
  */
 export class ColumnPartitioner implements IColumnPartitioner {
-  private static readonly MIN_TEXT_HEIGHT = 32; // Minimum ~2 lines of narrative text
+  private static readonly MIN_TEXT_HEIGHT = 34; // Minimum ~2 lines of narrative text before splitting
   private static readonly MIN_SPLIT_RATIO = 0.08; // Minimum 8% slice to justify splitting
   private static readonly MAX_SPLIT_RATIO = 0.95; // Maximum 95% slice
   private static readonly SNAP_TO_END_THRESHOLD = 0.05; // Remaining < 5% snaps to 1.0
@@ -198,9 +198,11 @@ export class ColumnPartitioner implements IColumnPartitioner {
       const sumItemHeights = rawItems.reduce((s, it) => s + it.height, 0);
       const sectionOverhead = Math.max(section.headerHeight, section.totalHeight - sumItemHeights);
       const sectionTotalH = Math.max(section.totalHeight, sectionOverhead + sumItemHeights);
+      const trailingPad = Math.max(0, sectionOverhead - section.headerHeight);
 
-      // Tier 1: Check full section fit
-      if (sectionTotalH <= available) {
+      // Tier 1: Check full section fit (last block on page drops trailing section padding)
+      if (sectionTotalH <= available || sectionTotalH - trailingPad <= available) {
+        const fitsOnlyWithoutTrailingPad = sectionTotalH > available;
         rawItems.forEach((item, idx) => {
           session.pushSlot({
             sectionId: secId,
@@ -208,7 +210,10 @@ export class ColumnPartitioner implements IColumnPartitioner {
             isFirstItemOfSection: idx === 0,
           });
         });
-        session.addUsedHeight(sectionTotalH);
+        session.addUsedHeight(fitsOnlyWithoutTrailingPad ? available : sectionTotalH);
+        if (fitsOnlyWithoutTrailingPad) {
+          session.startNewPage();
+        }
         continue;
       }
 
@@ -221,15 +226,21 @@ export class ColumnPartitioner implements IColumnPartitioner {
         const headerCost = isFirstItemPlacedForSection ? sectionOverhead : 0;
         const neededForItem = headerCost + item.height;
 
-        // Tier 2: Does whole item fit on current page?
-        if (neededForItem <= curAvail) {
+        // Tier 2: Does whole item fit on current page? (Last item of section drops trailing section padding if last on page)
+        const isLastItemOfSection = i === rawItems.length - 1;
+        const effectiveNeeded = isLastItemOfSection ? neededForItem - trailingPad : neededForItem;
+        if (neededForItem <= curAvail || effectiveNeeded <= curAvail) {
+          const fitsOnlyWithoutTrailingPad = neededForItem > curAvail;
           session.pushSlot({
             sectionId: secId,
             itemId: item.id,
             isFirstItemOfSection: isFirstItemPlacedForSection,
           });
-          session.addUsedHeight(neededForItem);
+          session.addUsedHeight(fitsOnlyWithoutTrailingPad ? curAvail : neededForItem);
           isFirstItemPlacedForSection = false;
+          if (fitsOnlyWithoutTrailingPad) {
+            session.startNewPage();
+          }
           continue;
         }
 

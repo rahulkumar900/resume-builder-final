@@ -14,18 +14,17 @@ describe('Templates & Section Order Migration (Open/Closed & Liskov Principles)'
   describe('getTemplateLayout', () => {
     it('should correctly identify single-column templates', () => {
       expect(getTemplateLayout('ribbon')).toBe('single');
-      expect(getTemplateLayout('accentbar')).toBe('single');
-      expect(getTemplateLayout('numbered')).toBe('single');
-      expect(getTemplateLayout('editorial_hr')).toBe('single');
-      expect(getTemplateLayout('executive_finance')).toBe('single');
-      expect(getTemplateLayout('infrastructure_engineer')).toBe('single');
+      expect(getTemplateLayout('modern')).toBe('single');
+      expect(getTemplateLayout('monogram')).toBe('single');
+      expect(getTemplateLayout('label')).toBe('single');
+      expect(getTemplateLayout('ats')).toBe('single');
     });
 
     it('should correctly identify double-column templates', () => {
-      expect(getTemplateLayout('stamp')).toBe('double');
-      expect(getTemplateLayout('neon_creative')).toBe('double');
-      expect(getTemplateLayout('neobrutalist')).toBe('double');
-      expect(getTemplateLayout('boxed_engineer')).toBe('double');
+      expect(getTemplateLayout('side')).toBe('double');
+      expect(getTemplateLayout('aurora')).toBe('double');
+      expect(getTemplateLayout('bento')).toBe('double');
+      expect(getTemplateLayout('dark')).toBe('double');
     });
 
     it('should fallback safely to single column for invalid template ids', () => {
@@ -35,17 +34,16 @@ describe('Templates & Section Order Migration (Open/Closed & Liskov Principles)'
 
   describe('getTemplateSidebarPosition', () => {
     it('should identify templates with right sidebar', () => {
-      expect(getTemplateSidebarPosition('sydney')).toBe('right');
-      expect(getTemplateSidebarPosition('dublin')).toBe('right');
-      expect(getTemplateSidebarPosition('prawira')).toBe('right');
-      expect(getTemplateSidebarPosition('marigold')).toBe('right');
-      expect(getTemplateSidebarPosition('stamp')).toBe('right');
+      expect(getTemplateSidebarPosition('right')).toBe('right');
+      expect(getTemplateSidebarPosition('duo')).toBe('right');
+      expect(getTemplateSidebarPosition('bento')).toBe('right');
+      expect(getTemplateSidebarPosition('aurora')).toBe('right');
     });
 
     it('should identify templates with left sidebar', () => {
-      expect(getTemplateSidebarPosition('stockholm')).toBe('left');
-      expect(getTemplateSidebarPosition('chastain')).toBe('left');
-      expect(getTemplateSidebarPosition('santoso')).toBe('left');
+      expect(getTemplateSidebarPosition('side')).toBe('left');
+      expect(getTemplateSidebarPosition('dark')).toBe('left');
+      expect(getTemplateSidebarPosition('exec')).toBe('left');
     });
 
     it('should default to left sidebar for templates without explicit position', () => {
@@ -55,14 +53,14 @@ describe('Templates & Section Order Migration (Open/Closed & Liskov Principles)'
 
   describe('getDefaultColumnForSection', () => {
     it('should place skills and certifications in sidebar by default for double-column layouts', () => {
-      expect(getDefaultColumnForSection('skills', 'stamp')).toBe('sidebar');
-      expect(getDefaultColumnForSection('certifications', 'stamp')).toBe('sidebar');
-      expect(getDefaultColumnForSection('languages', 'stamp')).toBe('sidebar');
+      expect(getDefaultColumnForSection('skills', 'side')).toBe('sidebar');
+      expect(getDefaultColumnForSection('certifications', 'side')).toBe('sidebar');
+      expect(getDefaultColumnForSection('languages', 'side')).toBe('sidebar');
     });
 
     it('should place narrative experience and projects in main column', () => {
-      expect(getDefaultColumnForSection('experience', 'stamp')).toBe('main');
-      expect(getDefaultColumnForSection('projects', 'stamp')).toBe('main');
+      expect(getDefaultColumnForSection('experience', 'side')).toBe('main');
+      expect(getDefaultColumnForSection('projects', 'side')).toBe('main');
     });
   });
 
@@ -95,7 +93,7 @@ describe('Templates & Section Order Migration (Open/Closed & Liskov Principles)'
         singleColumn: ['summary', 'experience', 'skills', 'education', 'certifications', 'projects'],
       };
 
-      const doubleMigrated = migrateSectionOrder(singleOrder, 'stamp');
+      const doubleMigrated = migrateSectionOrder(singleOrder, 'side');
       expect(doubleMigrated.mainColumn).toBeDefined();
       expect(doubleMigrated.sidebarColumn).toBeDefined();
 
@@ -108,7 +106,7 @@ describe('Templates & Section Order Migration (Open/Closed & Liskov Principles)'
 
     it('should guarantee populated customSections are included in resolved columns even if omitted from sectionOrder', () => {
       const mockResumeData = {
-        templateId: 'neon_creative' as const,
+        templateId: 'aurora' as const,
         personalInfo: {
           fullName: 'Test User',
           jobTitle: 'Developer',
@@ -144,16 +142,16 @@ describe('Templates & Section Order Migration (Open/Closed & Liskov Principles)'
         },
       } as unknown as ResumeData;
 
-      const resolvedDouble = getResolvedTemplateSectionOrder('neon_creative', mockResumeData);
+      const resolvedDouble = getResolvedTemplateSectionOrder('aurora', mockResumeData);
       expect(
         resolvedDouble.mainColumn?.includes('customSections') ||
         resolvedDouble.sidebarColumn?.includes('customSections')
       ).toBe(true);
 
-      const resolvedSingle = getResolvedTemplateSectionOrder('accentbar', mockResumeData);
+      const resolvedSingle = getResolvedTemplateSectionOrder('modern', mockResumeData);
       expect(resolvedSingle.singleColumn?.includes('customSections')).toBe(true);
 
-      const resolvedVertical = getResolvedTemplateSectionOrder('infrastructure_engineer', mockResumeData);
+      const resolvedVertical = getResolvedTemplateSectionOrder('label', mockResumeData);
       expect(resolvedVertical.singleColumn?.includes('customSections')).toBe(true);
 
       // Verify that inactive sections are NOT forcefully resurrected
@@ -168,7 +166,7 @@ describe('Templates & Section Order Migration (Open/Closed & Liskov Principles)'
 
   describe('Template Registry Contract Consistency', () => {
     it('should register all templates with non-empty names and valid layouts', () => {
-      expect(TEMPLATES.length).toBe(50);
+      expect(TEMPLATES.length).toBe(21);
       TEMPLATES.forEach((tpl) => {
         expect(tpl.id).toBeTruthy();
         expect(tpl.name).toBeTruthy();

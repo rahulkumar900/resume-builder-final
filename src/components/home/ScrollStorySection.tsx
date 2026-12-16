@@ -74,12 +74,12 @@ const JD_PRESETS = [
 
 // Curated Templates for Step 3
 const CURATED_TEMPLATES: { id: TemplateId; name: string; role: string }[] = [
-  { id: 'harvard', name: 'Harvard Classic', role: 'Ivy League / Corporate ATS' },
-  { id: 'silicon', name: 'Silicon Valley SDE', role: 'Tech Lead / Dual Column' },
-  { id: 'oxford', name: 'Oxford Academic', role: 'Executive & Research' },
-  { id: 'stockholm', name: 'Stockholm Minimal', role: 'Nordic Clean / Design' },
-  { id: 'prawira', name: 'Prawira Modern', role: 'Balanced Dual Architecture' },
-  { id: 'flow', name: 'Flow Creative', role: 'Consulting & Strategy' },
+  { id: 'classic', name: 'Harvard Classic', role: 'Ivy League / Corporate ATS' },
+  { id: 'ats', name: 'Silicon Valley SDE', role: 'Tech Lead / Dual Column' },
+  { id: 'elegant', name: 'Oxford Academic', role: 'Executive & Research' },
+  { id: 'side', name: 'Stockholm Minimal', role: 'Nordic Clean / Design' },
+  { id: 'classic', name: 'Prawira Modern', role: 'Balanced Dual Architecture' },
+  { id: 'modern', name: 'Flow Creative', role: 'Consulting & Strategy' },
 ];
 
 const CURATED_PALETTES = [
@@ -163,7 +163,7 @@ export function ScrollStorySection() {
   );
 
   // Step 3 State: Templates & Palette
-  const [selectedTemplate, setSelectedTemplate] = useState<TemplateId>('harvard');
+  const [selectedTemplate, setSelectedTemplate] = useState<TemplateId>('classic');
   const [selectedColor, setSelectedColor] = useState<string>('#15803d');
   const [isReflowing, setIsReflowing] = useState(false);
 

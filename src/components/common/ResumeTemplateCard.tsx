@@ -188,7 +188,7 @@ export const ResumeTemplateCard: React.FC<ResumeTemplateCardProps> = ({
           >
             {template.name}
           </h3>
-          {template.id === 'harvard' && (
+          {template.id === 'classic' && (
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-secondary text-accent-foreground border border-ring/25">
               Harvard FAS Standard
             </span>

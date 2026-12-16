@@ -41,11 +41,11 @@ export class GhostElementResolver {
    * Retrieves section elements inside a target column element.
    */
   public getSections(columnEl: HTMLElement): HTMLElement[] {
-    return Array.from(
-      columnEl.querySelectorAll<HTMLElement>(
-        ':scope > [data-ghost-section], [data-ghost-section]'
-      )
-    );
+    const all = Array.from(columnEl.querySelectorAll<HTMLElement>('[data-ghost-section]'));
+    return all.filter((el) => {
+      const parentSec = el.parentElement?.closest('[data-ghost-section]');
+      return !parentSec || !columnEl.contains(parentSec);
+    });
   }
 
   /**

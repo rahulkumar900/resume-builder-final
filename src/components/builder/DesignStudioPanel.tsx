@@ -51,18 +51,14 @@ interface DesignStudioPanelProps {
 type CategoryFilter = 'all' | 'single' | 'double' | 'creative';
 
 const CURATED_PALETTES = [
-  { name: 'Kindley Royal Blue', value: '#2563eb', category: 'Tech & Professional' },
-  { name: 'Executive Navy', value: '#1e3a8a', category: 'Corporate & Finance' },
-  { name: 'Slate Dark', value: '#1e293b', category: 'Corporate & ATS' },
-  { name: 'Emerald Forest', value: '#059669', category: 'Modern & Clean' },
-  { name: 'Charcoal Teal', value: '#0f766e', category: 'Modern Tech' },
-  { name: 'Crimson Burgundy', value: '#991b1b', category: 'Executive & Legal' },
-  { name: 'Royal Violet', value: '#7c3aed', category: 'Creative & Media' },
-  { name: 'Warm Terracotta', value: '#c2410c', category: 'Aesthetic & Boho' },
-  { name: 'Amber Gold', value: '#d97706', category: 'Creative & Warm' },
-  { name: 'Canva Rose', value: '#fb7185', category: 'Creative Pastel' },
-  { name: 'Electric Blue', value: '#1d4ed8', category: 'Editorial Vogue' },
-  { name: 'Retro Pop Plum', value: '#2e1065', category: 'Retro Poster' },
+  { name: 'Cobalt Blue', value: '#1a73e8', category: 'Classic & Modern' },
+  { name: 'Teal Slate', value: '#0b7a75', category: 'Sidebar & Tech' },
+  { name: 'Forest Green', value: '#2e7d32', category: 'Split & Clean' },
+  { name: 'Warm Terracotta', value: '#c2410c', category: 'Bold Bars & Warm' },
+  { name: 'Crimson', value: '#b3261c', category: 'Magazine & Ribbon' },
+  { name: 'Royal Purple', value: '#6750a4', category: 'Aurora & Bento' },
+  { name: 'Slate Charcoal', value: '#37474f', category: 'Executive & Editorial' },
+  { name: 'Classic Black', value: '#000000', category: 'ATS & Formal' },
 ];
 
 const FONT_METAS: Array<{
@@ -72,6 +68,7 @@ const FONT_METAS: Array<{
   vibe: string;
   sample: string;
 }> = [
+  { id: 'lora', name: 'Lora', category: 'Classic Serif', vibe: 'Classic & Editorial Serif', sample: 'Aa Bb Cc 123' },
   { id: 'inter', name: 'Inter', category: 'Modern Sans', vibe: 'Standard Tech Clean', sample: 'Aa Bb Cc 123' },
   { id: 'jakarta', name: 'Plus Jakarta Sans', category: 'Modern Sans', vibe: 'Contemporary Tech', sample: 'Aa Bb Cc 123' },
   { id: 'poppins', name: 'Poppins', category: 'Modern Sans', vibe: 'Geometric & Bold', sample: 'Aa Bb Cc 123' },
@@ -104,7 +101,6 @@ export const DesignStudioPanel: React.FC<DesignStudioPanelProps> = ({
   const [templateFilter, setTemplateFilter] = useState<CategoryFilter>('all');
   const [showAdvancedSpacing, setShowAdvancedSpacing] = useState(false);
   const [customHex, setCustomHex] = useState(resume.themeColor || '#2563eb');
-  const [minimalTypoCategory, setMinimalTypoCategory] = useState<'heading' | 'role' | 'section' | 'body'>('heading');
 
   const typography = resume.typography || {};
   const layout = resume.layout || {};
@@ -121,13 +117,8 @@ export const DesignStudioPanel: React.FC<DesignStudioPanelProps> = ({
       return TEMPLATES.filter((t) => t.layout === 'double');
     }
     if (templateFilter === 'creative') {
-      return TEMPLATES.filter(
-        (t) =>
-          t.id.startsWith('canva') ||
-          t.id === 'santoso' ||
-          t.id === 'sydney' ||
-          t.id === 'enhancv' ||
-          ['marginalia', 'dossier', 'monogram', 'binder_tabs', 'competency_radar'].includes(t.id)
+      return TEMPLATES.filter((t) =>
+        ['banner', 'timeline', 'bars', 'bento', 'nova', 'aurora', 'monogram', 'ribbon', 'obsidian'].includes(t.id)
       );
     }
     return TEMPLATES;
@@ -147,14 +138,6 @@ export const DesignStudioPanel: React.FC<DesignStudioPanelProps> = ({
       id: c.value.toLowerCase(),
       name: c.name,
       color: c.value,
-    }));
-  }, []);
-
-  const fontRadioItems = useMemo<HorizontalSnapRadioItem[]>(() => {
-    return FONT_METAS.map((f) => ({
-      id: f.id.toLowerCase(),
-      name: f.name,
-      subtitle: f.category,
     }));
   }, []);
 
@@ -612,980 +595,134 @@ export const DesignStudioPanel: React.FC<DesignStudioPanelProps> = ({
         {/* ===================== SECTION 3: TYPOGRAPHY ===================== */}
         {activeSection === 'typography' && (() => {
           const defaults = getEffectiveTypographyDefaults(resume.templateId);
-
           const currentHeadingFont = typography.headingFont || resume.fontFamily || defaults.headingFont;
-          const currentHeadingSize = typography.sizes?.primaryHeading ?? defaults.headingSize;
-          const currentHeadingWeight = typography.weights?.primaryHeading || defaults.headingWeight;
+          const currentBodyFont = typography.bodyFont || typography.primaryFont || resume.fontFamily || defaults.bodyFont;
+          const currentFontSize = typography.sizes?.body ?? defaults.bodySize ?? 14;
+          const currentLineHeight = typography.lineHeight ?? defaults.lineHeight ?? 1.45;
 
-          const currentRoleFont = typography.roleFont || resume.fontFamily || defaults.roleFont;
-          const currentRoleSize = typography.sizes?.secondaryHeading ?? defaults.roleSize;
-          const currentRoleWeight = typography.weights?.secondaryHeading || defaults.roleWeight;
-
-          const currentSectionFont = typography.sectionFont || resume.fontFamily || defaults.sectionFont;
-          const currentSectionSize = typography.sizes?.sectionTitle ?? defaults.sectionSize;
-          const currentSectionWeight = typography.weights?.sectionTitle || defaults.sectionWeight;
-
-          const currentBodyFont = typography.bodyFont || resume.fontFamily || defaults.bodyFont;
-          const currentBodySize = typography.sizes?.body ?? defaults.bodySize;
-          const currentBodyWeight = typography.weights?.body || defaults.bodyWeight;
-          const currentLineHeight = typography.lineHeight ?? defaults.lineHeight;
-
-          const getFontCssVar = (font: FontFamily) =>
-            `var(--font-${font === 'space_grotesk' ? 'space-grotesk' : font})`;
-
-          const weightNum = (w: FontWeight) =>
-            w === 'light' ? 300 : w === 'medium' ? 500 : w === 'semibold' ? 600 : w === 'bold' ? 700 : 400;
-
-          const RECOMMENDED_HEADING_SIZES = [
-            { sz: 21.3, label: '16pt (21.3px)' },
-            { sz: 24, label: '18pt (24px)' },
-            { sz: 26.7, label: '20pt (26.7px) ★ Rec' },
-            { sz: 32, label: '24pt (32px)' },
-            { sz: 38, label: '28.5pt (38px)' },
-            { sz: 44, label: '33pt (44px)' },
-          ];
-
-          const RECOMMENDED_ROLE_SIZES = [
-            { sz: 13.3, label: '10pt (13.3px)' },
-            { sz: 14, label: '10.5pt (14px)' },
-            { sz: 14.7, label: '11pt (14.7px) ★ Rec' },
-            { sz: 16, label: '12pt (16px)' },
-            { sz: 17.3, label: '13pt (17.3px)' },
-          ];
-
-          const RECOMMENDED_SECTION_SIZES = [
-            { sz: 16, label: '12pt (16px)' },
-            { sz: 17.3, label: '13pt (17.3px)' },
-            { sz: 18.7, label: '14pt (18.7px) ★ Rec' },
-            { sz: 20, label: '15pt (20px)' },
-            { sz: 21.3, label: '16pt (21.3px)' },
-          ];
-
-          const RECOMMENDED_BODY_SIZES = [
-            { sz: 13.3, label: '10pt (13.3px)' },
-            { sz: 14, label: '10.5pt (14px)' },
-            { sz: 14.7, label: '11pt (14.7px) ★ Ideal' },
-            { sz: 15.3, label: '11.5pt (15.3px)' },
-            { sz: 16, label: '12pt (16px)' },
-          ];
+          const updateTypo = (patch: Partial<TypographySettings>, nextBodyFont?: FontFamily) => {
+            onChange({
+              ...(nextBodyFont ? { fontFamily: nextBodyFont } : {}),
+              typography: {
+                ...typography,
+                ...patch,
+              },
+            });
+          };
 
           return (
-            <div className={isMinimal ? 'space-y-3' : 'space-y-5'}>
-              {isMinimal ? (
-                /* Minimal Mobile Bottom Sheet View with Category Tabs */
-                <div className="space-y-3">
-                  {/* Category Switcher Tabs */}
-                  <div className="grid grid-cols-4 gap-1 p-1 bg-slate-100 dark:bg-muted/60 rounded-xl">
-                    {[
-                      { id: 'heading', label: 'Heading' },
-                      { id: 'role', label: 'Role' },
-                      { id: 'section', label: 'Section' },
-                      { id: 'body', label: 'Body' },
-                    ].map((tab) => (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        onClick={() => setMinimalTypoCategory(tab.id as any)}
-                        className={`py-1.5 px-1 rounded-lg text-[11px] font-bold text-center transition-all cursor-pointer ${
-                          minimalTypoCategory === tab.id
-                            ? 'bg-white dark:bg-card text-emerald-700 dark:text-emerald-400 shadow-xs'
-                            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
-                        }`}
-                      >
-                        {tab.label}
-                      </button>
-                    ))}
-                  </div>
-
-                  {/* Active Minimal Category Controls */}
-                  {minimalTypoCategory === 'heading' && (
-                    <div className="space-y-2.5 bg-white dark:bg-card p-3 rounded-xl border border-slate-200 dark:border-border">
-                      <div className="flex items-center justify-between text-xs font-bold text-slate-800 dark:text-foreground">
-                        <div>
-                          <span>Heading Font &amp; Size</span>
-                          <span className="block text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">
-                            Recommended: 16–20 pt (21–27px)
-                          </span>
-                        </div>
-                        <span className="text-emerald-700 dark:text-emerald-400 font-mono text-[11px]">
-                          {currentHeadingSize}px ({Math.round(currentHeadingSize * 0.75 * 10) / 10}pt)
-                        </span>
-                      </div>
-                      <select
-                        value={currentHeadingFont}
-                        onChange={(e) => updateTypography({ headingFont: e.target.value as FontFamily })}
-                        className="w-full p-2 text-xs rounded-lg border border-slate-200 dark:border-border bg-slate-50 dark:bg-muted text-slate-800 dark:text-foreground font-medium"
-                      >
-                        {FONT_METAS.map((f) => (
-                          <option key={f.id} value={f.id}>
-                            {f.name} ({f.category})
-                          </option>
-                        ))}
-                      </select>
-                      <div className="flex items-center gap-3">
-                        <input
-                          type="range"
-                          min={20}
-                          max={76}
-                          step={1}
-                          value={currentHeadingSize}
-                          onChange={(e) => updateTypographySizes({ primaryHeading: parseFloat(e.target.value) })}
-                          className="flex-1 accent-emerald-600 cursor-pointer"
-                        />
-                        <span className="text-xs font-bold w-12 text-right">{currentHeadingSize}px</span>
-                      </div>
-                      <div className="flex flex-wrap gap-1 pt-0.5">
-                        {RECOMMENDED_HEADING_SIZES.map((item) => (
-                          <button
-                            key={item.sz}
-                            type="button"
-                            onClick={() => updateTypographySizes({ primaryHeading: item.sz })}
-                            className={`px-1.5 py-0.5 rounded text-[10px] font-bold transition-all cursor-pointer ${
-                              Math.abs(currentHeadingSize - item.sz) < 0.4
-                                ? 'bg-emerald-600 text-white shadow-2xs'
-                                : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-muted dark:text-slate-300'
-                            }`}
-                          >
-                            {item.label}
-                          </button>
-                        ))}
-                      </div>
-                      <div className="flex gap-1 overflow-x-auto no-scrollbar pt-1">
-                        {(['light', 'normal', 'medium', 'semibold', 'bold'] as FontWeight[]).map((w) => (
-                          <button
-                            key={w}
-                            type="button"
-                            onClick={() => updateTypographyWeights({ primaryHeading: w })}
-                            className={`flex-1 py-1 px-1.5 rounded-md text-[10px] font-bold uppercase transition-all cursor-pointer ${
-                              currentHeadingWeight === w
-                                ? 'bg-emerald-600 text-white'
-                                : 'bg-slate-100 dark:bg-muted text-slate-600 dark:text-slate-300'
-                            }`}
-                          >
-                            {w}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {minimalTypoCategory === 'role' && (
-                    <div className="space-y-2.5 bg-white dark:bg-card p-3 rounded-xl border border-slate-200 dark:border-border">
-                      <div className="flex items-center justify-between text-xs font-bold text-slate-800 dark:text-foreground">
-                        <div>
-                          <span>Target Role Font &amp; Size</span>
-                          <span className="block text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">
-                            Recommended: 10–12 pt (13–16px)
-                          </span>
-                        </div>
-                        <span className="text-emerald-700 dark:text-emerald-400 font-mono text-[11px]">
-                          {currentRoleSize}px ({Math.round(currentRoleSize * 0.75 * 10) / 10}pt)
-                        </span>
-                      </div>
-                      <select
-                        value={currentRoleFont}
-                        onChange={(e) => updateTypography({ roleFont: e.target.value as FontFamily })}
-                        className="w-full p-2 text-xs rounded-lg border border-slate-200 dark:border-border bg-slate-50 dark:bg-muted text-slate-800 dark:text-foreground font-medium"
-                      >
-                        {FONT_METAS.map((f) => (
-                          <option key={f.id} value={f.id}>
-                            {f.name} ({f.category})
-                          </option>
-                        ))}
-                      </select>
-                      <div className="flex items-center gap-3">
-                        <input
-                          type="range"
-                          min={10}
-                          max={24}
-                          step={0.5}
-                          value={currentRoleSize}
-                          onChange={(e) => updateTypographySizes({ secondaryHeading: parseFloat(e.target.value) })}
-                          className="flex-1 accent-emerald-600 cursor-pointer"
-                        />
-                        <span className="text-xs font-bold w-12 text-right">{currentRoleSize}px</span>
-                      </div>
-                      <div className="flex flex-wrap gap-1 pt-0.5">
-                        {RECOMMENDED_ROLE_SIZES.map((item) => (
-                          <button
-                            key={item.sz}
-                            type="button"
-                            onClick={() => updateTypographySizes({ secondaryHeading: item.sz })}
-                            className={`px-1.5 py-0.5 rounded text-[10px] font-bold transition-all cursor-pointer ${
-                              Math.abs(currentRoleSize - item.sz) < 0.4
-                                ? 'bg-emerald-600 text-white shadow-2xs'
-                                : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-muted dark:text-slate-300'
-                            }`}
-                          >
-                            {item.label}
-                          </button>
-                        ))}
-                      </div>
-                      <div className="flex gap-1 overflow-x-auto no-scrollbar pt-1">
-                        {(['normal', 'medium', 'semibold', 'bold'] as FontWeight[]).map((w) => (
-                          <button
-                            key={w}
-                            type="button"
-                            onClick={() => updateTypographyWeights({ secondaryHeading: w })}
-                            className={`flex-1 py-1 px-1.5 rounded-md text-[10px] font-bold uppercase transition-all cursor-pointer ${
-                              currentRoleWeight === w
-                                ? 'bg-emerald-600 text-white'
-                                : 'bg-slate-100 dark:bg-muted text-slate-600 dark:text-slate-300'
-                            }`}
-                          >
-                            {w}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {minimalTypoCategory === 'section' && (
-                    <div className="space-y-2.5 bg-white dark:bg-card p-3 rounded-xl border border-slate-200 dark:border-border">
-                      <div className="flex items-center justify-between text-xs font-bold text-slate-800 dark:text-foreground">
-                        <div>
-                          <span>Section Header Font &amp; Size</span>
-                          <span className="block text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">
-                            Recommended: 12–16 pt (16–21px)
-                          </span>
-                        </div>
-                        <span className="text-emerald-700 dark:text-emerald-400 font-mono text-[11px]">
-                          {currentSectionSize}px ({Math.round(currentSectionSize * 0.75 * 10) / 10}pt)
-                        </span>
-                      </div>
-                      <select
-                        value={currentSectionFont}
-                        onChange={(e) => updateTypography({ sectionFont: e.target.value as FontFamily })}
-                        className="w-full p-2 text-xs rounded-lg border border-slate-200 dark:border-border bg-slate-50 dark:bg-muted text-slate-800 dark:text-foreground font-medium"
-                      >
-                        {FONT_METAS.map((f) => (
-                          <option key={f.id} value={f.id}>
-                            {f.name} ({f.category})
-                          </option>
-                        ))}
-                      </select>
-                      <div className="flex items-center gap-3">
-                        <input
-                          type="range"
-                          min={10}
-                          max={24}
-                          step={0.5}
-                          value={currentSectionSize}
-                          onChange={(e) => updateTypographySizes({ sectionTitle: parseFloat(e.target.value) })}
-                          className="flex-1 accent-emerald-600 cursor-pointer"
-                        />
-                        <span className="text-xs font-bold w-12 text-right">{currentSectionSize}px</span>
-                      </div>
-                      <div className="flex flex-wrap gap-1 pt-0.5">
-                        {RECOMMENDED_SECTION_SIZES.map((item) => (
-                          <button
-                            key={item.sz}
-                            type="button"
-                            onClick={() => updateTypographySizes({ sectionTitle: item.sz })}
-                            className={`px-1.5 py-0.5 rounded text-[10px] font-bold transition-all cursor-pointer ${
-                              Math.abs(currentSectionSize - item.sz) < 0.4
-                                ? 'bg-emerald-600 text-white shadow-2xs'
-                                : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-muted dark:text-slate-300'
-                            }`}
-                          >
-                            {item.label}
-                          </button>
-                        ))}
-                      </div>
-                      <div className="flex gap-1 overflow-x-auto no-scrollbar pt-1">
-                        {(['normal', 'medium', 'semibold', 'bold'] as FontWeight[]).map((w) => (
-                          <button
-                            key={w}
-                            type="button"
-                            onClick={() => updateTypographyWeights({ sectionTitle: w })}
-                            className={`flex-1 py-1 px-1.5 rounded-md text-[10px] font-bold uppercase transition-all cursor-pointer ${
-                              currentSectionWeight === w
-                                ? 'bg-emerald-600 text-white'
-                                : 'bg-slate-100 dark:bg-muted text-slate-600 dark:text-slate-300'
-                            }`}
-                          >
-                            {w}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {minimalTypoCategory === 'body' && (
-                    <div className="space-y-2.5 bg-white dark:bg-card p-3 rounded-xl border border-slate-200 dark:border-border">
-                      <div className="flex items-center justify-between text-xs font-bold text-slate-800 dark:text-foreground">
-                        <div>
-                          <span>Body / Bullets Typography</span>
-                          <span className="block text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">
-                            Recommended: 10–12 pt (11 pt Ideal)
-                          </span>
-                        </div>
-                        <span className="text-emerald-700 dark:text-emerald-400 font-mono text-[11px]">
-                          {currentBodySize}px ({Math.round(currentBodySize * 0.75 * 10) / 10}pt) · {currentLineHeight}×
-                        </span>
-                      </div>
-                      <select
-                        value={currentBodyFont}
-                        onChange={(e) => updateTypography({ bodyFont: e.target.value as FontFamily })}
-                        className="w-full p-2 text-xs rounded-lg border border-slate-200 dark:border-border bg-slate-50 dark:bg-muted text-slate-800 dark:text-foreground font-medium"
-                      >
-                        {FONT_METAS.map((f) => (
-                          <option key={f.id} value={f.id}>
-                            {f.name} ({f.category})
-                          </option>
-                        ))}
-                      </select>
-                      <div className="flex items-center gap-3">
-                        <span className="text-[11px] font-semibold text-slate-500 w-8">Size:</span>
-                        <input
-                          type="range"
-                          min={9}
-                          max={16}
-                          step={0.5}
-                          value={currentBodySize}
-                          onChange={(e) => updateTypographySizes({ body: parseFloat(e.target.value) })}
-                          className="flex-1 accent-emerald-600 cursor-pointer"
-                        />
-                        <span className="text-xs font-bold w-12 text-right">{currentBodySize}px</span>
-                      </div>
-                      <div className="flex flex-wrap gap-1 pt-0.5">
-                        {RECOMMENDED_BODY_SIZES.map((item) => (
-                          <button
-                            key={item.sz}
-                            type="button"
-                            onClick={() => updateTypographySizes({ body: item.sz })}
-                            className={`px-1.5 py-0.5 rounded text-[10px] font-bold transition-all cursor-pointer ${
-                              Math.abs(currentBodySize - item.sz) < 0.4
-                                ? 'bg-emerald-600 text-white shadow-2xs'
-                                : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-muted dark:text-slate-300'
-                            }`}
-                          >
-                            {item.label}
-                          </button>
-                        ))}
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <span className="text-[11px] font-semibold text-slate-500 w-8">Line:</span>
-                        <input
-                          type="range"
-                          min={1.0}
-                          max={2.2}
-                          step={0.05}
-                          value={currentLineHeight}
-                          onChange={(e) => updateTypography({ lineHeight: parseFloat(e.target.value) })}
-                          className="flex-1 accent-emerald-600 cursor-pointer"
-                        />
-                        <span className="text-xs font-bold w-12 text-right">{currentLineHeight}×</span>
-                      </div>
-                    </div>
-                  )}
+            <div className={isMinimal ? 'space-y-3' : 'space-y-4'}>
+              <div className="p-4 bg-white dark:bg-card border border-slate-200 dark:border-border rounded-2xl shadow-2xs space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                    Typography
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onChange({
+                        fontFamily: getTemplateDefaults(resume.templateId).fontFamily,
+                        typography: undefined,
+                      })
+                    }
+                    className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 hover:underline cursor-pointer"
+                  >
+                    Reset defaults
+                  </button>
                 </div>
-              ) : (
-                /* Full Desktop View */
-                <>
-                  {/* Top Header & Reset Defaults Bar */}
-                  <div className="flex items-center justify-between pb-1 border-b border-slate-200 dark:border-border">
-                    <div>
-                      <h3 className="text-xs font-bold text-slate-800 dark:text-foreground uppercase tracking-wider">
-                        Typography Controls
-                      </h3>
-                      <p className="text-[11px] text-slate-500 dark:text-muted-foreground mt-0.5">
-                        Customize typography hierarchy for headings, roles, sections, and body bullets.
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onChange({
-                          typography: undefined,
-                        });
-                      }}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 bg-white dark:bg-card border border-slate-200 dark:border-border rounded-lg shadow-2xs hover:bg-slate-50 transition-colors cursor-pointer"
-                      title="Reset all fonts and sizes to the template default"
-                    >
-                      <RotateCcw className="w-3.5 h-3.5" />
-                      <span>Reset Defaults</span>
-                    </button>
-                  </div>
 
-                  {/* Quick Scale Presets Bar */}
-                  <div className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-xl shadow-2xs p-3 flex flex-wrap items-center justify-between gap-2.5">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-slate-700 dark:text-slate-300">Quick Scale:</span>
-                      {[
-                        { id: 'compact', label: 'Compact (-10%)', scale: 0.9 },
-                        { id: 'normal', label: 'Template Standard', scale: 1.0 },
-                        { id: 'large', label: 'Spacious (+10%)', scale: 1.1 },
-                      ].map((s) => (
-                        <button
-                          key={s.id}
-                          type="button"
-                          onClick={() => {
-                            updateTypographySizes({
-                              primaryHeading: Math.round(defaults.headingSize * s.scale * 2) / 2,
-                              secondaryHeading: Math.round(defaults.roleSize * s.scale * 2) / 2,
-                              sectionTitle: Math.round(defaults.sectionSize * s.scale * 2) / 2,
-                              body: Math.round(defaults.bodySize * s.scale * 2) / 2,
-                            });
-                          }}
-                          className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-border bg-slate-50 hover:bg-slate-100 dark:bg-muted text-[11px] font-bold text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
-                        >
-                          {s.label}
-                        </button>
+                <div className={isMinimal ? 'grid grid-cols-2 sm:grid-cols-4 gap-3 items-end' : 'space-y-3.5'}>
+                  {/* Heading font */}
+                  <div className="space-y-1">
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      Heading font
+                    </label>
+                    <select
+                      value={currentHeadingFont}
+                      onChange={(e) => {
+                        const font = e.target.value as FontFamily;
+                        updateTypo({ headingFont: font, sectionFont: font });
+                      }}
+                      className="w-full p-2 bg-slate-50 dark:bg-background border border-slate-200 dark:border-border rounded-xl text-xs font-semibold text-slate-800 dark:text-foreground cursor-pointer focus:bg-white dark:focus:bg-card focus:border-emerald-600 focus:outline-none"
+                    >
+                      {FONT_METAS.map((f) => (
+                        <option key={f.id} value={f.id}>
+                          {f.name}
+                        </option>
                       ))}
+                    </select>
+                  </div>
+
+                  {/* Body font */}
+                  <div className="space-y-1">
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      Body font
+                    </label>
+                    <select
+                      value={currentBodyFont}
+                      onChange={(e) => {
+                        const font = e.target.value as FontFamily;
+                        updateTypo({ bodyFont: font, primaryFont: font, roleFont: font }, font);
+                      }}
+                      className="w-full p-2 bg-slate-50 dark:bg-background border border-slate-200 dark:border-border rounded-xl text-xs font-semibold text-slate-800 dark:text-foreground cursor-pointer focus:bg-white dark:focus:bg-card focus:border-emerald-600 focus:outline-none"
+                    >
+                      {FONT_METAS.map((f) => (
+                        <option key={f.id} value={f.id}>
+                          {f.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Font size */}
+                  <div className="space-y-1.5">
+                    <div className="flex justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      <span>Font size</span>
+                      <span className="font-mono text-slate-500 dark:text-muted-foreground">
+                        {currentFontSize}px
+                      </span>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        updateTypographySizes({
-                          primaryHeading: 26.7, // 20 pt (recommended 16-20 pt)
-                          secondaryHeading: 14.7, // 11 pt (recommended 10-12 pt)
-                          sectionTitle: 18.7, // 14 pt (recommended 12-16 pt)
-                          body: 14.7, // 11 pt (ideal balance)
+                    <input
+                      type="range"
+                      min="10"
+                      max="17"
+                      step="0.5"
+                      value={currentFontSize}
+                      onChange={(e) => {
+                        const nextSize = parseFloat(e.target.value);
+                        updateTypo({
+                          sizes: {
+                            ...(typography.sizes || {}),
+                            body: nextSize,
+                          },
                         });
                       }}
-                      className="px-2.5 py-1 rounded-lg border border-emerald-500/50 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 text-[11px] font-bold text-emerald-800 dark:text-emerald-300 transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
-                      title="Apply recommended resume standards: 11pt Body (ideal balance), 14pt Sections, 20pt Heading"
-                    >
-                      <Sparkles className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                      <span>★ Apply Recommended Sizes</span>
-                    </button>
+                      className="w-full accent-emerald-600"
+                    />
                   </div>
 
-                  {/* 1. Heading Font & Size Card */}
-                  <div className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-2xl shadow-xs p-4 space-y-3.5">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
-                          <Type className="w-4 h-4 stroke-[2.5]" />
-                        </div>
-                        <div>
-                          <h4 className="text-xs font-bold text-slate-900 dark:text-foreground">Heading Font &amp; Size</h4>
-                          <div className="flex items-center gap-2 mt-0.5">
-                            <span className="text-[10px] text-slate-400 font-medium">Candidate Name / Primary Header</span>
-                            <span className="text-[9.5px] font-bold px-1.5 py-0.2 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200/50">
-                              Recommended: 16–20 pt (21–27px)
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-bold border border-emerald-200/60 dark:border-emerald-800">
-                        {currentHeadingSize}px · {Math.round(currentHeadingSize * 0.75 * 10) / 10}pt
+                  {/* Line height */}
+                  <div className="space-y-1.5">
+                    <div className="flex justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      <span>Line height</span>
+                      <span className="font-mono text-slate-500 dark:text-muted-foreground">
+                        {currentLineHeight}
                       </span>
                     </div>
-
-                    {/* Font Dropdown */}
-                    <div className="space-y-1">
-                      <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Font Family</label>
-                      <select
-                        value={currentHeadingFont}
-                        onChange={(e) => updateTypography({ headingFont: e.target.value as FontFamily })}
-                        className="w-full p-2.5 text-xs rounded-xl border border-slate-200 dark:border-border bg-slate-50/70 dark:bg-muted text-slate-900 dark:text-foreground font-semibold"
-                      >
-                        {FONT_METAS.map((f) => (
-                          <option key={f.id} value={f.id}>
-                            {f.name} ({f.category} — {f.vibe})
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    {/* Size Slider & Chips */}
-                    <div className="space-y-1.5">
-                      <div className="flex justify-between items-center text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                        <span>Font Size</span>
-                        <span className="font-mono text-emerald-700 font-bold">{currentHeadingSize}px</span>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <button
-                          type="button"
-                          onClick={() => updateTypographySizes({ primaryHeading: Math.max(20, currentHeadingSize - 1) })}
-                          className="w-7 h-7 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-700 cursor-pointer"
-                        >
-                          -
-                        </button>
-                        <input
-                          type="range"
-                          min={20}
-                          max={76}
-                          step={1}
-                          value={currentHeadingSize}
-                          onChange={(e) => updateTypographySizes({ primaryHeading: parseFloat(e.target.value) })}
-                          className="flex-1 accent-emerald-600 cursor-pointer h-1.5 bg-slate-200 rounded-lg"
-                        />
-                        <button
-                          type="button"
-                          onClick={() => updateTypographySizes({ primaryHeading: Math.min(76, currentHeadingSize + 1) })}
-                          className="w-7 h-7 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-700 cursor-pointer"
-                        >
-                          +
-                        </button>
-                      </div>
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {RECOMMENDED_HEADING_SIZES.map((item) => (
-                          <button
-                            key={item.sz}
-                            type="button"
-                            onClick={() => updateTypographySizes({ primaryHeading: item.sz })}
-                            className={`px-2 py-0.5 rounded-md text-[10.5px] font-bold transition-all cursor-pointer ${
-                              Math.abs(currentHeadingSize - item.sz) < 0.4
-                                ? 'bg-emerald-600 text-white shadow-2xs'
-                                : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-muted dark:text-slate-300'
-                            }`}
-                          >
-                            {item.label}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Weight Selector */}
-                    <div className="space-y-1">
-                      <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Font Weight</label>
-                      <div className="flex gap-1.5">
-                        {(['light', 'normal', 'medium', 'semibold', 'bold'] as FontWeight[]).map((w) => (
-                          <button
-                            key={w}
-                            type="button"
-                            onClick={() => updateTypographyWeights({ primaryHeading: w })}
-                            className={`flex-1 py-1.5 rounded-lg text-xs font-bold uppercase transition-all cursor-pointer ${
-                              currentHeadingWeight === w
-                                ? 'bg-emerald-600 text-white shadow-2xs'
-                                : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
-                            }`}
-                          >
-                            {w}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Live Preview Strip */}
-                    <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center overflow-hidden min-h-[46px]">
-                      <div
-                        style={{
-                          fontFamily: getFontCssVar(currentHeadingFont),
-                          fontSize: `${Math.min(currentHeadingSize, 34)}px`,
-                          fontWeight: weightNum(currentHeadingWeight),
-                        }}
-                        className="text-slate-900 leading-none truncate max-w-full text-center"
-                      >
-                        {resume.personalInfo?.fullName || 'Rahul Kumar'}
-                      </div>
-                    </div>
+                    <input
+                      type="range"
+                      min="1.2"
+                      max="1.9"
+                      step="0.05"
+                      value={currentLineHeight}
+                      onChange={(e) =>
+                        updateTypo({ lineHeight: parseFloat(e.target.value) })
+                      }
+                      className="w-full accent-emerald-600"
+                    />
                   </div>
-
-                  {/* 2. Target Role Font & Size Card */}
-                  <div className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-2xl shadow-xs p-4 space-y-3.5">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
-                          <Sparkles className="w-4 h-4 stroke-[2.5]" />
-                        </div>
-                        <div>
-                          <h4 className="text-xs font-bold text-slate-900 dark:text-foreground">Target Role Font &amp; Size</h4>
-                          <div className="flex items-center gap-2 mt-0.5">
-                            <span className="text-[10px] text-slate-400 font-medium">Job Title / Role Subtitle</span>
-                            <span className="text-[9.5px] font-bold px-1.5 py-0.2 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200/50">
-                              Recommended: 10–12 pt (13–16px)
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-bold border border-emerald-200/60 dark:border-emerald-800">
-                        {currentRoleSize}px · {Math.round(currentRoleSize * 0.75 * 10) / 10}pt
-                      </span>
-                    </div>
-
-                    {/* Font Dropdown */}
-                    <div className="space-y-1">
-                      <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Font Family</label>
-                      <select
-                        value={currentRoleFont}
-                        onChange={(e) => updateTypography({ roleFont: e.target.value as FontFamily })}
-                        className="w-full p-2.5 text-xs rounded-xl border border-slate-200 dark:border-border bg-slate-50/70 dark:bg-muted text-slate-900 dark:text-foreground font-semibold"
-                      >
-                        {FONT_METAS.map((f) => (
-                          <option key={f.id} value={f.id}>
-                            {f.name} ({f.category} — {f.vibe})
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    {/* Size Slider & Chips */}
-                    <div className="space-y-1.5">
-                      <div className="flex justify-between items-center text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                        <span>Font Size</span>
-                        <span className="font-mono text-emerald-700 font-bold">{currentRoleSize}px</span>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <button
-                          type="button"
-                          onClick={() => updateTypographySizes({ secondaryHeading: Math.max(10, currentRoleSize - 0.5) })}
-                          className="w-7 h-7 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-700 cursor-pointer"
-                        >
-                          -
-                        </button>
-                        <input
-                          type="range"
-                          min={10}
-                          max={24}
-                          step={0.5}
-                          value={currentRoleSize}
-                          onChange={(e) => updateTypographySizes({ secondaryHeading: parseFloat(e.target.value) })}
-                          className="flex-1 accent-emerald-600 cursor-pointer h-1.5 bg-slate-200 rounded-lg"
-                        />
-                        <button
-                          type="button"
-                          onClick={() => updateTypographySizes({ secondaryHeading: Math.min(24, currentRoleSize + 0.5) })}
-                          className="w-7 h-7 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-700 cursor-pointer"
-                        >
-                          +
-                        </button>
-                      </div>
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {RECOMMENDED_ROLE_SIZES.map((item) => (
-                          <button
-                            key={item.sz}
-                            type="button"
-                            onClick={() => updateTypographySizes({ secondaryHeading: item.sz })}
-                            className={`px-2 py-0.5 rounded-md text-[10.5px] font-bold transition-all cursor-pointer ${
-                              Math.abs(currentRoleSize - item.sz) < 0.4
-                                ? 'bg-emerald-600 text-white shadow-2xs'
-                                : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-muted dark:text-slate-300'
-                            }`}
-                          >
-                            {item.label}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Weight Selector */}
-                    <div className="space-y-1">
-                      <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Font Weight</label>
-                      <div className="flex gap-1.5">
-                        {(['normal', 'medium', 'semibold', 'bold'] as FontWeight[]).map((w) => (
-                          <button
-                            key={w}
-                            type="button"
-                            onClick={() => updateTypographyWeights({ secondaryHeading: w })}
-                            className={`flex-1 py-1.5 rounded-lg text-xs font-bold uppercase transition-all cursor-pointer ${
-                              currentRoleWeight === w
-                                ? 'bg-emerald-600 text-white shadow-2xs'
-                                : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
-                            }`}
-                          >
-                            {w}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Live Preview Strip */}
-                    <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center min-h-[40px]">
-                      <div
-                        style={{
-                          fontFamily: getFontCssVar(currentRoleFont),
-                          fontSize: `${currentRoleSize}px`,
-                          fontWeight: weightNum(currentRoleWeight),
-                        }}
-                        className="text-slate-800 tracking-wide uppercase truncate"
-                      >
-                        {resume.personalInfo?.jobTitle || 'Lead Software Engineer'}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* 3. Section Header Font & Size Card */}
-                  <div className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-2xl shadow-xs p-4 space-y-3.5">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
-                          <Layers className="w-4 h-4 stroke-[2.5]" />
-                        </div>
-                        <div>
-                          <h4 className="text-xs font-bold text-slate-900 dark:text-foreground">Section Header Font &amp; Size</h4>
-                          <div className="flex items-center gap-2 mt-0.5">
-                            <span className="text-[10px] text-slate-400 font-medium">Experience, Education &amp; Skills Titles</span>
-                            <span className="text-[9.5px] font-bold px-1.5 py-0.2 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200/50">
-                              Recommended: 12–16 pt (16–21px)
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-bold border border-emerald-200/60 dark:border-emerald-800">
-                        {currentSectionSize}px · {Math.round(currentSectionSize * 0.75 * 10) / 10}pt
-                      </span>
-                    </div>
-
-                    {/* Font Dropdown */}
-                    <div className="space-y-1">
-                      <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Font Family</label>
-                      <select
-                        value={currentSectionFont}
-                        onChange={(e) => updateTypography({ sectionFont: e.target.value as FontFamily })}
-                        className="w-full p-2.5 text-xs rounded-xl border border-slate-200 dark:border-border bg-slate-50/70 dark:bg-muted text-slate-900 dark:text-foreground font-semibold"
-                      >
-                        {FONT_METAS.map((f) => (
-                          <option key={f.id} value={f.id}>
-                            {f.name} ({f.category} — {f.vibe})
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    {/* Size Slider & Chips */}
-                    <div className="space-y-1.5">
-                      <div className="flex justify-between items-center text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                        <span>Font Size</span>
-                        <span className="font-mono text-emerald-700 font-bold">{currentSectionSize}px</span>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <button
-                          type="button"
-                          onClick={() => updateTypographySizes({ sectionTitle: Math.max(10, currentSectionSize - 0.5) })}
-                          className="w-7 h-7 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-700 cursor-pointer"
-                        >
-                          -
-                        </button>
-                        <input
-                          type="range"
-                          min={10}
-                          max={24}
-                          step={0.5}
-                          value={currentSectionSize}
-                          onChange={(e) => updateTypographySizes({ sectionTitle: parseFloat(e.target.value) })}
-                          className="flex-1 accent-emerald-600 cursor-pointer h-1.5 bg-slate-200 rounded-lg"
-                        />
-                        <button
-                          type="button"
-                          onClick={() => updateTypographySizes({ sectionTitle: Math.min(24, currentSectionSize + 0.5) })}
-                          className="w-7 h-7 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-700 cursor-pointer"
-                        >
-                          +
-                        </button>
-                      </div>
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {RECOMMENDED_SECTION_SIZES.map((item) => (
-                          <button
-                            key={item.sz}
-                            type="button"
-                            onClick={() => updateTypographySizes({ sectionTitle: item.sz })}
-                            className={`px-2 py-0.5 rounded-md text-[10.5px] font-bold transition-all cursor-pointer ${
-                              Math.abs(currentSectionSize - item.sz) < 0.4
-                                ? 'bg-emerald-600 text-white shadow-2xs'
-                                : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-muted dark:text-slate-300'
-                            }`}
-                          >
-                            {item.label}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Weight Selector */}
-                    <div className="space-y-1">
-                      <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Font Weight</label>
-                      <div className="flex gap-1.5">
-                        {(['normal', 'medium', 'semibold', 'bold'] as FontWeight[]).map((w) => (
-                          <button
-                            key={w}
-                            type="button"
-                            onClick={() => updateTypographyWeights({ sectionTitle: w })}
-                            className={`flex-1 py-1.5 rounded-lg text-xs font-bold uppercase transition-all cursor-pointer ${
-                              currentSectionWeight === w
-                                ? 'bg-emerald-600 text-white shadow-2xs'
-                                : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
-                            }`}
-                          >
-                            {w}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Live Preview Strip */}
-                    <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center min-h-[40px]">
-                      <div
-                        style={{
-                          fontFamily: getFontCssVar(currentSectionFont),
-                          fontSize: `${currentSectionSize}px`,
-                          fontWeight: weightNum(currentSectionWeight),
-                        }}
-                        className="text-slate-900 tracking-wider uppercase"
-                      >
-                        WORK EXPERIENCE
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* 4. Body / Bullets Typography Card */}
-                  <div className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-2xl shadow-xs p-4 space-y-3.5">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
-                          <FileText className="w-4 h-4 stroke-[2.5]" />
-                        </div>
-                        <div>
-                          <h4 className="text-xs font-bold text-slate-900 dark:text-foreground">Body / Bullets Typography</h4>
-                          <div className="flex items-center gap-2 mt-0.5">
-                            <span className="text-[10px] text-slate-400 font-medium">Paragraphs, Highlights &amp; Bullet Points</span>
-                            <span className="text-[9.5px] font-bold px-1.5 py-0.2 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200/50">
-                              Recommended: 10–12 pt · 11 pt Ideal (14.7px)
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-bold border border-emerald-200/60 dark:border-emerald-800">
-                        {currentBodySize}px · {currentLineHeight}×
-                      </span>
-                    </div>
-
-                    {/* Font Dropdown */}
-                    <div className="space-y-1">
-                      <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Font Family</label>
-                      <select
-                        value={currentBodyFont}
-                        onChange={(e) => updateTypography({ bodyFont: e.target.value as FontFamily })}
-                        className="w-full p-2.5 text-xs rounded-xl border border-slate-200 dark:border-border bg-slate-50/70 dark:bg-muted text-slate-900 dark:text-foreground font-semibold"
-                      >
-                        {FONT_METAS.map((f) => (
-                          <option key={f.id} value={f.id}>
-                            {f.name} ({f.category} — {f.vibe})
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    {/* Size Slider & Chips */}
-                    <div className="space-y-1.5">
-                      <div className="flex justify-between items-center text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                        <span>Body Font Size</span>
-                        <span className="font-mono text-emerald-700 font-bold">{currentBodySize}px</span>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <button
-                          type="button"
-                          onClick={() => updateTypographySizes({ body: Math.max(9, currentBodySize - 0.5) })}
-                          className="w-7 h-7 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-700 cursor-pointer"
-                        >
-                          -
-                        </button>
-                        <input
-                          type="range"
-                          min={9}
-                          max={16}
-                          step={0.5}
-                          value={currentBodySize}
-                          onChange={(e) => updateTypographySizes({ body: parseFloat(e.target.value) })}
-                          className="flex-1 accent-emerald-600 cursor-pointer h-1.5 bg-slate-200 rounded-lg"
-                        />
-                        <button
-                          type="button"
-                          onClick={() => updateTypographySizes({ body: Math.min(16, currentBodySize + 0.5) })}
-                          className="w-7 h-7 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-700 cursor-pointer"
-                        >
-                          +
-                        </button>
-                      </div>
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {RECOMMENDED_BODY_SIZES.map((item) => (
-                          <button
-                            key={item.sz}
-                            type="button"
-                            onClick={() => updateTypographySizes({ body: item.sz })}
-                            className={`px-2 py-0.5 rounded-md text-[10.5px] font-bold transition-all cursor-pointer ${
-                              Math.abs(currentBodySize - item.sz) < 0.4
-                                ? 'bg-emerald-600 text-white shadow-2xs'
-                                : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-muted dark:text-slate-300'
-                            }`}
-                          >
-                            {item.label}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Line Height Slider & Chips */}
-                    <div className="space-y-1.5 pt-1">
-                      <div className="flex justify-between items-center text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                        <span>Line Height</span>
-                        <span className="font-mono text-emerald-700 font-bold">{currentLineHeight}×</span>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <input
-                          type="range"
-                          min={1.0}
-                          max={2.2}
-                          step={0.05}
-                          value={currentLineHeight}
-                          onChange={(e) => updateTypography({ lineHeight: parseFloat(e.target.value) })}
-                          className="flex-1 accent-emerald-600 cursor-pointer h-1.5 bg-slate-200 rounded-lg"
-                        />
-                        <span className="text-xs font-bold text-slate-700 w-12 text-right">{currentLineHeight}×</span>
-                      </div>
-                      <div className="flex gap-2 pt-1">
-                        {[
-                          { label: 'Tight (1.25×)', val: 1.25 },
-                          { label: 'Standard (1.50×)', val: 1.5 },
-                          { label: 'Relaxed (1.75×)', val: 1.75 },
-                        ].map((lh) => (
-                          <button
-                            key={lh.val}
-                            type="button"
-                            onClick={() => updateTypography({ lineHeight: lh.val })}
-                            className={`flex-1 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
-                              Math.abs(currentLineHeight - lh.val) < 0.08
-                                ? 'bg-emerald-600 text-white shadow-2xs'
-                                : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
-                            }`}
-                          >
-                            {lh.label}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Weight Selector */}
-                    <div className="space-y-1 pt-1">
-                      <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Font Weight</label>
-                      <div className="flex gap-1.5">
-                        {(['normal', 'medium'] as FontWeight[]).map((w) => (
-                          <button
-                            key={w}
-                            type="button"
-                            onClick={() => updateTypographyWeights({ body: w })}
-                            className={`flex-1 py-1.5 rounded-lg text-xs font-bold uppercase transition-all cursor-pointer ${
-                              currentBodyWeight === w
-                                ? 'bg-emerald-600 text-white shadow-2xs'
-                                : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
-                            }`}
-                          >
-                            {w}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Live Preview Strip */}
-                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                      <div
-                        style={{
-                          fontFamily: getFontCssVar(currentBodyFont),
-                          fontSize: `${currentBodySize}px`,
-                          lineHeight: currentLineHeight,
-                          fontWeight: weightNum(currentBodyWeight),
-                        }}
-                        className="text-slate-800"
-                      >
-                        • Architected scalable web applications using React and Next.js, reducing load times by 32% and enhancing core metrics.
-                      </div>
-                    </div>
-                  </div>
-                </>
-              )}
+                </div>
+              </div>
             </div>
           );
         })()}
@@ -1743,6 +880,31 @@ export const DesignStudioPanel: React.FC<DesignStudioPanelProps> = ({
                   </div>
                 </div>
 
+                {/* Fit to One Page Auto-Scaler */}
+                <div className="p-3.5 bg-white dark:bg-card border border-slate-200 dark:border-border rounded-2xl shadow-2xs flex items-center justify-between gap-3">
+                  <div>
+                    <div className="text-xs font-bold text-slate-800 dark:text-foreground">Fit to One Page</div>
+                    <div className="text-[11px] text-slate-500 dark:text-muted-foreground">
+                      Automatically scales font sizes, margins, and spacing to fit on 1 page.
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={Boolean(layout.fitToOnePage)}
+                    onClick={() => updateLayout({ fitToOnePage: !layout.fitToOnePage })}
+                    className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ${
+                      layout.fitToOnePage ? 'bg-emerald-600' : 'bg-slate-200 dark:bg-slate-700'
+                    }`}
+                  >
+                    <span
+                      className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow transition ${
+                        layout.fitToOnePage ? 'translate-x-4' : 'translate-x-0'
+                      }`}
+                    />
+                  </button>
+                </div>
+
                 {/* Paper Format & Date Format */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="p-3.5 bg-white dark:bg-card border border-slate-200 dark:border-border rounded-2xl shadow-2xs space-y-1.5">
@@ -1754,6 +916,7 @@ export const DesignStudioPanel: React.FC<DesignStudioPanelProps> = ({
                     >
                       <option value="A4">A4 (210 × 297 mm — Global Standard)</option>
                       <option value="Letter">US Letter (8.5 × 11 in — US/Canada)</option>
+                      <option value="Legal">US Legal (8.5 × 14 in — Legal Standard)</option>
                     </select>
                   </div>
 
@@ -1834,6 +997,56 @@ export const DesignStudioPanel: React.FC<DesignStudioPanelProps> = ({
                           spacing: {
                             ...(layout.spacing || {}),
                             betweenSections: parseFloat(e.target.value),
+                          },
+                        })
+                      }
+                      className="w-full"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <div className="flex justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      <span>Page Margins (Left &amp; Right)</span>
+                      <span className="font-mono text-slate-500 dark:text-muted-foreground">
+                        {layout.margins?.leftRight ?? 0.5} in
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min="0.2"
+                      max="1.2"
+                      step="0.05"
+                      value={layout.margins?.leftRight ?? 0.5}
+                      onChange={(e) =>
+                        updateLayout({
+                          margins: {
+                            ...(layout.margins || {}),
+                            leftRight: parseFloat(e.target.value),
+                          },
+                        })
+                      }
+                      className="w-full"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <div className="flex justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      <span>Item Gap</span>
+                      <span className="font-mono text-slate-500 dark:text-muted-foreground">
+                        {layout.spacing?.betweenBlocks ?? 10} pt
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min="0"
+                      max="20"
+                      step="1"
+                      value={layout.spacing?.betweenBlocks ?? 10}
+                      onChange={(e) =>
+                        updateLayout({
+                          spacing: {
+                            ...(layout.spacing || {}),
+                            betweenBlocks: parseFloat(e.target.value),
                           },
                         })
                       }

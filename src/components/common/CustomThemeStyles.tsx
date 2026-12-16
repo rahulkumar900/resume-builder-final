@@ -50,6 +50,8 @@ export const CustomThemeStyles: React.FC<CustomThemeStylesProps> = ({ resume, co
     switch (font) {
       case 'space_grotesk':
         return "var(--font-space-grotesk), 'Space Grotesk', sans-serif";
+      case 'lora':
+        return "var(--font-lora), 'Lora', Georgia, serif";
       case 'fraunces':
         return "var(--font-fraunces), 'Fraunces', Georgia, serif";
       case 'dm_serif':
@@ -93,7 +95,8 @@ export const CustomThemeStyles: React.FC<CustomThemeStylesProps> = ({ resume, co
   const primaryFontCss = getFontFamilyCss(activeFont);
   const headingFontCss = getFontFamilyCss(typography?.headingFont, primaryFontCss);
   const roleFontCss = getFontFamilyCss(typography?.roleFont, primaryFontCss);
-  const sectionFontCss = getFontFamilyCss(typography?.sectionFont, primaryFontCss);
+  const effectiveSectionFont = typography?.sectionFont || typography?.headingFont;
+  const sectionFontCss = getFontFamilyCss(effectiveSectionFont, primaryFontCss);
   const bodyFontCss = getFontFamilyCss(typography?.bodyFont, primaryFontCss);
 
   const formatSize = (size: number | undefined, defaultPx: string) => {
@@ -172,7 +175,7 @@ export const CustomThemeStyles: React.FC<CustomThemeStylesProps> = ({ resume, co
     ${tWeights.secondaryHeading ? `font-weight: ${mapWeight(tWeights.secondaryHeading, '600')} !important;` : ''}
   }` : ''}
 
-  ${tSizes.sectionTitle || typography?.sectionFont || tWeights.sectionTitle ? `
+  ${tSizes.sectionTitle || effectiveSectionFont || tWeights.sectionTitle ? `
   ${scope(
     '[data-ghost-section-title="true"]',
     '[data-ghost-section-title="true"] > div',
@@ -183,7 +186,7 @@ export const CustomThemeStyles: React.FC<CustomThemeStylesProps> = ({ resume, co
     '[data-ghost-section] h3'
   )} {
     ${tSizes.sectionTitle ? `font-size: ${formatSize(tSizes.sectionTitle, '18.7px')} !important;` : ''}
-    ${typography?.sectionFont ? `font-family: ${sectionFontCss} !important;` : ''}
+    ${effectiveSectionFont ? `font-family: ${sectionFontCss} !important;` : ''}
     ${tWeights.sectionTitle ? `font-weight: ${mapWeight(tWeights.sectionTitle, '700')} !important;` : ''}
   }` : ''}
 
@@ -210,6 +213,22 @@ export const CustomThemeStyles: React.FC<CustomThemeStylesProps> = ({ resume, co
     ${tWeights.body ? `font-weight: ${mapWeight(tWeights.body, '400')} !important;` : ''}
     ${typography?.lineHeight && typography.lineHeight !== 1.5 ? `line-height: ${typography.lineHeight} !important;` : ''}
   }
+
+  ${lMargins.topBottom !== undefined || lMargins.leftRight !== undefined ? `
+  ${roots.map((r) => `${r} .a4-page-sheet > div, ${r} > div:not(.a4-page-sheet):not([data-ghost-measurer])`).join(',\n  ')} {
+    ${lMargins.topBottom !== undefined ? `padding-top: ${lMargins.topBottom}in !important; padding-bottom: ${lMargins.topBottom}in !important;` : ''}
+    ${lMargins.leftRight !== undefined ? `padding-left: ${lMargins.leftRight}in !important; padding-right: ${lMargins.leftRight}in !important;` : ''}
+  }` : ''}
+
+  ${lSpacing.betweenSections !== undefined ? `
+  ${scope('[data-ghost-section]')} {
+    margin-bottom: ${lSpacing.betweenSections}pt !important;
+  }` : ''}
+
+  ${lSpacing.betweenBlocks !== undefined ? `
+  ${scope('[data-ghost-item]')} {
+    margin-bottom: ${lSpacing.betweenBlocks}pt !important;
+  }` : ''}
 
   ${scope(
     '[data-ghost-item] b',

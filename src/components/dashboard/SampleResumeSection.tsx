@@ -27,7 +27,7 @@ export const SampleResumeSection: React.FC<SampleResumeSectionProps> = ({
     preview: React.ReactNode;
   }> = [
     {
-      id: 'prawira',
+      id: 'classic',
       name: 'Prawira Modern',
       category: 'Clean Single-Column • Tech & Business',
       preview: <PrawiraCardPreview />,
@@ -39,13 +39,13 @@ export const SampleResumeSection: React.FC<SampleResumeSectionProps> = ({
       preview: <PrawiraCardPreview />,
     },
     {
-      id: 'chastain',
+      id: 'side',
       name: 'Chastain Executive',
       category: 'Serif Hierarchy • Senior & Finance',
       preview: <ChastainCardPreview />,
     },
     {
-      id: 'rahadian',
+      id: 'modern',
       name: 'Rahadian Creative',
       category: 'Minimal Badge • Modern & Ops',
       preview: <RahadianCardPreview />,

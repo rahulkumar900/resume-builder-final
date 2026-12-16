@@ -40,7 +40,7 @@ const POPULAR_ROLES = [
 export const NewResumeModal: React.FC<NewResumeModalProps> = ({
   isOpen,
   onClose,
-  initialTemplateId = 'prawira',
+  initialTemplateId = 'classic',
 }) => {
   const router = useRouter();
   const [step, setStep] = useState<1 | 2>(1);

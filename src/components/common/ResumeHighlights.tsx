@@ -32,6 +32,19 @@ export const ResumeHighlights: React.FC<ResumeHighlightsProps> = ({
   const hasHtml = /<[a-z][\s\S]*>/i.test(rawJoined);
 
   if (hasLi) {
+    // If all items are <li>-based, render a single unified list; if mixed with <p>, render per-item cleanly
+    const allHaveLi = validHighlights.every((h) => /<li[^>]*>/i.test(h));
+    if (!allHaveLi && validHighlights.length > 1) {
+      return (
+        <div className={cn('space-y-1', className)}>
+          {validHighlights.map((h, idx) => (
+            <div key={idx} data-ghost-bullet={idx} className={cn(itemClassName)}>
+              <RichText content={h} />
+            </div>
+          ))}
+        </div>
+      );
+    }
     // Extract individual <li> contents
     const liMatches = rawJoined.match(/<li[^>]*>([\s\S]*?)<\/li>/gi);
     if (liMatches && liMatches.length > 0) {
@@ -41,7 +54,7 @@ export const ResumeHighlights: React.FC<ResumeHighlightsProps> = ({
 
       if (isOrdered) {
         return (
-          <ol className={cn('list-decimal list-outside pl-4 space-y-1 text-[12.5px] leading-normal', className)}>
+          <ol className={cn('list-decimal list-outside pl-4 space-y-1', className)}>
             {items.map((item, i) => (
               <li key={i} data-ghost-bullet={i} className={cn(itemClassName)}>
                 <RichText content={item} as="span" />
@@ -52,7 +65,7 @@ export const ResumeHighlights: React.FC<ResumeHighlightsProps> = ({
       }
 
       return (
-        <ul className={cn('list-disc list-outside pl-4 space-y-1 text-[12.5px] leading-normal', className)}>
+        <ul className={cn('list-disc list-outside pl-4 space-y-1', className)}>
           {items.map((item, i) => (
             <li key={i} data-ghost-bullet={i} className={cn(itemClassName)}>
               <RichText content={item} as="span" />
@@ -67,7 +80,7 @@ export const ResumeHighlights: React.FC<ResumeHighlightsProps> = ({
   // This is regular text type from RichText — do NOT force default bullet points!
   if (hasHtml) {
     return (
-      <div className={cn('rich-text-block space-y-1 text-[12.5px] leading-normal', className)}>
+      <div className={cn('rich-text-block space-y-1', className)}>
         <RichText content={rawJoined} />
       </div>
     );
@@ -90,7 +103,7 @@ export const ResumeHighlights: React.FC<ResumeHighlightsProps> = ({
     });
 
     return (
-      <ul className={cn('list-disc list-outside pl-4 space-y-1 text-[12.5px] leading-normal', className)}>
+      <ul className={cn('list-disc list-outside pl-4 space-y-1', className)}>
         {bulletItems.map((h, i) => (
           <li key={i} data-ghost-bullet={i} className={cn(itemClassName)}>
             <RichText content={h} as="span" />
@@ -103,7 +116,7 @@ export const ResumeHighlights: React.FC<ResumeHighlightsProps> = ({
   // If there are multiple plain text entries in the highlights array, treat as list items
   if (validHighlights.length > 1) {
     return (
-      <ul className={cn('list-disc list-outside pl-4 space-y-1 text-[12.5px] leading-normal', className)}>
+      <ul className={cn('list-disc list-outside pl-4 space-y-1', className)}>
         {validHighlights.map((h, i) => (
           <li key={i} data-ghost-bullet={i} className={cn(itemClassName)}>
             <RichText content={h} as="span" />
@@ -113,10 +126,12 @@ export const ResumeHighlights: React.FC<ResumeHighlightsProps> = ({
     );
   }
 
-  // Single plain text entry without bullet symbols — render as text type from RichText!
+  // Single plain text entry — default to unordered list (<ul>) unless explicitly formatted as <p>
   return (
-    <div className={cn('text-[12.5px] leading-normal', className)}>
-      <RichText content={validHighlights[0]} />
-    </div>
+    <ul className={cn('list-disc list-outside pl-4 space-y-1', className)}>
+      <li data-ghost-bullet={0} className={cn(itemClassName)}>
+        <RichText content={validHighlights[0]} as="span" />
+      </li>
+    </ul>
   );
 };

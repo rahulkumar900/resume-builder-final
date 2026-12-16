@@ -88,7 +88,7 @@ function CreateResumeFlow() {
   const { user, profile } = useAuth();
   const realName = profile?.full_name || user?.user_metadata?.full_name || '';
 
-  const queryTemplate = (searchParams.get('template') as TemplateId) || 'prawira';
+  const queryTemplate = (searchParams.get('template') as TemplateId) || 'classic';
   const queryRole = searchParams.get('targetRole') || searchParams.get('role');
   const initialStep = searchParams.get('step') ? parseInt(searchParams.get('step') as string, 10) : 1;
 
@@ -421,7 +421,7 @@ function CreateResumeFlow() {
   const filteredTemplates = TEMPLATES.filter((tpl) => {
     if (categoryFilter === 'recommended') return recommendedIds.includes(tpl.id);
     if (categoryFilter === 'ats') return tpl.id === 'ats' || tpl.layout === 'single';
-    if (categoryFilter === 'creative') return tpl.id === 'santoso' || tpl.id === 'rahadian' || tpl.id === 'chastain';
+    if (categoryFilter === 'creative') return tpl.id === 'aurora' || tpl.id === 'modern' || tpl.id === 'side';
     return true; // 'all'
   });
 

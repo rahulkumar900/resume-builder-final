@@ -15,6 +15,8 @@ import {
   Outfit,
   Plus_Jakarta_Sans,
   Source_Serif_4,
+  Lora,
+  Merriweather,
   Bricolage_Grotesque,
   Figtree,
 } from 'next/font/google';
@@ -110,22 +112,33 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 const sourceSerif4 = Source_Serif_4({
-  weight: ['400', '600', '700'],
   style: ['normal', 'italic'],
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-source-serif',
 });
 
+const lora = Lora({
+  weight: ['400', '600', '700'],
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-lora',
+});
+
+const merriweather = Merriweather({
+  weight: ['400', '700'],
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-merriweather',
+});
+
 const bricolage = Bricolage_Grotesque({
-  weight: ['500', '700', '800'],
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-bricolage',
 });
 
 const figtree = Figtree({
-  weight: ['400', '500', '600', '700', '800'],
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-figtree',
@@ -297,7 +310,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`h-full antialiased ${inter.variable} ${roboto.variable} ${sourcesans.variable} ${poppins.variable} ${montserrat.variable} ${lato.variable} ${raleway.variable} ${rubik.variable} ${opensans.variable} ${garamond.variable} ${playfair.variable} ${outfit.variable} ${jakarta.variable} ${sourceSerif4.variable} ${bricolage.variable} ${figtree.variable}`}
+      className={`h-full antialiased ${inter.variable} ${roboto.variable} ${sourcesans.variable} ${poppins.variable} ${montserrat.variable} ${lato.variable} ${raleway.variable} ${rubik.variable} ${opensans.variable} ${garamond.variable} ${playfair.variable} ${outfit.variable} ${jakarta.variable} ${sourceSerif4.variable} ${lora.variable} ${merriweather.variable} ${bricolage.variable} ${figtree.variable}`}
     >
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />

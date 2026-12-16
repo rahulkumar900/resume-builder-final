@@ -434,6 +434,52 @@ export const TECH_CAPITALIZATION_MAP: Record<string, string> = {
   'ux': 'UX',
   'seo': 'SEO',
   'qa': 'QA',
+  'jest': 'Jest',
+  'vitest': 'Vitest',
+  'cypress': 'Cypress',
+  'playwright': 'Playwright',
+  'mocha': 'Mocha',
+  'storybook': 'Storybook',
+  'vite': 'Vite',
+  'turbopack': 'Turbopack',
+  'eslint': 'ESLint',
+  'prettier': 'Prettier',
+  'zustand': 'Zustand',
+  'prisma': 'Prisma',
+  'drizzle': 'Drizzle',
+  'supabase': 'Supabase',
+  'firebase': 'Firebase',
+  'vercel': 'Vercel',
+  'netlify': 'Netlify',
+  'redis': 'Redis',
+  'kafka': 'Kafka',
+  'terraform': 'Terraform',
+  'ansible': 'Ansible',
+  'jenkins': 'Jenkins',
+  'datadog': 'Datadog',
+  'sentry': 'Sentry',
+  'grafana': 'Grafana',
+  'prometheus': 'Prometheus',
+  'pytorch': 'PyTorch',
+  'tensorflow': 'TensorFlow',
+  'fastapi': 'FastAPI',
+  'django': 'Django',
+  'flask': 'Flask',
+  'flutter': 'Flutter',
+  'kotlin': 'Kotlin',
+  'swift': 'Swift',
+  'figma': 'Figma',
+  'postman': 'Postman',
+  'swagger': 'Swagger',
+  'stripe': 'Stripe',
+  'razorpay': 'Razorpay',
+  'langchain': 'LangChain',
+  'openai': 'OpenAI',
+  'gemini': 'Gemini',
+  'svelte': 'Svelte',
+  'astro': 'Astro',
+  'remix': 'Remix',
+  'nuxt': 'Nuxt',
 };
 
 /**
@@ -706,43 +752,6 @@ export function checkGrammar(textOrHtml: string): GrammarCheckResult {
         explanation: `Proper tech branding: standard capitalization for this technology is "${properCase}".`,
         contextSnippet: extractContext(plainText, cleanWord),
       });
-    }
-
-    // 2.5 Algorithmic Typo & Spellcheck via Damerau-Levenshtein
-    if (
-      cleanWord.length >= 4 &&
-      /^[a-zA-Z]+$/.test(cleanWord) &&
-      cleanWord !== cleanWord.toUpperCase() && // Ignore all-caps acronyms (e.g. AWS, GCP, REST, CEO, GPA)
-      !seenTypoWords.has(lower) &&
-      !COMMON_TYPOS[lower] &&
-      !TECH_CAPITALIZATION_MAP[lower] &&
-      !ENGLISH_RESUME_LEXICON.has(lower)
-    ) {
-      const maxDist = lower.length <= 4 ? 1 : 2;
-      const suggestions = findClosestSuggestions(lower, maxDist, 3);
-      if (suggestions.length > 0) {
-        seenTypoWords.add(lower);
-        const isCapitalized =
-          cleanWord[0] === cleanWord[0].toUpperCase() &&
-          cleanWord.slice(1) === cleanWord.slice(1).toLowerCase();
-        const topSuggested = isCapitalized
-          ? suggestions[0].charAt(0).toUpperCase() + suggestions[0].slice(1)
-          : suggestions[0];
-        const alts = suggestions.map((s) =>
-          isCapitalized ? s.charAt(0).toUpperCase() + s.slice(1) : s
-        );
-
-        issues.push({
-          id: `spell-${issueCounter++}`,
-          originalText: cleanWord,
-          suggestedText: topSuggested,
-          alternativeSuggestions: alts,
-          category: 'spelling',
-          severity: 'error',
-          explanation: `Spelling error: "${cleanWord}" is not recognized. Did you mean "${topSuggested}"?`,
-          contextSnippet: extractContext(plainText, cleanWord),
-        });
-      }
     }
   });
 

@@ -9,7 +9,7 @@ describe('Sarkari & Traditional Template Declaration Pagination', () => {
   const baseResume: ResumeData = {
     id: 'sarkari-test',
     title: 'Rahul Kumar Resume',
-    templateId: 'sarkari',
+    templateId: 'classic',
     updatedAt: new Date().toISOString(),
     themeColor: '#1e293b',
     fontFamily: 'inter',
@@ -131,10 +131,10 @@ describe('Sarkari & Traditional Template Declaration Pagination', () => {
   };
 
   it('does NOT include declaration in default single column order by default', () => {
-    const sarkariOrder = getDefaultSectionOrder('sarkari');
+    const sarkariOrder = getDefaultSectionOrder('classic');
     expect(sarkariOrder.singleColumn).not.toContain('declaration');
 
-    const traditionalOrder = getDefaultSectionOrder('traditional');
+    const traditionalOrder = getDefaultSectionOrder('classic');
     expect(traditionalOrder.singleColumn).not.toContain('declaration');
   });
 

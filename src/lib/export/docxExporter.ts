@@ -49,7 +49,7 @@ function stripHtml(input?: string): string {
 }
 
 function resolveWordFont(resume: ResumeData): string {
-  if (resume.templateId === 'harvard') return 'Times New Roman';
+  if (resume.templateId === 'classic') return 'Times New Roman';
   switch (resume.fontFamily) {
     case 'times':
     case 'garamond':
@@ -67,7 +67,7 @@ function resolveWordFont(resume: ResumeData): string {
 
 function resolveAccentHex(resume: ResumeData): string {
   const raw = resume.themeColor?.replace('#', '').trim();
-  if (resume.templateId === 'harvard' && (!raw || raw.toLowerCase() === '0f172a')) {
+  if (resume.templateId === 'classic' && (!raw || raw.toLowerCase() === '0f172a')) {
     return '000000';
   }
   return raw && /^[0-9a-fA-F]{6}$/.test(raw) ? raw.toUpperCase() : '0F172A';
@@ -548,8 +548,8 @@ function buildSectionParagraphs(
 export async function buildResumeDocxBlob(resume: ResumeData): Promise<Blob> {
   const marginsTwips = resolveMarginsTwips(resume.spacing);
   const printableWidth = A4_WIDTH_TWIPS - marginsTwips * 2;
-  const isHarvardOfficial = resume.templateId === 'harvard';
-  const contract = TEMPLATE_COLUMN_CONTRACTS[resume.templateId] || TEMPLATE_COLUMN_CONTRACTS.harvard;
+  const isHarvardOfficial = resume.templateId === 'classic';
+  const contract = TEMPLATE_COLUMN_CONTRACTS[resume.templateId] || TEMPLATE_COLUMN_CONTRACTS.classic;
   const resolved = getResolvedTemplateSectionOrder(resume.templateId, resume);
 
   const baseConfig: DocxStyleConfig = {

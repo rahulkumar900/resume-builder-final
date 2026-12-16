@@ -35,12 +35,12 @@ describe('ResumeHighlights rich text & bullet rendering', () => {
     expect(html).toContain('Second paragraph.');
   });
 
-  it('renders plain text single string without bullet points', () => {
+  it('defaults plain text single string to unordered bullet list (ul)', () => {
     const html = renderToStaticMarkup(
       <ResumeHighlights highlights={['Single paragraph of descriptive summary text.']} />
     );
-    expect(html).not.toContain('<ul');
-    expect(html).not.toContain('<li');
+    expect(html).toContain('<ul class="list-disc');
+    expect(html).toContain('data-ghost-bullet="0"');
     expect(html).toContain('Single paragraph of descriptive summary text.');
   });
 

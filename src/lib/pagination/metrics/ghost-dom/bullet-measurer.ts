@@ -30,7 +30,7 @@ export function measureBullets(
     const bm = (parseFloat(bs.marginBottom) || 0) + (parseFloat(bs.marginTop) || 0);
     const idxAttr = bEl.getAttribute('data-ghost-bullet');
     const idx = idxAttr ? parseInt(idxAttr, 10) : bIdx;
-    const bHeight = Math.ceil(unscale(br.height) + bm);
+    const bHeight = unscale(br.height) + bm;
 
     // Detect flex-wrapped / inline elements sharing the same horizontal row:
     // If consecutive elements share the same top offset (within 6px), they share

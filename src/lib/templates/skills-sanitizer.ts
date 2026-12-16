@@ -20,32 +20,13 @@ export const SKILL_LEVELS: SkillLevel[] = ['Beginner', 'Elementary', 'Intermedia
  */
 export function getTemplateDefaultSkillsGrouping(templateId?: TemplateId | string): boolean {
   switch (templateId) {
-    case 'canva':
-    case 'canvaaesthetic':
-    case 'canvaeditorial':
-    case 'canvanotebook':
-    case 'canvapastel':
-    case 'canvaretro':
-    case 'enhancv':
-    case 'novoresume':
-    case 'flow':
-    case 'cascade':
-    case 'ribbon':
-    case 'marigold':
-    case 'stamp':
-    case 'santoso':
-    case 'rahadian':
-    case 'europass':
-    case 'prawira':
-    case 'chastain':
-    case 'stockholm':
-    case 'dublin':
-    case 'sydney':
-    case 'neon_creative':
-    case 'neobrutalist':
-      return false; // Creative, visual, and badge/level templates default to skill name + level
+    case 'ats':
+    case 'classic':
+    case 'elegant':
+    case 'label':
+      return true; // ATS, academic, classic templates default to category + comma-separated
     default:
-      return true; // ATS, academic, corporate templates default to category + comma-separated
+      return false; // Visual, sidebar, and meter templates default to pill tags / level bars
   }
 }
 

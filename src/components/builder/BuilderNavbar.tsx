@@ -25,6 +25,8 @@ import {
   Redo2,
   Trash2,
   Target,
+  PanelLeft,
+  MousePointerClick,
 } from 'lucide-react';
 import { ResumeData } from '@/types/resume';
 import { analyzeResumeAts } from '@/lib/ats/ats-analyzer';
@@ -60,6 +62,8 @@ interface BuilderNavbarProps {
   canRedo?: boolean;
   onDeleteResume?: () => void;
   isInputFocused?: boolean;
+  desktopViewMode?: 'split' | 'canvas';
+  onChangeDesktopViewMode?: (mode: 'split' | 'canvas') => void;
 }
 
 export const BuilderNavbar: React.FC<BuilderNavbarProps> = ({
@@ -82,6 +86,8 @@ export const BuilderNavbar: React.FC<BuilderNavbarProps> = ({
   canRedo = false,
   onDeleteResume,
   isInputFocused = false,
+  desktopViewMode = 'split',
+  onChangeDesktopViewMode,
 }) => {
   const router = useRouter();
   const { user, openAuthModal } = useAuth();
@@ -305,8 +311,45 @@ export const BuilderNavbar: React.FC<BuilderNavbarProps> = ({
         </div>
       )}
 
-      {/* 3. Right: Theme Toggle, Split View, Share, Download PDF & User Menu */}
+      {/* 3. Right: Desktop View Preference, Theme Toggle, Share, Download PDF & User Menu */}
       <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+        {/* Desktop Preference: Split Form vs Direct Canvas Studio */}
+        {onChangeDesktopViewMode && (
+          <div
+            className="hidden lg:flex items-center p-0.5 bg-muted rounded-full border border-border shrink-0"
+            title="Choose your desktop editing style (saved automatically)"
+          >
+            <button
+              type="button"
+              onClick={() => onChangeDesktopViewMode('split')}
+              className={cn(
+                'flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer',
+                desktopViewMode === 'split'
+                  ? 'bg-card text-foreground shadow-xs font-bold'
+                  : 'text-muted-foreground hover:text-foreground'
+              )}
+              title="Side-by-side Form & Live Preview"
+            >
+              <PanelLeft className="w-3 h-3 text-[#14805a]" />
+              <span className="hidden xl:inline">Form</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeDesktopViewMode('canvas')}
+              className={cn(
+                'flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer',
+                desktopViewMode === 'canvas'
+                  ? 'bg-[#f2b632] text-[#0f2219] shadow-xs font-bold'
+                  : 'text-muted-foreground hover:text-foreground'
+              )}
+              title="Canvas-First Direct Click-to-Edit on Page"
+            >
+              <MousePointerClick className="w-3 h-3" />
+              <span className="hidden xl:inline">Canvas</span>
+            </button>
+          </div>
+        )}
+
         {/* Dark/Light Theme Toggle */}
         <button
           type="button"

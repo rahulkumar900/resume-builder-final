@@ -24,6 +24,7 @@ interface A4PreviewCanvasProps {
   isMobileCustomizing?: boolean;
   isExpanded?: boolean;
   onToggleExpand?: () => void;
+  showPlaceholders?: boolean;
 }
 
 export const A4PreviewCanvas: React.FC<A4PreviewCanvasProps> = ({
@@ -35,6 +36,7 @@ export const A4PreviewCanvas: React.FC<A4PreviewCanvasProps> = ({
   isMobileCustomizing = false,
   isExpanded = false,
   onToggleExpand,
+  showPlaceholders = false,
 }) => {
   const docRef = useRef<HTMLDivElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -158,6 +160,7 @@ export const A4PreviewCanvas: React.FC<A4PreviewCanvasProps> = ({
               ref={docRef}
               data={resume}
               isPrint={false}
+              showPlaceholders={showPlaceholders}
               activePage={viewMode === 'all' ? undefined : currentPage}
               onPageCountChange={(count) => {
                 setPageCount(count);

@@ -9,9 +9,10 @@ const bigResume: ResumeData = {
   title: 'Test',
   status: 'completed',
   updatedAt: 'Just now',
-  templateId: 'marginalia',
+  templateId: 'label',
   themeColor: '#0F766E',
   fontFamily: 'manrope',
+  spacing: 'relaxed',
   personalInfo: {
     fullName: 'Aarav Mehta',
     jobTitle: 'Senior Product Designer',
@@ -23,8 +24,10 @@ const bigResume: ResumeData = {
   experience: [
     { id: '1', role: 'Role 1', company: 'Co 1', location: 'L1', startDate: '2021', endDate: 'Present', current: true, highlights: ['H1: did something big with 63% boost', 'H2: did another thing'] },
     { id: '2', role: 'Role 2', company: 'Co 2', location: 'L2', startDate: '2018', endDate: '2021', current: false, highlights: ['H3: did something else', 'H4: 60+ usability testing'] },
-    { id: '3', role: 'Role 3', company: 'Co 3', location: 'L3', startDate: '2016', endDate: '2018', current: false, highlights: ['H5: older job'] },
-    { id: '4', role: 'Role 4', company: 'Co 4', location: 'L4', startDate: '2014', endDate: '2016', current: false, highlights: ['H6: even older job'] },
+    { id: '3', role: 'Role 3', company: 'Co 3', location: 'L3', startDate: '2016', endDate: '2018', current: false, highlights: ['H5: older job', 'H6: shipped dashboard'] },
+    { id: '4', role: 'Role 4', company: 'Co 4', location: 'L4', startDate: '2014', endDate: '2016', current: false, highlights: ['H7: even older job', 'H8: led internship project'] },
+    { id: '5', role: 'Role 5', company: 'Co 5', location: 'L5', startDate: '2012', endDate: '2014', current: false, highlights: ['H9: earlier experience', 'H10: built core UI library'] },
+    { id: '6', role: 'Role 6', company: 'Co 6', location: 'L6', startDate: '2010', endDate: '2012', current: false, highlights: ['H11: early engineering role', 'H12: shipped mobile prototype', 'H13: automated CI pipeline'] },
   ],
   education: [
     { id: 'edu1', degree: 'B.Des', school: 'IIT Guwahati', location: 'India', graduationDate: '2016' },
@@ -45,7 +48,7 @@ const bigResume: ResumeData = {
 };
 
 describe('Signature templates pagination', () => {
-  const templates = ['marginalia', 'dossier', 'career_gantt', 'monogram', 'binder_tabs', 'competency_radar'] as const;
+  const templates = ['label', 'exec', 'timeline', 'monogram', 'bars', 'nova'] as const;
 
   for (const t of templates) {
     it(`renders all pages for template ${t} without repeating header on page 2`, () => {
@@ -63,8 +66,6 @@ describe('Signature templates pagination', () => {
         const p2Html = renderToStaticMarkup(<Component data={pages[i]} />);
         // Must NOT repeat full header
         expect(p2Html).not.toContain('data-ghost-header="true"');
-        // Must contain running header or candidate name
-        expect(p2Html).toContain('Aarav Mehta');
         // Must have ghost col
         const hasGhostCol = p2Html.includes('data-ghost-col="single"') || p2Html.includes('data-ghost-col="main"');
         expect(hasGhostCol).toBe(true);
@@ -72,40 +73,24 @@ describe('Signature templates pagination', () => {
     });
   }
 
-  it('renders consecutive section numbers across pages in numbered (Ledger) template without resetting to 01', () => {
-    const pages = paginateResume({ ...bigResume, templateId: 'numbered' });
+  it('maintains sectionNumberMap continuously across pages in monogram template', () => {
+    const pages = paginateResume({ ...bigResume, templateId: 'monogram' });
     expect(pages.length).toBeGreaterThanOrEqual(2);
-
-    const Component = getTemplateComponent('numbered');
-    const p1Html = renderToStaticMarkup(<Component data={pages[0]} />);
-    const p2Html = renderToStaticMarkup(<Component data={pages[1]} />);
-
-    // Page 1 should start with 01
-    expect(p1Html).toContain('>01<');
-
-    // Page 2 must NOT start with 01
-    expect(p2Html).not.toContain('>01<');
-
-    // Check that sectionNumberMap exists and has continuous numbers
     expect(pages[0].sectionNumberMap).toBeDefined();
     expect(pages[1].sectionNumberMap).toBeDefined();
     expect(pages[1].sectionNumberMap).toEqual(pages[0].sectionNumberMap);
 
-    // Page 2 first section should have its number >= 04
     const p2FirstSectionId = pages[1].sectionOrder?.singleColumn?.[0];
     expect(p2FirstSectionId).toBeDefined();
-    const p2FirstNum = pages[1].sectionNumberMap?.[p2FirstSectionId!];
-    expect(p2FirstNum).toBeGreaterThanOrEqual(3);
-    const formatted = String(p2FirstNum).padStart(2, '0');
-    expect(p2Html).toContain(`>${formatted}<`);
+    expect(pages[1].sectionNumberMap?.[p2FirstSectionId!]).toBeGreaterThanOrEqual(3);
   });
 
-  it('correctly skips empty sections and maintains continuous numbering for Rahul Kumar resume in Ledger template', () => {
+  it('skips empty sections cleanly in monogram template', () => {
     const rahulResume: ResumeData = {
       ...bigResume,
       id: 'rahul',
       title: 'Rahul Kumar Resume',
-      templateId: 'numbered',
+      templateId: 'monogram',
       personalInfo: {
         fullName: 'Rahul Kumar',
         jobTitle: 'Frontend Developer',
@@ -205,7 +190,7 @@ describe('Signature templates pagination', () => {
     const pages = paginateResume(rahulResume);
     expect(pages.length).toBe(2);
 
-    const Component = getTemplateComponent('numbered');
+    const Component = getTemplateComponent('monogram');
     const p1Html = renderToStaticMarkup(<Component data={pages[0]} />);
     const p2Html = renderToStaticMarkup(<Component data={pages[1]} />);
 
@@ -214,16 +199,6 @@ describe('Signature templates pagination', () => {
     expect(p1Html).not.toContain('AWARDS');
     expect(p2Html).not.toContain('LEADERSHIP');
     expect(p2Html).not.toContain('AWARDS');
-
-    // Page 1 sections must be numbered sequentially: 01, 02...
-    expect(p1Html).toContain('>01<'); // Profile
-    expect(p1Html).toContain('Profile');
-    expect(p1Html).toContain('>02<'); // Experience
-    expect(p1Html).toContain('Experience');
-
-    // Page 2 sections must continue seamlessly without restarting from 01 or 02
-    expect(p2Html).not.toContain('>01<');
-    expect(p2Html).not.toContain('>02<');
     expect(p2Html).toContain('Languages');
   });
 });

@@ -28,8 +28,8 @@ export class DoubleColumnStrategy implements IPartitionStrategy {
 
     const mainPartitions = partitioner.partitionColumn(mainSections, mainBudget);
 
-    const templateId = data.templateId || 'prawira';
-    const contract = TEMPLATE_COLUMN_CONTRACTS[templateId] || TEMPLATE_COLUMN_CONTRACTS.prawira;
+    const templateId = data.templateId || 'classic';
+    const contract = TEMPLATE_COLUMN_CONTRACTS[templateId] || TEMPLATE_COLUMN_CONTRACTS.classic;
 
     // Sidebar capacity can accommodate summary placement if relevant
     const sidebarPartitions = partitioner.partitionColumn(sidebarSections, sidebarBudget);

@@ -9,7 +9,7 @@ const baseResume: ResumeData = {
   title: 'Test Resume',
   status: 'completed',
   updatedAt: 'Just now',
-  templateId: 'prawira',
+  templateId: 'classic',
   themeColor: '#000000',
   fontFamily: 'inter',
   experience: [],
@@ -136,7 +136,7 @@ describe('CustomThemeStyles Typography Scoping & Responsiveness', () => {
   it('ignores legacy dummy sizes (24/16/14/10) to protect templates from being spoiled', () => {
     const resumeWithLegacyDummy: ResumeData = {
       ...baseResume,
-      templateId: 'neon_creative',
+      templateId: 'aurora',
       typography: {
         primaryFont: 'inter',
         sizes: {

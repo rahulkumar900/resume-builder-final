@@ -38,17 +38,12 @@ export const TemplateCardRealPreview: React.FC<TemplateCardRealPreviewProps> = (
 }) => {
   const resumeData = useMemo<ResumeData>(() => {
     // 1. Determine persona domain
-    const isScholar = templateId === 'academic_teaching';
-    const isFinance = templateId === 'harvard';
-    const isGov = templateId === 'sarkari';
-    const isIndianIT = ['naukri', 'traditional'].includes(templateId);
-    const isExecutive = ['oxford', 'chastain', 'vienna', 'cascade', 'ledger'].includes(templateId);
-    const isCreative = [
-      'canva', 'canvapastel', 'canvanotebook', 'canvaeditorial', 'canvaretro',
-      'canvaaesthetic', 'ribbon', 'marigold', 'creative_portfolio', 'aurora', 'brutal',
-      'blueprint', 'vertical', 'marginalia', 'dossier', 'career_gantt', 'monogram',
-      'binder_tabs', 'competency_radar'
-    ].includes(templateId);
+    const isScholar = templateId === 'elegant';
+    const isFinance = templateId === 'label';
+    const isGov = templateId === 'classic';
+    const isIndianIT = templateId === 'modern';
+    const isExecutive = ['exec', 'dark', 'right'].includes(templateId);
+    const isCreative = ['aurora', 'bento', 'duo', 'ribbon', 'timeline', 'monogram', 'bars', 'nova', 'obsidian', 'banner', 'split', 'profile'].includes(templateId);
 
     // 2. Persona Role & Name selection
     let role = customRole;
@@ -60,7 +55,7 @@ export const TemplateCardRealPreview: React.FC<TemplateCardRealPreviewProps> = (
       else if (isGov) role = 'Assistant Executive Engineer';
       else if (isIndianIT) role = 'Senior Technical Specialist';
       else if (isExecutive) role = 'Vice President of Operations';
-      else if (templateId === 'fresher' || templateId === 'stamp') role = 'Software Development Engineer';
+      else if (templateId === 'monogram') role = 'Software Development Engineer';
       else if (isCreative) role = 'Lead Product Designer';
       else role = 'Staff Software Engineer';
     }
@@ -69,19 +64,13 @@ export const TemplateCardRealPreview: React.FC<TemplateCardRealPreviewProps> = (
       if (isScholar) name = 'Dr. Robert M. Davies';
       else if (isFinance) name = 'Jonathan E. Vance';
       else if (isGov) name = 'Suresh Chandra Sharma';
-      else if (templateId === 'naukri') name = 'Rahul Verma';
-      else if (templateId === 'traditional') name = 'Arun Kumar Sharma';
-      else if (templateId === 'fresher') name = 'Aarav Patel';
-      else if (templateId === 'silicon') name = 'Alex Chen';
-      else if (templateId === 'oxford') name = 'Alistair Sterling';
-      else if (templateId === 'canva') name = 'Chloe Deschanel';
-      else if (templateId === 'novoresume') name = 'Marcus Lindberg';
-      else if (templateId === 'toronto') name = 'Elias Thorne';
-      else if (templateId === 'enhancv') name = 'Sophie Martinez';
-      else if (templateId === 'flow') name = 'Julian Weber';
-      else if (templateId === 'ribbon' || templateId === 'marigold') name = 'Aarav Menon';
-      else if (templateId === 'stamp') name = 'Meera Das';
-      else name = 'Olivia Winata';
+      else if (isIndianIT) name = 'Rahul Verma';
+      else if (templateId === 'ats') name = 'Alex Chen';
+      else if (templateId === 'aurora') name = 'Chloe Deschanel';
+      else if (templateId === 'side') name = 'Sophie Martinez';
+      else if (templateId === 'ribbon') name = 'Aarav Menon';
+      else if (templateId === 'monogram') name = 'Meera Das';
+      else name = 'Alex Morgan';
     }
 
     const safeUsername = name.toLowerCase().replace(/[^a-z0-9]/g, '.').replace(/\.+/g, '.');

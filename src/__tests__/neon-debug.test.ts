@@ -27,7 +27,7 @@ describe('neon_creative sidebar skills overflow', () => {
     const testData: ResumeData = {
       id: 'test',
       title: 'Test',
-      templateId: 'neon_creative',
+      templateId: 'aurora',
       status: 'draft',
       updatedAt: new Date().toISOString(),
       themeColor: '#7c3aed',
@@ -197,7 +197,7 @@ describe('neon_creative sidebar skills overflow', () => {
       console.log(`\nPage ${idx + 1}:`);
       console.log('  sectionOrder.mainColumn:', p.sectionOrder?.mainColumn);
       console.log('  sectionOrder.sidebarColumn:', p.sectionOrder?.sidebarColumn);
-      const resOrder = getResolvedTemplateSectionOrder('neon_creative', p);
+      const resOrder = getResolvedTemplateSectionOrder('aurora', p);
       console.log('  resolvedOrder.mainColumn:', resOrder.mainColumn);
       console.log('  resolvedOrder.sidebarColumn:', resOrder.sidebarColumn);
       console.log('  experience items count:', p.experience?.length);
@@ -239,7 +239,7 @@ describe('neon_creative sidebar skills overflow', () => {
     const testData: ResumeData = {
       id: 'test-fit',
       title: 'Test Fit',
-      templateId: 'neon_creative',
+      templateId: 'aurora',
       status: 'draft',
       updatedAt: new Date().toISOString(),
       themeColor: '#7c3aed',
@@ -278,7 +278,7 @@ describe('neon_creative sidebar skills overflow', () => {
     expect(pages[0].skills?.[0]?.items).toEqual(['React', 'TypeScript', 'Node.js']);
     // Page 2 must NOT have skills
     expect(pages[1].skills?.length).toBe(0);
-    const p2Order = getResolvedTemplateSectionOrder('neon_creative', pages[1]);
+    const p2Order = getResolvedTemplateSectionOrder('aurora', pages[1]);
     expect(p2Order.sidebarColumn).not.toContain('skills');
   });
 });

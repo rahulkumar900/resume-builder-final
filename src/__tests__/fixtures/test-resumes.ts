@@ -41,7 +41,7 @@ export function createCompleteResume(overrides?: Partial<ResumeData>): ResumeDat
     id: 'test-complete',
     title: 'Senior Full Stack Engineer',
     status: 'completed',
-    templateId: 'prawira',
+    templateId: 'classic',
     updatedAt: new Date().toISOString(),
     themeColor: '#047857',
     fontFamily: 'inter',

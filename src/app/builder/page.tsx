@@ -15,7 +15,7 @@ export default function BuilderRootPage() {
       router.replace(`/builder/${resumes[0].id}`);
     } else {
       // Create new resume and redirect
-      const newResume = createBlankResume('prawira');
+      const newResume = createBlankResume('classic');
       router.replace(`/builder/${newResume.id}`);
     }
   }, [router]);

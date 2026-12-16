@@ -31,8 +31,9 @@ export function measureHeaders(
   const allHeaderEls = resolver.getAllHeaders();
 
   // Global header: header placed outside main and sidebar columns
-  const globalHeaderEl =
+  const rawGlobalHeaderEl =
     allHeaderEls.find((el) => !mainColEl?.contains(el) && !sidebarColEl?.contains(el)) || null;
+  const globalHeaderEl = (rawGlobalHeaderEl?.closest('.rb-top') as HTMLElement | null) || rawGlobalHeaderEl;
   const globalHeaderHeight = measureElementOuterHeight(globalHeaderEl, unscale);
 
   // Column-internal headers (e.g. Stockholm, Dublin, Sydney)
@@ -46,11 +47,16 @@ export function measureHeaders(
   const headerHeightSidebarPage1 = globalHeaderHeight + sidebarInternalHeaderHeight;
   const headerHeightPage1 = Math.max(headerHeightMainPage1, headerHeightSidebarPage1);
 
+  // Running header measurement when present in DOM, otherwise standard 46px allowance
+  const runningHeaderEl =
+    allHeaderEls.find((el) => el.getAttribute('data-ghost-running-header') === 'true') || null;
+  const measuredRunningHeaderH = measureElementOuterHeight(runningHeaderEl, unscale);
+
   return {
     globalHeaderHeight,
     headerHeightMainPage1,
     headerHeightSidebarPage1,
     headerHeightPage1,
-    runningHeaderHeight: 46, // Standard running header allowance for subsequent pages
+    runningHeaderHeight: measuredRunningHeaderH > 0 ? measuredRunningHeaderH : 0,
   };
 }

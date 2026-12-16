@@ -20,7 +20,7 @@ describe('Resume Lifecycle & Multi-System Integration Tests', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     sampleResume = createCompleteResume({
-      templateId: 'harvard',
+      templateId: 'classic',
       layout: { format: 'A4' },
     });
   });
@@ -31,7 +31,7 @@ describe('Resume Lifecycle & Multi-System Integration Tests', () => {
       expect(getTemplateLayout(sampleResume.templateId)).toBe('single');
 
       // 2. User switches to a 2-column template with left sidebar
-      const targetTemplate = 'chastain';
+      const targetTemplate = 'side';
       expect(getTemplateLayout(targetTemplate)).toBe('double');
       expect(getTemplateSidebarPosition(targetTemplate)).toBe('left');
 
@@ -50,7 +50,7 @@ describe('Resume Lifecycle & Multi-System Integration Tests', () => {
     });
 
     it('supports cross-column section transfer while preserving column state', () => {
-      const targetTemplate = 'prawira'; // 2-column with right sidebar
+      const targetTemplate = 'right'; // 2-column with right sidebar
       expect(getTemplateSidebarPosition(targetTemplate)).toBe('right');
 
       const migrated = migrateSectionOrder(sampleResume.sectionOrder, targetTemplate);
@@ -73,7 +73,7 @@ describe('Resume Lifecycle & Multi-System Integration Tests', () => {
 
     it('preserves section order integrity when switching back from Two-Column to Single-Column', () => {
       // Switch from single -> double
-      const doubleOrder = migrateSectionOrder(sampleResume.sectionOrder, 'chastain');
+      const doubleOrder = migrateSectionOrder(sampleResume.sectionOrder, 'side');
 
       // Switch from double -> single (e.g. 'ats')
       const singleOrder = migrateSectionOrder(doubleOrder, 'ats');

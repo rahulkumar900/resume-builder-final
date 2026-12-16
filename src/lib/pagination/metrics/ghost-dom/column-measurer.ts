@@ -24,18 +24,32 @@ export function measureColumn(
   unscale: (val: number) => number
 ): NormalizedColumnMetric {
   const sectionEls = resolver.getSections(targetColEl);
-  const seenSections = new Set<string>();
+  const sectionMap = new Map<string, NormalizedSectionMetric>();
   const sections: NormalizedSectionMetric[] = [];
+
+  const colStyle = window.getComputedStyle(targetColEl);
+  const colRowGap = parseFloat(colStyle.rowGap) || 0;
 
   for (const secEl of sectionEls) {
     const secId = secEl.getAttribute('data-ghost-section');
-    if (!secId || seenSections.has(secId)) continue;
-    seenSections.add(secId);
+    if (!secId) continue;
 
     const measuredSec = measureSection(secEl, resolver, unscale);
-    if (measuredSec) {
-      sections.push(measuredSec);
+    if (!measuredSec) continue;
+
+    if (colRowGap > 0) {
+      measuredSec.totalHeight += Math.ceil(colRowGap);
     }
+
+    const existing = sectionMap.get(secId);
+    if (existing && secId !== 'customSections') {
+      continue;
+    }
+
+    if (secId !== 'customSections') {
+      sectionMap.set(secId, measuredSec);
+    }
+    sections.push(measuredSec);
   }
 
   const colRect = targetColEl.getBoundingClientRect();

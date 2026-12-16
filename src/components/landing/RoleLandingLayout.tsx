@@ -91,7 +91,7 @@ export function RoleLandingLayout({ content }: RoleLandingLayoutProps) {
       ...base,
       id: `resume-${example.id}-${Date.now()}`,
       title: `${example.resumeData.personalInfo.name} - Teacher Resume`,
-      templateId: 'academic_teaching',
+      templateId: 'elegant',
       themeColor: '#7a1f2b',
       experienceLevel: isFresher ? 'entry' : 'experienced',
       sectionOrder: isFresher
@@ -716,7 +716,7 @@ Management: ${data.skills.softSkills.join(', ')}
                   <button
                     onClick={() => {
                       const baseSample =
-                        tpl.id === 'fresher'
+                        tpl.id === 'classic'
                           ? FRESHER_TEACHER_SAMPLE_RESUME
                           : TEACHER_SAMPLE_RESUME;
                       const resumeToSave: ResumeData = {

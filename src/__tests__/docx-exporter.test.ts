@@ -7,7 +7,7 @@ describe('Native DOCX Resume Exporter', () => {
   it('generates a valid .docx zip blob for the official harvard template', async () => {
     const harvardResume: ResumeData = {
       ...FRESHER_TEACHER_RESUME,
-      templateId: 'harvard',
+      templateId: 'classic',
       themeColor: '#000000',
     };
 
@@ -24,7 +24,7 @@ describe('Native DOCX Resume Exporter', () => {
   it('generates a valid .docx zip blob for a two-column template with HTML summary', async () => {
     const twoColResume: ResumeData = {
       ...FRESHER_TEACHER_RESUME,
-      templateId: 'chastain',
+      templateId: 'side',
       themeColor: '#1e3a8a',
       personalInfo: {
         ...FRESHER_TEACHER_RESUME.personalInfo,

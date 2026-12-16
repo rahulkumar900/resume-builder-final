@@ -29,7 +29,7 @@ export function measureItem(
   const itStyle = window.getComputedStyle(itEl);
   const itMargin =
     (parseFloat(itStyle.marginBottom) || 0) + (parseFloat(itStyle.marginTop) || 0);
-  const totalItemHeight = Math.ceil(unscale(itRect.height) + itMargin);
+  const totalItemHeight = unscale(itRect.height) + itMargin;
 
   // Measure bullets
   const bullets = measureBullets(itEl, resolver, unscale);
@@ -43,9 +43,8 @@ export function measureItem(
   if (subHeaderEl) {
     const shr = subHeaderEl.getBoundingClientRect();
     const shs = window.getComputedStyle(subHeaderEl);
-    headerHeight = Math.ceil(
-      unscale(shr.height) + (parseFloat(shs.marginBottom) || 0) + itPt + itPb
-    );
+    headerHeight =
+      unscale(shr.height) + (parseFloat(shs.marginBottom) || 0) + itPt + itPb;
   } else if (bullets.length > 0) {
     const sumBullets = bullets.reduce((acc, b) => acc + b.height, 0);
     headerHeight = Math.max(24, totalItemHeight - sumBullets);
@@ -54,7 +53,10 @@ export function measureItem(
   let splitStrategy: SplitStrategy = 'atomic';
   if (bullets.length > 1) {
     splitStrategy = 'bullets';
-  } else if (sectionId === 'summary' || (sectionId === 'customSections' && bullets.length === 0)) {
+  } else if (
+    sectionId === 'summary' ||
+    (sectionId === 'customSections' && itemId.endsWith('-content'))
+  ) {
     splitStrategy = 'text';
   }
 

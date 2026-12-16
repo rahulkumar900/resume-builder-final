@@ -38,5 +38,5 @@ export function measureVerticalPadding(resolver: GhostElementResolver): number {
     pb += (parseFloat(colStyle.paddingBottom) || 0) + (parseFloat(colStyle.marginBottom) || 0);
   }
 
-  return Math.max(48, Math.ceil(pt + pb));
+  return Math.max(24, pt + pb);
 }

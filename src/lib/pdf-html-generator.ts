@@ -374,19 +374,19 @@ export function generateResumeHtml(rawData: ResumeData): string {
 
   let innerHtml = '';
   switch (templateId) {
-    case 'chastain':
+    case 'side':
       innerHtml = renderChastain();
       break;
-    case 'rahadian':
+    case 'modern':
       innerHtml = renderRahadian();
       break;
-    case 'santoso':
+    case 'aurora':
       innerHtml = renderSantoso();
       break;
     case 'ats':
       innerHtml = renderATS();
       break;
-    case 'prawira':
+    case 'classic':
     default:
       innerHtml = renderPrawira();
       break;

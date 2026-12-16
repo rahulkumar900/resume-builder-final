@@ -6,7 +6,6 @@ import { ResumeData } from '@/types/resume';
 import { measureGhostDOM, DOMResumeMetrics } from '@/lib/ghost-dom-measurer';
 import { TEMPLATE_COLUMN_CONTRACTS, getDefaultSectionOrder, getEffectiveSectionOrder, getResolvedTemplateSectionOrder, getTemplateSignatureFont } from '@/lib/templates';
 import { getTemplateComponent } from '@/lib/templates/registry';
-import { CustomThemeStyles } from '@/components/common/CustomThemeStyles';
 import { getPageFormatConfig } from '@/lib/page-format';
 import { cn } from '@/lib/utils';
 
@@ -27,7 +26,7 @@ export const GhostDOMMeasurer: React.FC<GhostDOMMeasurerProps> = ({ data, onMeas
     setMounted(true);
   }, []);
 
-  const templateId = data.templateId || 'prawira';
+  const templateId = data.templateId || 'classic';
   const effectiveOrder = getResolvedTemplateSectionOrder(templateId, data);
 
   // Unpaginated full dataset
@@ -42,11 +41,13 @@ export const GhostDOMMeasurer: React.FC<GhostDOMMeasurerProps> = ({ data, onMeas
     },
   };
 
+  const prevImmediateKeyRef = useRef<string>('');
+
   useIsomorphicLayoutEffect(() => {
     if (!mounted || !containerRef.current) return;
 
     let rafId: number | null = null;
-    let timerId: NodeJS.Timeout | null = null;
+    let timerId: ReturnType<typeof setTimeout> | null = null;
 
     const executeMeasurement = () => {
       if (containerRef.current) {
@@ -55,18 +56,26 @@ export const GhostDOMMeasurer: React.FC<GhostDOMMeasurerProps> = ({ data, onMeas
       }
     };
 
-    // Debounce DOM measurement by 200ms to avoid layout thrashing during fast typing,
-    // while keeping preview responsive
-    timerId = setTimeout(() => {
-      // If document.fonts API is available, ensure fonts are loaded
-      if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => {
-          rafId = requestAnimationFrame(executeMeasurement);
-        });
-      } else {
+    const immediateKey = JSON.stringify([
+      templateId,
+      data.layout?.format,
+      data.layout?.fitToOnePage,
+      data.layout?.margins,
+      data.layout?.spacing,
+      data.typography,
+      data.fontFamily,
+      data.spacing,
+    ]);
+    const isStructuralOrDesignChange = prevImmediateKeyRef.current !== immediateKey;
+    prevImmediateKeyRef.current = immediateKey;
+
+    if (isStructuralOrDesignChange) {
+      rafId = requestAnimationFrame(executeMeasurement);
+    } else {
+      timerId = setTimeout(() => {
         rafId = requestAnimationFrame(executeMeasurement);
-      }
-    }, 200);
+      }, 60);
+    }
 
     return () => {
       if (timerId) clearTimeout(timerId);
@@ -75,7 +84,30 @@ export const GhostDOMMeasurer: React.FC<GhostDOMMeasurerProps> = ({ data, onMeas
   }, [
     mounted,
     data,
+    templateId,
+    onMeasured,
   ]);
+
+  // Re-measure once whenever web fonts finish loading
+  useEffect(() => {
+    if (!mounted || typeof document === 'undefined' || !document.fonts) return;
+    let cancelled = false;
+    const remeasure = () => {
+      if (!cancelled && containerRef.current) {
+        requestAnimationFrame(() => {
+          if (!cancelled && containerRef.current) {
+            onMeasured(measureGhostDOM(containerRef.current));
+          }
+        });
+      }
+    };
+    document.fonts.ready.then(remeasure);
+    document.fonts.addEventListener?.('loadingdone', remeasure);
+    return () => {
+      cancelled = true;
+      document.fonts.removeEventListener?.('loadingdone', remeasure);
+    };
+  }, [mounted, onMeasured]);
 
   const renderTemplate = () => {
     const TemplateComponent = getTemplateComponent(templateId);
@@ -83,7 +115,10 @@ export const GhostDOMMeasurer: React.FC<GhostDOMMeasurerProps> = ({ data, onMeas
   };
 
   const getFontFamilyClass = () => {
-    const activeFont = data.fontFamily || getTemplateSignatureFont(templateId);
+    const signatureFont = getTemplateSignatureFont(templateId);
+    const activeFont =
+      data.typography?.primaryFont ||
+      (data.fontFamily && data.fontFamily !== 'inter' ? data.fontFamily : signatureFont || data.fontFamily || 'inter');
     switch (activeFont) {
       case 'roboto':
         return 'font-roboto font-sans';
@@ -141,13 +176,13 @@ export const GhostDOMMeasurer: React.FC<GhostDOMMeasurerProps> = ({ data, onMeas
         left: 0,
         top: 0,
         width: `${formatConfig.widthMm}mm`,
+        boxSizing: 'border-box',
         opacity: 0,
         pointerEvents: 'none',
         zIndex: -9999,
       }}
       className={cn('bg-white select-none', getFontFamilyClass())}
     >
-      <CustomThemeStyles resume={data} />
       {renderTemplate()}
     </div>,
     document.body

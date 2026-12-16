@@ -138,8 +138,8 @@ export class ResumePageAssembler implements IPageAssembler {
     const totalPages = Math.max(1, mainParts.length, sidebarParts.length);
     const resultPages: ResumeData[] = [];
 
-    const templateId = data.templateId || 'prawira';
-    const contract = TEMPLATE_COLUMN_CONTRACTS[templateId] || TEMPLATE_COLUMN_CONTRACTS.prawira;
+    const templateId = data.templateId || 'classic';
+    const contract = TEMPLATE_COLUMN_CONTRACTS[templateId] || TEMPLATE_COLUMN_CONTRACTS.classic;
     const isHeaderBanner = contract.summaryPlacement === 'headerBanner';
     const isDoubleLayout = layout === 'double';
 
@@ -397,12 +397,18 @@ export class ResumePageAssembler implements IPageAssembler {
 
       customSections.forEach((sec) => {
         const matchingItems: CustomSectionItem[] = [];
+        const seenFullItemIds = new Set<string>();
         customSlots.forEach((slot) => {
           if (!slot.itemId) return;
+          const isSliced =
+            (slot.bulletStart !== undefined && slot.bulletEnd !== undefined) ||
+            (slot.textRatioStart !== undefined && slot.textRatioEnd !== undefined);
+          if (!isSliced && seenFullItemIds.has(slot.itemId)) return;
           const found = (sec.items || []).find(
             (it, idx) => (it.id || `${sec.id}-${idx}`) === slot.itemId
           );
           if (found) {
+            if (!isSliced) seenFullItemIds.add(slot.itemId);
             const normalizedH = normalizeHighlights(found.highlights);
             let itemToAdd: CustomSectionItem = { ...found };
             if (slot.bulletStart !== undefined && slot.bulletEnd !== undefined && normalizedH.length > 0) {
@@ -425,16 +431,11 @@ export class ResumePageAssembler implements IPageAssembler {
         } else if (
           customSlots.some(
             (s) =>
-              !s.itemId ||
               s.itemId === sec.id ||
-              s.itemId === 'customSections-content' ||
-              s.itemId.startsWith('fallback-') ||
-              s.itemId.startsWith(`${sec.id}-`)
+              s.itemId === `${sec.id}-content` ||
+              s.itemId?.startsWith(`${sec.id}-`)
           )
         ) {
-          result.push(sec);
-        } else if (customSlots.length > 0) {
-          // Safety fallback: if customSlots allocated space for customSections, preserve it
           result.push(sec);
         }
       });
@@ -462,8 +463,8 @@ export class ResumePageAssembler implements IPageAssembler {
     const pageSidebarSections = Array.from(new Set(sidebarSlots.map((s) => s.sectionId)));
 
     if (hasSummary && !isHeaderBanner) {
-      const templateId = data.templateId || 'prawira';
-      const contract = TEMPLATE_COLUMN_CONTRACTS[templateId] || TEMPLATE_COLUMN_CONTRACTS.prawira;
+      const templateId = data.templateId || 'classic';
+      const contract = TEMPLATE_COLUMN_CONTRACTS[templateId] || TEMPLATE_COLUMN_CONTRACTS.classic;
       const isSidebar = contract.sidebarSections.includes('summary');
       if (isSidebar && !pageSidebarSections.includes('summary')) {
         pageSidebarSections.unshift('summary');
@@ -493,10 +494,7 @@ export class ResumePageAssembler implements IPageAssembler {
       extracurricular: collectSplittableItems(data.extracurricular, allSlots, 'extracurricular'),
 
       // 2. Academic & Scholarly Archetype
-      education:
-        data.templateId === 'stamp' && pageIndex === 0
-          ? data.education || []
-          : collectSplittableItems(data.education, allSlots, 'education'),
+      education: collectSplittableItems(data.education, allSlots, 'education'),
       research: collectSplittableItems(data.research, allSlots, 'research'),
       publications: collectAtomicOrItemized(data.publications, allSlots, 'publications'),
       conferences: collectAtomicOrItemized(data.conferences, allSlots, 'conferences'),

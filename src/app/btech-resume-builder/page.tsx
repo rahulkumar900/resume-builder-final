@@ -169,7 +169,7 @@ export default function BTechResumeBabuPage() {
   };
 
   const engineeringTemplates = TEMPLATES.filter((t) =>
-    ['fresher', 'naukri', 'ats', 'minimalist', 'classic'].includes(t.id)
+    ['classic', 'modern', 'ats', 'minimalist', 'classic'].includes(t.id)
   );
 
   return (
@@ -453,7 +453,7 @@ export default function BTechResumeBabuPage() {
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span className="font-serif text-lg font-bold text-slate-900 dark:text-white">{tpl.name}</span>
                     <span className="text-xs font-mono font-medium px-2.5 py-1 rounded-full bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
-                      {tpl.id === 'fresher' ? 'Campus Favorite' : 'Placement Ready'}
+                      {tpl.id === 'classic' ? 'Campus Favorite' : 'Placement Ready'}
                     </span>
                   </div>
                   <p className="text-xs text-slate-600 dark:text-slate-400 mb-6 line-clamp-2 leading-relaxed">{tpl.description}</p>

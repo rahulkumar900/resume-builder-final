@@ -48,7 +48,7 @@ export class AnalyticalMetricsProvider implements IMetricsProvider {
   private readonly capacityPlanner = new PageCapacityPlanner();
 
   public getMetrics(data: ResumeData): NormalizedResumeMetrics {
-    const templateId = data.templateId || 'prawira';
+    const templateId = data.templateId || 'classic';
     const spacing = data.spacing || 'normal';
     const hasAvatar = Boolean(data.personalInfo?.avatarUrl);
     const layout = getTemplateLayout(templateId);
@@ -90,9 +90,9 @@ export class AnalyticalMetricsProvider implements IMetricsProvider {
     const sidebarCol = this.measureColumn(data, sidebarOrder, 'sidebar', true, false, spacing);
 
     const headerHeightMainPage1 =
-      templateId === 'competency_radar' ? 70 : capacityMetrics.headerHeightPage1;
+      templateId === 'nova' ? 70 : capacityMetrics.headerHeightPage1;
     const headerHeightSidebarPage1 =
-      templateId === 'competency_radar' ? 275 : capacityMetrics.headerHeightPage1;
+      templateId === 'nova' ? 275 : capacityMetrics.headerHeightPage1;
 
     return {
       headerHeightPage1: Math.max(headerHeightMainPage1, headerHeightSidebarPage1),
@@ -124,6 +124,39 @@ export class AnalyticalMetricsProvider implements IMetricsProvider {
     let totalColHeight = 0;
 
     sectionIds.forEach((secId) => {
+      const isLeftRail = data.templateId === 'label';
+      const effectiveHeadingH = secId === 'declaration' || isLeftRail ? 0 : headingH;
+
+      if (secId === 'customSections') {
+        const customSecs = data.customSections || [];
+        customSecs.forEach((customSec) => {
+          const customItems =
+            customSec.items && customSec.items.length > 0
+              ? customSec.items
+              : [{ id: `${customSec.id}-content`, title: customSec.title, description: customSec.content || '' }];
+
+          const items: NormalizedItemMetric[] = [];
+          let sumItemHeight = 0;
+
+          customItems.forEach((item, idx) => {
+            const itemMetric = this.measureItem(item, 'customSections', idx, isSidebar, isSingleColumn, spacing, data.templateId);
+            items.push(itemMetric);
+            sumItemHeight += itemMetric.height;
+          });
+
+          const sectionTotalHeight = effectiveHeadingH + sumItemHeight;
+          totalColHeight += sectionTotalHeight + (sections.length > 0 ? gapBetweenSections : 0);
+
+          sections.push({
+            sectionId: 'customSections',
+            headerHeight: effectiveHeadingH,
+            items,
+            totalHeight: sectionTotalHeight,
+          });
+        });
+        return;
+      }
+
       const rawItems = this.getSectionRawItems(data, secId);
       if (!rawItems || rawItems.length === 0) return;
 
@@ -136,8 +169,6 @@ export class AnalyticalMetricsProvider implements IMetricsProvider {
         sumItemHeight += itemMetric.height;
       });
 
-      const isLeftRail = data.templateId === 'editorial_hr' || data.templateId === 'executive_finance';
-      const effectiveHeadingH = secId === 'declaration' || isLeftRail ? 0 : headingH;
       const sectionTotalHeight = effectiveHeadingH + sumItemHeight;
       totalColHeight += sectionTotalHeight + (sections.length > 0 ? gapBetweenSections : 0);
 
@@ -166,7 +197,7 @@ export class AnalyticalMetricsProvider implements IMetricsProvider {
     templateId?: TemplateId
   ): NormalizedItemMetric {
     const mult = spacing === 'compact' ? 0.85 : spacing === 'relaxed' ? 1.18 : 1.0;
-    const charsPerLine = isSidebar ? 28 : templateId === 'infrastructure_engineer' ? 84 : isSingleColumn ? 96 : 52;
+    const charsPerLine = isSidebar ? 28 : templateId === 'dark' ? 84 : isSingleColumn ? 96 : 52;
     const defaultLineH = isSingleColumn ? 18 : 20;
     const itemId = item?.id || `${sectionId}-${index}`;
 
@@ -229,7 +260,7 @@ export class AnalyticalMetricsProvider implements IMetricsProvider {
           const h = Math.max(18, textH + 4) * mult;
           return { id: itemId, sectionId, height: Math.ceil(h), bullets: [], splitStrategy: 'atomic' };
         }
-        const isProgressBar = templateId === 'neon_creative' || templateId === 'stamp';
+        const isProgressBar = templateId === 'aurora' || templateId === 'monogram';
         const badgesPerLine = isProgressBar ? 1 : (isSidebar ? 2.5 : 4.5);
         const bullets: NormalizedBulletMetric[] = [];
         const rowHeight = Math.ceil((isProgressBar ? 24 : 26) * mult);
@@ -275,7 +306,7 @@ export class AnalyticalMetricsProvider implements IMetricsProvider {
       case 'licenses':
       case 'organizations':
       case 'testScores': {
-        const h = (templateId === 'editorial_hr' && sectionId === 'achievements' ? 22 : isSingleColumn ? 28 : 46) * mult;
+        const h = (templateId === 'label' && sectionId === 'achievements' ? 22 : isSingleColumn ? 28 : 46) * mult;
         return { id: itemId, sectionId, height: Math.ceil(h), bullets: [] };
       }
 
@@ -319,7 +350,7 @@ export class AnalyticalMetricsProvider implements IMetricsProvider {
           height: Math.ceil(baseH + bulletsSumH),
           headerHeight: Math.ceil(baseH),
           bullets,
-          splitStrategy: bullets.length > 1 ? 'bullets' : (customItem.description ? 'text' : 'atomic'),
+          splitStrategy: bullets.length > 1 ? 'bullets' : (itemId.endsWith('-content') ? 'text' : 'atomic'),
         };
       }
 
@@ -391,7 +422,7 @@ export class AnalyticalMetricsProvider implements IMetricsProvider {
     isSingleColumn: boolean,
     templateId?: TemplateId
   ) {
-    if (templateId === 'editorial_hr') {
+    if (templateId === 'label') {
       return {
         headingH: 0,
         gapBetweenSections: spacing === 'compact' ? 8 : spacing === 'relaxed' ? 14 : 10,
@@ -475,7 +506,11 @@ export class AnalyticalMetricsProvider implements IMetricsProvider {
         return data.references || [];
       case 'customSections':
         return data.customSections && data.customSections.length > 0
-          ? data.customSections.flatMap((c) => c.items || [])
+          ? data.customSections.flatMap((c) =>
+              c.items && c.items.length > 0
+                ? c.items
+                : [{ id: `${c.id}-content`, title: c.title, description: c.content || '' }]
+            )
           : [];
       case 'declaration':
         return [{ id: 'declaration-0' }];

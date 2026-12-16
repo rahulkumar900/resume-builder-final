@@ -357,7 +357,7 @@ export function createCustomResume(options: CreateCustomResumeOptions = {}): Res
   const {
     targetRole = '',
     fullName = '',
-    templateId = 'prawira',
+    templateId = 'classic',
     themeColor = '#2563eb',
     experienceLevel = 'entry',
     starterType = 'blank',
@@ -503,6 +503,6 @@ export function createCustomResume(options: CreateCustomResumeOptions = {}): Res
 /**
  * Creates a clean, empty resume for a given template.
  */
-export function createBlankResume(templateId: TemplateId = 'prawira'): ResumeData {
+export function createBlankResume(templateId: TemplateId = 'classic'): ResumeData {
   return createCustomResume({ templateId, starterType: 'blank', targetRole: '', fullName: '' });
 }

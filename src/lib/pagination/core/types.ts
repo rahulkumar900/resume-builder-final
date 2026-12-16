@@ -9,7 +9,7 @@ export type { PageFormat, PageFormatConfig } from '@/lib/page-format';
  */
 export const A4_PAGE_HEIGHT_PX = 1122.5;
 export const A4_PAGE_WIDTH_PX = 793.7;
-export const DEFAULT_SAFETY_MARGIN_PX = 32;
+export const DEFAULT_SAFETY_MARGIN_PX = 1;
 
 export interface PageCapacityMetrics {
   headerHeightPage1: number;

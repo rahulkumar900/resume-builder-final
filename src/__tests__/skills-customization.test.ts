@@ -69,22 +69,22 @@ describe('Skills Customization: Groups & Levels', () => {
   it('determines category grouping default by template style', () => {
     // ATS, Harvard, Traditional, Fresher default to grouped (true)
     expect(getTemplateDefaultSkillsGrouping('ats')).toBe(true);
-    expect(getTemplateDefaultSkillsGrouping('harvard')).toBe(true);
-    expect(getTemplateDefaultSkillsGrouping('traditional')).toBe(true);
-    expect(getTemplateDefaultSkillsGrouping('fresher')).toBe(true);
-    expect(getTemplateDefaultSkillsGrouping('sarkari')).toBe(true);
-    expect(getTemplateDefaultSkillsGrouping('silicon')).toBe(true);
-    expect(getTemplateDefaultSkillsGrouping('oxford')).toBe(true);
+    expect(getTemplateDefaultSkillsGrouping('classic')).toBe(true);
+    expect(getTemplateDefaultSkillsGrouping('classic')).toBe(true);
+    expect(getTemplateDefaultSkillsGrouping('classic')).toBe(true);
+    expect(getTemplateDefaultSkillsGrouping('classic')).toBe(true);
+    expect(getTemplateDefaultSkillsGrouping('ats')).toBe(true);
+    expect(getTemplateDefaultSkillsGrouping('elegant')).toBe(true);
 
     // Canva, Novoresume, Enhancv, Stockholm, Prawira default to ungrouped skill name & level (false)
-    expect(getTemplateDefaultSkillsGrouping('canva')).toBe(false);
-    expect(getTemplateDefaultSkillsGrouping('canvaaesthetic')).toBe(false);
-    expect(getTemplateDefaultSkillsGrouping('novoresume')).toBe(false);
-    expect(getTemplateDefaultSkillsGrouping('enhancv')).toBe(false);
-    expect(getTemplateDefaultSkillsGrouping('prawira')).toBe(false);
-    expect(getTemplateDefaultSkillsGrouping('stockholm')).toBe(false);
-    expect(getTemplateDefaultSkillsGrouping('sydney')).toBe(false);
-    expect(getTemplateDefaultSkillsGrouping('dublin')).toBe(false);
+    expect(getTemplateDefaultSkillsGrouping('aurora')).toBe(false);
+    expect(getTemplateDefaultSkillsGrouping('bento')).toBe(false);
+    expect(getTemplateDefaultSkillsGrouping('modern')).toBe(false);
+    expect(getTemplateDefaultSkillsGrouping('side')).toBe(false);
+    expect(getTemplateDefaultSkillsGrouping('aurora')).toBe(false);
+    expect(getTemplateDefaultSkillsGrouping('side')).toBe(false);
+    expect(getTemplateDefaultSkillsGrouping('right')).toBe(false);
+    expect(getTemplateDefaultSkillsGrouping('side')).toBe(false);
   });
 
   it('includes skillsConfig with correct grouping in getTemplateDefaults', () => {
@@ -94,13 +94,13 @@ describe('Skills Customization: Groups & Levels', () => {
       showLevels: false,
     });
 
-    const canvaDefaults = getTemplateDefaults('canva');
+    const canvaDefaults = getTemplateDefaults('aurora');
     expect(canvaDefaults.skillsConfig).toEqual({
       enableGrouping: false,
       showLevels: true,
     });
 
-    const stockholmDefaults = getTemplateDefaults('stockholm');
+    const stockholmDefaults = getTemplateDefaults('side');
     expect(stockholmDefaults.skillsConfig).toEqual({
       enableGrouping: false,
       showLevels: true,
@@ -159,7 +159,7 @@ describe('Skills Customization: Groups & Levels', () => {
   it('renders skill name and level when category grouping is disabled or on Canva template', () => {
     const canvaResume: ResumeData = {
       ...baseResume,
-      templateId: 'canva',
+      templateId: 'aurora',
     };
 
     const sanitized = sanitizeSkillsForRender(canvaResume);

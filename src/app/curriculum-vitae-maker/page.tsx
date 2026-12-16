@@ -153,7 +153,7 @@ export default function CurriculumVitaeMakerPage() {
   };
 
   const academicTemplates = TEMPLATES.filter(
-    (t) => t.id === 'traditional' || t.id === 'vienna' || t.id === 'ats' || t.id === 'stockholm'
+    (t) => t.id === 'classic' || t.id === 'modern' || t.id === 'ats' || t.id === 'side'
   );
 
   return (

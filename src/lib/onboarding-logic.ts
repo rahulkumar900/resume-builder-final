@@ -4,19 +4,19 @@ export const getRecommendedTemplates = (role: string): TemplateId[] => {
   const normalizedRole = role.toLowerCase();
   
   if (normalizedRole.includes('design') || normalizedRole.includes('ui') || normalizedRole.includes('ux') || normalizedRole.includes('creative') || normalizedRole.includes('art')) {
-    return ['chastain', 'santoso', 'rahadian'];
+    return ['side', 'aurora', 'modern'];
   }
   
   if (normalizedRole.includes('frontend') || normalizedRole.includes('developer') || normalizedRole.includes('engineer') || normalizedRole.includes('software')) {
-    return ['prawira', 'silicon', 'stockholm'];
+    return ['classic', 'ats', 'side'];
   }
   
   if (normalizedRole.includes('data') || normalizedRole.includes('analyst') || normalizedRole.includes('finance') || normalizedRole.includes('manager') || normalizedRole.includes('executive')) {
-    return ['ats', 'vienna', 'dublin', 'madrid'];
+    return ['ats', 'modern', 'side', 'banner'];
   }
   
   // Default recommendations for general roles
-  return ['prawira', 'chastain', 'sydney'];
+  return ['classic', 'side', 'right'];
 };
 
 export const getDynamicSections = (

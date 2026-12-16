@@ -171,7 +171,7 @@ export const AtsCheckerClient: React.FC = () => {
       const data = await res.json();
       if (data.resumeData) {
         const parsedResume: ResumeData = {
-          ...createBlankResume('prawira'),
+          ...createBlankResume('classic'),
           ...data.resumeData,
           id: `uploaded-${Date.now()}`,
           title: file.name.replace(/\.[^/.]+$/, '') || 'Uploaded Resume',
@@ -216,7 +216,7 @@ export const AtsCheckerClient: React.FC = () => {
     if (!pastedText.trim()) return;
 
     const lines = pastedText.split(/\n+/).map((l) => l.trim()).filter(Boolean);
-    const newResume = createBlankResume('prawira');
+    const newResume = createBlankResume('classic');
     newResume.id = `pasted-${Date.now()}`;
     newResume.title = 'Pasted Resume Assessment';
 
@@ -271,7 +271,7 @@ export const AtsCheckerClient: React.FC = () => {
   // LOAD ATS TEST SAMPLE (ONLY IF EXPLICITLY REQUESTED)
   // =========================================================================
   const handleLoadSampleResume = () => {
-    const sample = createBlankResume('prawira');
+    const sample = createBlankResume('classic');
     sample.title = 'Sample Professional Resume';
     sample.personalInfo = {
       fullName: 'Taylor Davis',

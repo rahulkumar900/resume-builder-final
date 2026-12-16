@@ -20,5 +20,5 @@ export function measureElementOuterHeight(
   const style = window.getComputedStyle(el);
   const mb = parseFloat(style.marginBottom) || 0;
   const mt = parseFloat(style.marginTop) || 0;
-  return Math.ceil(unscale(rect.height) + mb + mt);
+  return unscale(rect.height) + mb + mt;
 }

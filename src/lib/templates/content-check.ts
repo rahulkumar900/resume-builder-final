@@ -65,6 +65,16 @@ export const isSectionPopulated = (data: ResumeData, secId: ResumeSectionId): bo
   }
 };
 
+export const hasCurrentPageSidebarContent = (
+  data: ResumeData,
+  sidebarOrder?: ResumeSectionId[]
+): boolean => {
+  if (!sidebarOrder || sidebarOrder.length === 0) {
+    return false;
+  }
+  return sidebarOrder.some((secId) => isSectionPopulated(data, secId));
+};
+
 /**
  * Determines whether the given page dataset contains active, renderable content in the sidebar.
  * Adheres to Strict Multi-Page Layout Consistency: keeps the two-column grid intact across

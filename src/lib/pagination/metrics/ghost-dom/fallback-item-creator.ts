@@ -23,7 +23,7 @@ export function createFallbackSectionItem(
   return {
     id: `${sectionId}-content`,
     sectionId,
-    height: totalHeight,
+    height: Math.max(0, totalHeight - headerHeight),
     headerHeight,
     bullets: [],
   };

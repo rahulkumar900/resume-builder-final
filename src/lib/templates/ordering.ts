@@ -86,8 +86,8 @@ export const getDefaultSectionOrder = (
   activeOnly: boolean = true,
   experienceLevel?: 'entry' | 'mid' | 'senior' | 'experienced'
 ): SectionOrderConfig => {
-  const isFresher = experienceLevel === 'entry' || templateId === 'fresher';
-  const contract = TEMPLATE_COLUMN_CONTRACTS[templateId] || TEMPLATE_COLUMN_CONTRACTS.prawira;
+  const isFresher = experienceLevel === 'entry' || templateId === 'classic';
+  const contract = TEMPLATE_COLUMN_CONTRACTS[templateId] || TEMPLATE_COLUMN_CONTRACTS.classic;
   const layout = getTemplateLayout(templateId);
 
   if (layout === 'single') {
@@ -110,7 +110,7 @@ export const getDefaultSectionOrder = (
     }
     return {
       singleColumn: activeOnly
-        ? contract.mainSections.filter((s) => DEFAULT_ACTIVE_SECTIONS.includes(s) || (templateId === 'editorial_hr' && s === 'achievements'))
+        ? contract.mainSections.filter((s) => DEFAULT_ACTIVE_SECTIONS.includes(s) || (templateId === 'label' && s === 'achievements'))
         : [...contract.mainSections],
     };
   }
@@ -165,7 +165,7 @@ export const migrateSectionOrder = (
   currentOrder: SectionOrderConfig | undefined,
   targetTemplateId: TemplateId
 ): SectionOrderConfig => {
-  const contract = TEMPLATE_COLUMN_CONTRACTS[targetTemplateId] || TEMPLATE_COLUMN_CONTRACTS.prawira;
+  const contract = TEMPLATE_COLUMN_CONTRACTS[targetTemplateId] || TEMPLATE_COLUMN_CONTRACTS.classic;
   const targetLayout = getTemplateLayout(targetTemplateId);
 
   const activeIds = getActiveSectionsFromOrder(currentOrder);
@@ -295,7 +295,7 @@ export const getResolvedTemplateSectionOrder = (
     }
 
     if (
-      templateId === 'editorial_hr' &&
+      templateId === 'label' &&
       data.achievements &&
       data.achievements.length > 0 &&
       !list.includes('achievements') &&
@@ -313,7 +313,7 @@ export const getResolvedTemplateSectionOrder = (
     // In multi-page paginated views, strictly preserve the partitioner's per-page distribution.
     const isPaginatedPage = Boolean(data.pageNumber && data.totalPages && data.totalPages > 1);
     if (!isPaginatedPage) {
-      const contract = TEMPLATE_COLUMN_CONTRACTS[templateId] || TEMPLATE_COLUMN_CONTRACTS.prawira;
+      const contract = TEMPLATE_COLUMN_CONTRACTS[templateId] || TEMPLATE_COLUMN_CONTRACTS.classic;
       contract.mainSections.forEach((secId) => {
         if (
           !list.includes(secId) &&
@@ -330,7 +330,7 @@ export const getResolvedTemplateSectionOrder = (
       });
     }
 
-    return { singleColumn: list };
+    return { singleColumn: Array.from(new Set(list)) };
   } else {
     let mainList = [...(effective.mainColumn || [])];
     let sidebarList = [...(effective.sidebarColumn || [])];
@@ -362,7 +362,7 @@ export const getResolvedTemplateSectionOrder = (
     // In multi-page paginated views, strictly preserve the partitioner's per-page distribution.
     const isPaginatedPage = Boolean(data.pageNumber && data.totalPages && data.totalPages > 1);
     if (!isPaginatedPage) {
-      const doubleContract = TEMPLATE_COLUMN_CONTRACTS[templateId] || TEMPLATE_COLUMN_CONTRACTS.prawira;
+      const doubleContract = TEMPLATE_COLUMN_CONTRACTS[templateId] || TEMPLATE_COLUMN_CONTRACTS.classic;
       const allCandidateSections = [...doubleContract.mainSections, ...doubleContract.sidebarSections];
       allCandidateSections.forEach((secId) => {
         if (
@@ -380,6 +380,9 @@ export const getResolvedTemplateSectionOrder = (
       });
     }
 
-    return { mainColumn: mainList, sidebarColumn: sidebarList };
+    return {
+      mainColumn: Array.from(new Set(mainList)),
+      sidebarColumn: Array.from(new Set(sidebarList)),
+    };
   }
 };

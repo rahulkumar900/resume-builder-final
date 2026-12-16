@@ -27,6 +27,7 @@ import { Button } from '@/components/ui/button';
 import { DesignStudioPanel } from '@/components/builder/DesignStudioPanel';
 import { CheckAuditPanel } from '@/components/builder/CheckAuditPanel';
 import { JdMatchPanel } from '@/components/builder/JdMatchPanel';
+import { CanvasStudioMode } from '@/components/builder/CanvasStudioMode';
 import { GrammarAssistantModal } from '@/components/builder/GrammarAssistantModal';
 import { ShareResumeModal } from '@/components/builder/ShareResumeModal';
 import { CriticalIssuesWarningModal } from '@/components/builder/CriticalIssuesWarningModal';
@@ -101,6 +102,30 @@ export const BuilderEditorClient: React.FC<BuilderEditorClientProps> = ({ id }) 
   const [isDeleting, setIsDeleting] = useState(false);
   const [isInputFocused, setIsInputFocused] = useState(false);
   const [isPreviewExpanded, setIsPreviewExpanded] = useState(false);
+  const [desktopViewMode, setDesktopViewMode] = useState<'split' | 'canvas'>('split');
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('resumebabu_desktop_view_mode');
+      if (saved === 'canvas' || saved === 'split') {
+        setDesktopViewMode(saved);
+      }
+    } catch {
+      // Ignore storage access issues
+    }
+  }, []);
+
+  const handleChangeDesktopViewMode = (mode: 'split' | 'canvas') => {
+    setDesktopViewMode(mode);
+    if (mode === 'canvas') {
+      setIsPreviewExpanded(false);
+    }
+    try {
+      localStorage.setItem('resumebabu_desktop_view_mode', mode);
+    } catch {
+      // Ignore storage access issues
+    }
+  };
 
   // Monitor virtual keyboard focus on mobile/tablet to auto-compact headers
   useEffect(() => {
@@ -241,12 +266,12 @@ export const BuilderEditorClient: React.FC<BuilderEditorClientProps> = ({ id }) 
       return Math.max(0.40, Math.min(1.0, parseFloat(fitMobileScale.toFixed(2))));
     }
 
-    const expanded = expandedOverride ?? isPreviewExpanded;
+    const expanded = expandedOverride ?? (isPreviewExpanded || (desktopViewMode === 'canvas' && editorMode === 'content'));
     // Available height: viewport height (100vh) - navbar (64px) - indicator badge & padding (~110px)
     const availableHeight = window.innerHeight - 64 - 110;
     const fitScaleHeight = availableHeight / 1123; // Single A4 page height at 96 DPI is 1123px (297mm)
 
-    // Check available width in split layout vs expanded layout
+    // Check available width in split layout vs expanded/canvas layout
     const availableWidth = expanded
       ? window.innerWidth - 96
       : (window.innerWidth * 0.62) - 48;
@@ -259,12 +284,21 @@ export const BuilderEditorClient: React.FC<BuilderEditorClientProps> = ({ id }) 
   // Handle responsive scale on mount, resize, and layout changes
   useEffect(() => {
     const updateScale = () => {
+      if (
+        typeof window !== 'undefined' &&
+        window.innerWidth >= 1024 &&
+        desktopViewMode === 'canvas' &&
+        editorMode === 'content'
+      ) {
+        setScale(1);
+        return;
+      }
       setScale(calculateFitScale());
     };
     updateScale();
     window.addEventListener('resize', updateScale);
     return () => window.removeEventListener('resize', updateScale);
-  }, [activeTab, isPreviewExpanded]);
+  }, [activeTab, isPreviewExpanded, desktopViewMode, editorMode]);
 
   if (!resume) {
     return <BuilderSkeleton />;
@@ -341,6 +375,8 @@ export const BuilderEditorClient: React.FC<BuilderEditorClientProps> = ({ id }) 
         canRedo={canRedo}
         onDeleteResume={() => setIsDeleteModalOpen(true)}
         isInputFocused={isInputFocused}
+        desktopViewMode={desktopViewMode}
+        onChangeDesktopViewMode={handleChangeDesktopViewMode}
       />
 
       {/* Mobile & Tablet Segmented Tab Switcher (Write / Design / Check / Preview) with Auto-Compact on Focus */}
@@ -436,14 +472,14 @@ export const BuilderEditorClient: React.FC<BuilderEditorClientProps> = ({ id }) 
         </div>
       </div>
 
-      {/* Main Split Layout */}
+      {/* Main Split Layout (always active on < lg; on lg+ switches between Split Form+Preview and Canvas Studio) */}
       <div className="flex-1 flex flex-col lg:flex-row overflow-hidden min-h-0">
         {/* Left Column: Editor Form OR Docked Design Studio OR Docked Check Audit OR Docked JD Match */}
         <div
           className={cn(
             "w-full h-full flex flex-col border-slate-200 dark:border-border bg-background overflow-hidden min-h-0",
             "lg:w-[480px] xl:w-[520px] 2xl:w-[560px] lg:shrink-0 lg:border-r",
-            isPreviewExpanded && "lg:hidden",
+            (isPreviewExpanded || (desktopViewMode === 'canvas' && editorMode === 'content')) && "lg:hidden",
             activeTab === 'preview' ? "hidden lg:flex" : "flex"
           )}
         >
@@ -489,7 +525,7 @@ export const BuilderEditorClient: React.FC<BuilderEditorClientProps> = ({ id }) 
           )}
         </div>
 
-        {/* Right Column: Live A4 Preview Canvas & Controls */}
+        {/* Right Column: Single Shared A4 Preview Canvas (with Canvas Direct-Edit overlay when Canvas mode is active on desktop) */}
         <div
           className={cn(
             "flex-1 bg-muted/40 flex flex-col h-full overflow-hidden",
@@ -503,23 +539,42 @@ export const BuilderEditorClient: React.FC<BuilderEditorClientProps> = ({ id }) 
             }`}
           >
             {resume && (
-              <A4PreviewCanvas
+              <CanvasStudioMode
+                enabled={desktopViewMode === 'canvas' && editorMode === 'content'}
                 resume={resume}
-                scale={scale}
-                setScale={setScale}
-                onFitToScreen={() => setScale(calculateFitScale())}
-                onFormatChange={(fmt) => {
-                  handleChange({
-                    layout: {
-                      ...(resume.layout || {}),
-                      format: fmt,
-                    },
-                  });
+                onChange={handleChange}
+                onSwitchToSplit={(sectionStep) => {
+                  handleChangeDesktopViewMode('split');
+                  setEditorMode('content');
+                  if (sectionStep) {
+                    router.push(`/builder/${id}?step=${sectionStep}`);
+                  }
                 }}
-                isMobileCustomizing={isMobileDesignSheetOpen}
-                isExpanded={isPreviewExpanded}
-                onToggleExpand={() => setIsPreviewExpanded((prev) => !prev)}
-              />
+                onOpenCheck={() => setEditorMode('check')}
+              >
+                <A4PreviewCanvas
+                  resume={resume}
+                  scale={scale}
+                  setScale={setScale}
+                  onFitToScreen={() => setScale(calculateFitScale())}
+                  onFormatChange={(fmt) => {
+                    handleChange({
+                      layout: {
+                        ...(resume.layout || {}),
+                        format: fmt,
+                      },
+                    });
+                  }}
+                  isMobileCustomizing={isMobileDesignSheetOpen}
+                  isExpanded={desktopViewMode === 'canvas' ? false : isPreviewExpanded}
+                  showPlaceholders={desktopViewMode === 'canvas'}
+                  onToggleExpand={
+                    desktopViewMode === 'canvas'
+                      ? undefined
+                      : () => setIsPreviewExpanded((prev) => !prev)
+                  }
+                />
+              </CanvasStudioMode>
             )}
           </div>
         </div>

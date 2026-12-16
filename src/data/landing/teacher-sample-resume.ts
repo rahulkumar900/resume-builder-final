@@ -9,7 +9,7 @@ export const FRESHER_TEACHER_SAMPLE_RESUME: ResumeData = {
   title: 'Fresher Teacher Resume - Aakash Sharma (B.Ed / CTET)',
   status: 'completed',
   updatedAt: 'Just now',
-  templateId: 'academic_teaching',
+  templateId: 'elegant',
   themeColor: '#7a1f2b',
   fontFamily: 'playfair',
   spacing: 'normal',
@@ -164,7 +164,7 @@ export const FRESHER_TEACHER_SAMPLE_RESUME: ResumeData = {
 };
 
 /**
- * Experienced Teacher Sample Resume using the 'academic_teaching' (Scholar / Teacher) template.
+ * Experienced Teacher Sample Resume using the 'elegant' (Scholar / Teacher) template.
  * Section Order: personalInfo (Header) -> summary -> experience -> education -> skills -> certifications -> achievements
  */
 export const TEACHER_SAMPLE_RESUME: ResumeData = {
@@ -172,7 +172,7 @@ export const TEACHER_SAMPLE_RESUME: ResumeData = {
   title: 'Teacher Resume - Pooja Verma (CBSE / TGT)',
   status: 'completed',
   updatedAt: 'Just now',
-  templateId: 'academic_teaching',
+  templateId: 'elegant',
   themeColor: '#7a1f2b',
   fontFamily: 'playfair',
   spacing: 'normal',
