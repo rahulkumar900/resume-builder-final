@@ -69,8 +69,8 @@ const mockResumeData: ResumeData = {
 };
 
 describe('Unified Resume Builder.html Templates', () => {
-  it('registers all 21 templates and resolves them to UnifiedResumeTemplate', () => {
-    expect(TEMPLATES).toHaveLength(21);
+  it('registers all 26 templates and resolves them to UnifiedResumeTemplate', () => {
+    expect(TEMPLATES).toHaveLength(26);
     for (const t of TEMPLATES) {
       expect(getTemplateComponent(t.id)).toBe(UnifiedResumeTemplate);
     }
@@ -94,6 +94,26 @@ describe('Unified Resume Builder.html Templates', () => {
       expect(html).toContain('data-ghost-col="sidebar"');
       expect(html).toContain('rb-mt');
     }
+  });
+
+  it('renders single-column Colorblock, Metro, Stamp, and Swiss templates cleanly', () => {
+    for (const tpl of ['colorblock', 'metro', 'stamp', 'swiss'] as const) {
+      const html = renderToStaticMarkup(
+        <UnifiedResumeTemplate data={{ ...mockResumeData, templateId: tpl }} />
+      );
+      expect(html).toContain(`rb-page t-${tpl}`);
+      expect(html).toContain('data-ghost-col="single"');
+    }
+  });
+
+  it('renders two-column Signature template with monogram and handwritten signature', () => {
+    const html = renderToStaticMarkup(
+      <UnifiedResumeTemplate data={{ ...mockResumeData, templateId: 'signature' }} />
+    );
+    expect(html).toContain('rb-page t-signature two hdt');
+    expect(html).toContain('rb-sig');
+    expect(html).toContain('data-ghost-col="main"');
+    expect(html).toContain('data-ghost-col="sidebar"');
   });
 
   it('paginates every registered template cleanly without throwing', () => {

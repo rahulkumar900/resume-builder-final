@@ -19,6 +19,7 @@ import {
   Merriweather,
   Bricolage_Grotesque,
   Figtree,
+  Caveat,
 } from 'next/font/google';
 import './globals.css';
 import { AppProviders } from '@/components/providers/AppProviders';
@@ -142,6 +143,13 @@ const figtree = Figtree({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-figtree',
+});
+
+const caveat = Caveat({
+  weight: ['500'],
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-caveat',
 });
 
 export const metadata: Metadata = {
@@ -310,7 +318,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`h-full antialiased ${inter.variable} ${roboto.variable} ${sourcesans.variable} ${poppins.variable} ${montserrat.variable} ${lato.variable} ${raleway.variable} ${rubik.variable} ${opensans.variable} ${garamond.variable} ${playfair.variable} ${outfit.variable} ${jakarta.variable} ${sourceSerif4.variable} ${lora.variable} ${merriweather.variable} ${bricolage.variable} ${figtree.variable}`}
+      className={`h-full antialiased ${inter.variable} ${roboto.variable} ${sourcesans.variable} ${poppins.variable} ${montserrat.variable} ${lato.variable} ${raleway.variable} ${rubik.variable} ${opensans.variable} ${garamond.variable} ${playfair.variable} ${outfit.variable} ${jakarta.variable} ${sourceSerif4.variable} ${lora.variable} ${merriweather.variable} ${bricolage.variable} ${figtree.variable} ${caveat.variable}`}
     >
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -570,7 +570,7 @@ export const UniversalSectionRenderer: React.FC<UniversalSectionRendererProps> =
                   {r.company && <span>{r.company}</span>}
                 </div>
                 {(r.email || r.phone) && (
-                  <div className="rb-dt">
+                  <div className="rb-dt mt-0.5" style={{ whiteSpace: 'normal', overflowWrap: 'anywhere' }}>
                     {r.email && <span>{r.email}</span>}
                     {r.email && r.phone ? ' · ' : ''}
                     {r.phone && <span>{r.phone}</span>}
@@ -636,7 +636,7 @@ export const UniversalSectionRenderer: React.FC<UniversalSectionRendererProps> =
                       <div
                         key={item.id || idx}
                         data-ghost-item={item.id || `${sec.id}-${idx}`}
-                        className="p-2.5 rounded-lg min-w-0 break-words"
+                        className="rb-card p-2.5 rounded-lg min-w-0 break-words"
                         style={{
                           border: '1px solid color-mix(in srgb, var(--ac) 20%, transparent)',
                           background: 'color-mix(in srgb, var(--ac) 4%, transparent)',
@@ -646,7 +646,7 @@ export const UniversalSectionRenderer: React.FC<UniversalSectionRendererProps> =
                         {item.subtitle && <div className="rb-sub">{item.subtitle}</div>}
                         {item.description && <RichText content={item.description} className="rb-sub" />}
                         {(item.email || item.phone) && (
-                          <div className="rb-dt mt-1">
+                          <div className="rb-dt mt-1" style={{ whiteSpace: 'normal', overflowWrap: 'anywhere' }}>
                             {item.email && <span>{item.email}</span>}
                             {item.email && item.phone ? ' · ' : ''}
                             {item.phone && <span>{item.phone}</span>}
@@ -840,7 +840,7 @@ export const UniversalSectionRenderer: React.FC<UniversalSectionRendererProps> =
                         <div
                           key={item.id || idx}
                           data-ghost-item={item.id || `${sec.id}-${idx}`}
-                          className="flex items-center justify-between px-2.5 py-1.5 rounded-lg"
+                          className="rb-card flex items-center justify-between px-2.5 py-1.5 rounded-lg"
                           style={{
                             border: '1px solid color-mix(in srgb, var(--ac) 20%, transparent)',
                             background: 'color-mix(in srgb, var(--ac) 5%, transparent)',
@@ -849,7 +849,7 @@ export const UniversalSectionRenderer: React.FC<UniversalSectionRendererProps> =
                           <span className="font-semibold">{item.title}</span>
                           <div className="flex items-center gap-1.5">
                             <span className="rb-dt">{lvl}</span>
-                            <div className="flex gap-0.5">
+                            <div className="rb-dots flex gap-0.5">
                               {[1, 2, 3, 4, 5].map((s) => (
                                 <div
                                   key={s}
@@ -875,13 +875,13 @@ export const UniversalSectionRenderer: React.FC<UniversalSectionRendererProps> =
                       <div
                         key={item.id || idx}
                         data-ghost-item={item.id || `${sec.id}-${idx}`}
-                        className="p-2.5 rounded-xl text-center sm:text-left min-w-0 break-words"
+                        className="rb-card p-2.5 rounded-xl text-center sm:text-left min-w-0 break-words"
                         style={{
                           border: '1px solid color-mix(in srgb, var(--ac) 22%, transparent)',
                           background: 'color-mix(in srgb, var(--ac) 5%, transparent)',
                         }}
                       >
-                        <div style={{ font: '700 1.35em var(--hf)', color: 'var(--ac)' }}>{item.title}</div>
+                        <div className="rb-stat-val" style={{ font: '700 1.35em var(--hf)', color: 'var(--ac)' }}>{item.title}</div>
                         {item.subtitle && <div className="font-bold">{item.subtitle}</div>}
                         {item.description && <RichText content={item.description} className="rb-sub" />}
                       </div>

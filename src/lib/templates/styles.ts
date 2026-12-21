@@ -71,9 +71,14 @@ export const getEffectiveLineHeight = (data?: {
 
 export const getEffectiveTypographyDefaults = (templateId: TemplateId | string) => {
   const signatureFont = getTemplateSignatureFont(templateId);
-  const isSerifHeading = ['classic', 'elegant', 'exec', 'duo', 'monogram', 'ribbon'].includes(templateId);
+  const isSerifHeading = ['classic', 'elegant', 'exec', 'duo', 'monogram', 'ribbon', 'stamp'].includes(templateId);
   const headingFont: FontFamily = signatureFont || 'inter';
-  const bodyFont: FontFamily = isSerifHeading ? 'roboto' : (signatureFont || 'roboto');
+  const bodyFont: FontFamily =
+    templateId === 'stamp'
+      ? 'sourcesans'
+      : isSerifHeading
+        ? 'roboto'
+        : (signatureFont || 'roboto');
 
   return {
     headingFont,

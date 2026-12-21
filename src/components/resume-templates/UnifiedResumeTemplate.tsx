@@ -22,10 +22,10 @@ interface UnifiedResumeTemplateProps {
 }
 
 const TWO_COL_TEMPLATES = new Set<string>([
-  'side', 'dark', 'right', 'exec', 'duo', 'profile', 'bento', 'nova', 'aurora', 'obsidian',
+  'side', 'dark', 'right', 'exec', 'duo', 'profile', 'bento', 'nova', 'aurora', 'obsidian', 'signature',
 ]);
 const TOP_HEADER_TEMPLATES = new Set<string>([
-  'exec', 'duo', 'split', 'bento', 'nova', 'aurora', 'monogram', 'obsidian',
+  'exec', 'duo', 'split', 'bento', 'nova', 'aurora', 'monogram', 'obsidian', 'signature',
 ]);
 const SIDEBAR_HEADER_TEMPLATES = new Set<string>(['profile']);
 const METER_TEMPLATES = new Set<string>(['nova', 'aurora', 'obsidian']);
@@ -96,7 +96,7 @@ function getLevelPercent(level?: string): number {
 }
 
 const UNIFIED_CSS = `
-.rb-page{width:100%;min-height:100%;background:#fff;color:#222;display:flex;box-sizing:border-box;padding:var(--pm);font:var(--fs)/var(--lh) var(--bf);-webkit-print-color-adjust:exact;print-color-adjust:exact;counter-reset:rbsec}
+.rb-page{width:100%;min-height:100%;background:#fff;color:#222;display:flex;box-sizing:border-box;padding:var(--pm);font:var(--fs)/var(--lh) var(--bf);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .rb-page .rb-main{flex:1;min-width:0}
 .rb-page .rb-side{display:none}
 .rb-page .rb-blk{display:flow-root;padding-bottom:var(--ig)}
@@ -122,7 +122,10 @@ const UNIFIED_CSS = `
 .rb-page.t-ats h1,.rb-page.t-ats .rb-ti,.rb-page.t-ats h3.rb-sh{color:#000}
 .rb-page.t-ats h3.rb-sh{border-bottom:1px solid #000}
 .rb-page.t-ats .rb-tg{background:none;padding:0;margin:0}
-.rb-page.t-ats .rb-tg:not(:last-child)::after{content:", "}
+.rb-page.t-ats .rb-tg:not(:last-child)::after{content:",";margin-right:.35em}
+.rb-page.t-ats .rb-card{background:none!important;border:0!important;padding:0!important;border-radius:0!important}
+.rb-page.t-ats .rb-dots{display:none!important}
+.rb-page.t-ats .rb-stat-val{color:#000!important}
 .rb-page.t-elegant .rb-hd{text-align:center}
 .rb-page.t-elegant h3.rb-sh{text-align:center;border:0;border-top:1px solid #ccc;border-bottom:1px solid #ccc;padding:.3em 0}
 .rb-page.t-elegant h1{font-weight:400;letter-spacing:.06em}
@@ -230,6 +233,52 @@ const UNIFIED_CSS = `
 .rb-page.t-obsidian .rb-side{width:228px;background:#1c2027}
 .rb-page.t-obsidian .rb-tg{background:rgba(255,255,255,.1);color:#fff}
 .rb-page.t-obsidian .rb-mt i{background:rgba(255,255,255,.15)}
+.rb-page.t-colorblock{position:relative;padding-left:calc(var(--pm) + 26px)}
+.rb-page.t-colorblock::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:var(--ac)}
+.rb-page.t-colorblock::after{content:"";position:absolute;left:14px;top:0;bottom:0;width:7px;background:var(--ac);opacity:.35}
+.rb-page.t-colorblock h1{font-size:2.6em}
+.rb-page.t-colorblock .rb-hd{border-bottom:2px solid #222;padding-bottom:12px;margin-bottom:var(--sg)}
+.rb-page.t-colorblock h3.rb-sh{border:0;display:flex;align-items:center;gap:8px;color:#222}
+.rb-page.t-colorblock h3.rb-sh::before{content:"";width:14px;height:14px;background:var(--ac);flex:none}
+.rb-page.t-metro .rb-main{border-left:4px solid var(--ac);padding-left:24px;margin-left:10px}
+.rb-page.t-metro h3.rb-sh{position:relative;border:0;display:inline-block;background:var(--ac);color:#fff;padding:.2em .9em;border-radius:99px}
+.rb-page.t-metro h3.rb-sh::before{content:"";position:absolute;left:-35px;top:50%;margin-top:-9px;width:12px;height:12px;border:3px solid var(--ac);background:#fff;border-radius:50%;box-sizing:content-box}
+.rb-page.t-metro .rb-row{position:relative}
+.rb-page.t-metro .rb-row::before{content:"";position:absolute;left:-30px;top:.4em;width:8px;height:8px;border-radius:50%;background:var(--ac)}
+.rb-page.t-stamp{border:6px double var(--ac)}
+.rb-page.t-stamp .rb-hd{text-align:center;border-bottom:2px solid var(--ac);padding-bottom:12px;margin-bottom:var(--sg)}
+.rb-page.t-stamp h1{letter-spacing:.12em;text-transform:uppercase}
+.rb-page.t-stamp .rb-av{display:flex;width:64px;height:64px;margin:0 auto 10px;border:3px double var(--ac);border-radius:50%;color:var(--ac);align-items:center;justify-content:center;font:700 22px var(--hf);transform:rotate(-10deg)}
+.rb-page.t-stamp h3.rb-sh{display:inline-block;border:2px solid var(--ac);color:var(--ac);padding:.2em .8em;border-radius:3px;transform:rotate(-1.5deg)}
+.rb-page.t-swiss h1{font:800 3em var(--hf);line-height:.95;letter-spacing:-.02em}
+.rb-page.t-swiss .rb-hd{border-top:10px solid var(--ac);padding-top:14px}
+.rb-page.t-swiss .rb-ti{color:#111;font-weight:500}
+.rb-page.t-swiss h3.rb-sh{counter-increment:rbsec;border:0;border-top:3px solid #111;padding-top:6px;color:#111;font-size:.85em;display:flex;gap:10px}
+.rb-page.t-swiss h3.rb-sh::before{content:counter(rbsec);color:var(--ac);font-weight:800}
+.rb-page.t-swiss .rb-it .rb-row{display:grid;grid-template-columns:120px 1fr;column-gap:8px;align-items:baseline}
+.rb-page.t-swiss .rb-it .rb-row>span:first-child{grid-column:2;grid-row:1;min-width:0}
+.rb-page.t-swiss .rb-it .rb-row>.rb-dt{grid-column:1;grid-row:1;text-align:left;font-weight:600;color:#111;white-space:normal;min-width:0;overflow-wrap:anywhere}
+.rb-page.t-swiss .rb-it:has(.rb-row)>:not(.rb-row):not([data-ghost-item-header]),.rb-page.t-swiss [data-ghost-item-header]>.rb-sub,.rb-page.t-swiss .rb-it:not(:has(.rb-row)),.rb-page.t-swiss .rb-blk[data-ghost-section="summary"]>div,.rb-page.t-swiss .rb-blk[data-ghost-section="skills"]>div,.rb-page.t-swiss .rb-blk[data-ghost-section="declaration"]>div,.rb-page.t-swiss .rb-blk[data-ghost-section="interests"]>div,.rb-page.t-swiss .rb-blk[data-ghost-section="testScores"]>div,.rb-page.t-swiss .rb-blk[data-ghost-section="customSections"] .grid{margin-left:128px}
+.rb-page.t-swiss .rb-blk[data-ghost-section="skills"] .rb-it,.rb-page.t-swiss .rb-blk[data-ghost-section="languages"] .rb-it:not(:has(.rb-row)){margin-left:0}
+.rb-page .rb-sig{display:none}
+.rb-page.t-signature .rb-top{background:color-mix(in srgb,var(--ac) 22%,#0b0f17);color:#fff;padding:var(--pm) var(--pm) 26px;border-bottom:4px solid #c9a24b}
+.rb-page.t-signature .rb-top .rb-hd{display:grid;grid-template-columns:1fr 150px;column-gap:28px;align-items:center}
+.rb-page.t-signature .rb-hd h1,.rb-page.t-signature .rb-hd .rb-ti,.rb-page.t-signature .rb-hd .rb-ct{grid-column:1}
+.rb-page.t-signature .rb-hd h1{color:#fff;font-weight:600;font-size:2.5em;letter-spacing:.04em;text-transform:uppercase}
+.rb-page.t-signature .rb-hd .rb-ti{color:#c9a24b;text-transform:uppercase;letter-spacing:.28em;font-size:.82em;font-weight:600;margin-top:.5em}
+.rb-page.t-signature .rb-hd .rb-ct{color:#c5cbd6;margin-top:.9em;padding-top:.7em;border-top:1px solid rgba(255,255,255,.22)}
+.rb-page.t-signature .rb-av{display:flex;grid-column:2;grid-row:1/3;justify-self:center;width:112px;height:112px;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;box-shadow:0 0 0 5px color-mix(in srgb,var(--ac) 22%,#0b0f17),0 0 0 7px #c9a24b;align-items:center;justify-content:center;font:600 36px var(--hf)}
+.rb-page.t-signature .rb-sig{display:block;grid-column:2;grid-row:3;justify-self:center;margin-top:16px;font:500 1.9em var(--font-caveat),'Caveat','Segoe Script','Brush Script MT',cursive;color:#e8d9a8;transform:rotate(-4deg);border-bottom:1px solid rgba(201,162,75,.7);padding:0 8px 2px;white-space:nowrap}
+.rb-page.t-signature .rb-side{width:232px;background:#f6f3ec;border-right:1px solid #e4dcc9}
+.rb-page.t-signature .rb-side .rb-it{border:0;padding:0}
+.rb-page.t-signature .rb-tg{background:#fff;border:1px solid #d9cfb8}
+.rb-page.t-signature h3.rb-sh{border:0;color:color-mix(in srgb,var(--ac) 22%,#0b0f17);text-transform:uppercase;letter-spacing:.2em;font-size:.82em;padding:0;margin-bottom:.7em}
+.rb-page.t-signature h3.rb-sh::after{content:"";display:block;width:34px;height:3px;background:#c9a24b;margin-top:.4em}
+.rb-page.t-signature .rb-main .rb-it{border-left:2px solid #e1d6bc;padding-left:16px;position:relative}
+.rb-page.t-signature .rb-main .rb-row{position:relative}
+.rb-page.t-signature .rb-main .rb-row::before{content:"";position:absolute;left:-21px;top:.38em;width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 3px #fff,0 0 0 4px #c9a24b}
+.rb-page.t-signature .rb-dt{color:var(--ac);font-weight:600}
+.rb-page.t-signature .rb-sub{font-style:italic}
 `;
 
 export const UnifiedResumeTemplate: React.FC<UnifiedResumeTemplateProps> = ({ data }) => {
@@ -315,6 +364,7 @@ export const UnifiedResumeTemplate: React.FC<UnifiedResumeTemplateProps> = ({ da
           ))}
         </div>
       )}
+      <div className="rb-sig" aria-hidden="true">{personalInfo?.fullName || 'Your Name'}</div>
     </div>
   );
 
@@ -572,20 +622,16 @@ export const UnifiedResumeTemplate: React.FC<UnifiedResumeTemplateProps> = ({ da
   const mainOrder = data.sectionOrder?.mainColumn || DEFAULT_MAIN_COLUMN_SECTIONS;
   const sidebarOrder = data.sectionOrder?.sidebarColumn || DEFAULT_SIDEBAR_COLUMN_SECTIONS;
   const hasSidebar = hasPageSidebarContent(data, sidebarOrder);
-  const hasSidebarBox = (isSidebarHeader && isPage1) || hasCurrentPageSidebarContent(data, sidebarOrder);
 
   return (
     <div
-      className={`rb-page t-${tpl}${hasSidebar ? ' two' : ''}${isTopHeader ? ' hdt' : ''}`}
+      className={`rb-page t-${tpl}${isTwoCol ? ' two' : ''}${isTopHeader ? ' hdt' : ''}`}
       style={pageVars}
     >
       <style dangerouslySetInnerHTML={{ __html: UNIFIED_CSS }} />
       {isTopHeader && isPage1 && <div className="rb-top">{renderHeaderBlock()}</div>}
       <div className="rb-cols">
-        <div
-          data-ghost-col="sidebar"
-          className={hasSidebarBox ? 'rb-side' : 'rb-side !bg-transparent !border-0'}
-        >
+        <div data-ghost-col="sidebar" className="rb-side">
           {isSidebarHeader && isPage1 && renderHeaderBlock()}
           {hasSidebar && sidebarOrder.map((secId) => renderSection(secId, true))}
         </div>

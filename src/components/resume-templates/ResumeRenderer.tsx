@@ -189,6 +189,7 @@ export const ResumeRenderer = React.forwardRef<HTMLDivElement, ResumeRendererPro
         data-measured-ready={domPages !== null ? 'true' : 'false'}
         data-total-pages={pages.length}
         data-fit-scale={fitScale < 1 ? fitScale : undefined}
+        style={{ counterReset: 'rbsec' }}
         className={cn(
           'flex flex-col items-center select-text',
           !isPrint && pages.length > 1 && 'gap-8',

@@ -124,4 +124,9 @@ export const TEMPLATE_COLUMN_CONTRACTS: Record<TemplateId, TemplateColumnContrac
   monogram: makeSingle('main'),
   ribbon: makeSingle('main'),
   obsidian: makeDouble('left', 'main', 0.31),
+  colorblock: makeSingle('main'),
+  metro: makeSingle('main'),
+  stamp: makeSingle('main'),
+  swiss: makeSingle('main'),
+  signature: makeDouble('left', 'main', 0.31),
 };

@@ -24,6 +24,11 @@ export const TEMPLATE_COMPONENTS: Record<TemplateId, React.ComponentType<{ data:
   monogram: UnifiedResumeTemplate,
   ribbon: UnifiedResumeTemplate,
   obsidian: UnifiedResumeTemplate,
+  colorblock: UnifiedResumeTemplate,
+  metro: UnifiedResumeTemplate,
+  stamp: UnifiedResumeTemplate,
+  swiss: UnifiedResumeTemplate,
+  signature: UnifiedResumeTemplate,
 };
 
 export const getTemplateComponent = (

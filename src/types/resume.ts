@@ -19,7 +19,12 @@ export type TemplateId =
   | 'aurora'
   | 'monogram'
   | 'ribbon'
-  | 'obsidian';
+  | 'obsidian'
+  | 'colorblock'
+  | 'metro'
+  | 'stamp'
+  | 'swiss'
+  | 'signature';
 
 export type FontFamily =
   | 'inter'
