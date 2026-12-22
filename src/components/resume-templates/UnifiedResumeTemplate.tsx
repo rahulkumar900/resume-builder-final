@@ -21,6 +21,17 @@ interface UnifiedResumeTemplateProps {
   data: ResumeData;
 }
 
+export const ConcordanceRolesContext = React.createContext<string[] | null>(null);
+
+export function buildConcordanceRoles(data: ResumeData): string[] {
+  const experience = data.experience || [];
+  const projects = data.projects || [];
+  return [
+    ...experience.map((e) => `${e.role || ''} ${e.company || ''} ${(e.highlights || []).join(' ')}`.toLowerCase()),
+    ...projects.map((p) => `${p.title || ''} ${(p.technologies || []).join(' ')} ${(p.highlights || []).join(' ')}`.toLowerCase()),
+  ].slice(0, 8);
+}
+
 const TWO_COL_TEMPLATES = new Set<string>([
   'side', 'dark', 'right', 'exec', 'duo', 'profile', 'bento', 'nova', 'aurora', 'obsidian', 'signature',
 ]);
@@ -126,6 +137,8 @@ const UNIFIED_CSS = `
 .rb-page.t-ats .rb-card{background:none!important;border:0!important;padding:0!important;border-radius:0!important}
 .rb-page.t-ats .rb-dots{display:none!important}
 .rb-page.t-ats .rb-stat-val{color:#000!important}
+.rb-page.t-ats .rb-k{border-left:0;padding-left:0}
+.rb-page.t-ats .rb-k b,.rb-page.t-ats .rb-rf em{color:#000}
 .rb-page.t-elegant .rb-hd{text-align:center}
 .rb-page.t-elegant h3.rb-sh{text-align:center;border:0;border-top:1px solid #ccc;border-bottom:1px solid #ccc;padding:.3em 0}
 .rb-page.t-elegant h1{font-weight:400;letter-spacing:.06em}
@@ -258,7 +271,7 @@ const UNIFIED_CSS = `
 .rb-page.t-swiss .rb-it .rb-row{display:grid;grid-template-columns:120px 1fr;column-gap:8px;align-items:baseline}
 .rb-page.t-swiss .rb-it .rb-row>span:first-child{grid-column:2;grid-row:1;min-width:0}
 .rb-page.t-swiss .rb-it .rb-row>.rb-dt{grid-column:1;grid-row:1;text-align:left;font-weight:600;color:#111;white-space:normal;min-width:0;overflow-wrap:anywhere}
-.rb-page.t-swiss .rb-it:has(.rb-row)>:not(.rb-row):not([data-ghost-item-header]),.rb-page.t-swiss [data-ghost-item-header]>.rb-sub,.rb-page.t-swiss .rb-it:not(:has(.rb-row)),.rb-page.t-swiss .rb-blk[data-ghost-section="summary"]>div,.rb-page.t-swiss .rb-blk[data-ghost-section="skills"]>div,.rb-page.t-swiss .rb-blk[data-ghost-section="declaration"]>div,.rb-page.t-swiss .rb-blk[data-ghost-section="interests"]>div,.rb-page.t-swiss .rb-blk[data-ghost-section="testScores"]>div,.rb-page.t-swiss .rb-blk[data-ghost-section="customSections"] .grid{margin-left:128px}
+.rb-page.t-swiss .rb-it:has(.rb-row)>:not(.rb-row):not([data-ghost-item-header]),.rb-page.t-swiss [data-ghost-item-header]>.rb-sub,.rb-page.t-swiss .rb-it:not(:has(.rb-row)),.rb-page.t-swiss .rb-blk[data-ghost-section="summary"]>div,.rb-page.t-swiss .rb-blk[data-ghost-section="skills"]>div,.rb-page.t-swiss .rb-blk[data-ghost-section="declaration"]>div,.rb-page.t-swiss .rb-blk[data-ghost-section="interests"]>div,.rb-page.t-swiss .rb-blk[data-ghost-section="testScores"]>div,.rb-page.t-swiss .rb-blk[data-ghost-section="references"] .rb-rfs,.rb-page.t-swiss .rb-blk[data-ghost-section="customSections"] .grid,.rb-page.t-swiss .rb-blk[data-ghost-section="customSections"] .rb-kp,.rb-page.t-swiss .rb-blk[data-ghost-section="customSections"] .rb-rfs{margin-left:128px}
 .rb-page.t-swiss .rb-blk[data-ghost-section="skills"] .rb-it,.rb-page.t-swiss .rb-blk[data-ghost-section="languages"] .rb-it:not(:has(.rb-row)){margin-left:0}
 .rb-page .rb-sig{display:none}
 .rb-page.t-signature .rb-top{background:color-mix(in srgb,var(--ac) 22%,#0b0f17);color:#fff;padding:var(--pm) var(--pm) 26px;border-bottom:4px solid #c9a24b}
@@ -279,6 +292,41 @@ const UNIFIED_CSS = `
 .rb-page.t-signature .rb-main .rb-row::before{content:"";position:absolute;left:-21px;top:.38em;width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 3px #fff,0 0 0 4px #c9a24b}
 .rb-page.t-signature .rb-dt{color:var(--ac);font-weight:600}
 .rb-page.t-signature .rb-sub{font-style:italic}
+.rb-page .rb-meta{display:none}
+.rb-page.t-concordance .rb-blk.rb-hd{position:relative;border-bottom:3px solid #111;padding-bottom:14px;margin-bottom:var(--sg)}
+.rb-page.t-concordance h1{font:800 2.8em var(--hf);letter-spacing:-.03em;line-height:1}
+.rb-page.t-concordance .rb-ti{color:var(--ac);font-weight:700;text-transform:uppercase;letter-spacing:.18em;font-size:.8em;margin-top:.7em}
+.rb-page.t-concordance .rb-ct{color:#333;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78em}
+.rb-page.t-concordance .rb-meta{display:block;position:absolute;right:0;top:4px;font:600 .68em ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;border:1px solid #111;padding:3px 8px;color:#111}
+.rb-page.t-concordance h3.rb-sh{border:0;color:#111;font:700 .78em ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.2em;display:flex;align-items:center;gap:10px}
+.rb-page.t-concordance h3.rb-sh::after{content:"";flex:1;border-top:1px solid #111}
+.rb-page.t-concordance .rb-it.rb-nb{padding-left:58px;position:relative}
+.rb-page.t-concordance .rb-it .rb-nm{position:absolute;left:0;top:-.08em;font:800 2.1em var(--hf);font-style:normal;color:var(--ac);line-height:1;letter-spacing:-.04em}
+.rb-page.t-concordance .rb-dt{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82em;color:#333}
+.rb-page.t-concordance .rb-mx{display:grid;align-items:center;padding:3px 0;border-bottom:1px solid #e6e8ec}
+.rb-page.t-concordance .rb-mx>*{grid-row:1}
+.rb-page.t-concordance .rb-mx span{grid-column:1;font-size:.92em;min-width:0;overflow-wrap:anywhere;padding-right:6px}
+.rb-page.t-concordance .rb-mx i{justify-self:center;width:8px;height:8px;border-radius:50%;background:#dfe3e9}
+.rb-page.t-concordance .rb-mx i.on{width:12px;height:12px;background:var(--ac)}
+.rb-page.t-concordance .rb-mx .rb-ln{align-self:center;height:2px;margin:0 12px;background:var(--ac);opacity:.35}
+.rb-page.t-concordance .rb-mx em{font-style:normal;text-align:right;font-weight:700;color:var(--ac);font-size:.85em}
+.rb-page.t-concordance .rb-mx.rb-mh{border-bottom:2px solid #111}
+.rb-page.t-concordance .rb-mx.rb-mh span{font:600 .72em ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.14em;color:#555}
+.rb-page.t-concordance .rb-mx.rb-mh i{width:auto;height:auto;background:none;border-radius:0;font:600 .72em ui-monospace,Menlo,Consolas,monospace;color:#555}
+.rb-page.t-concordance .rb-mx.rb-mh em{color:#555}
+.rb-page .rb-kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px}
+.rb-page .rb-k{border-left:3px solid var(--ac);padding:2px 0 2px 10px}
+.rb-page .rb-k b{display:block;font:700 1.9em var(--hf);color:var(--ac);line-height:1.05}
+.rb-page .rb-k span{display:block;font-weight:600;font-size:.9em}
+.rb-page .rb-k em{display:block;font-style:normal;font-size:.8em;opacity:.7}
+.rb-page .rb-rfs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 18px}
+.rb-page .rb-rf b{display:block}
+.rb-page .rb-rf>span{display:block;opacity:.8}
+.rb-page .rb-rf em{display:block;font-style:normal;font-size:.88em;color:var(--ac);overflow-wrap:anywhere}
+.rb-page .rb-rf p{margin:.2em 0 0;font-size:.88em;opacity:.7}
+.rb-page.t-obsidian .rb-k b,.rb-page.t-obsidian .rb-rf em{color:color-mix(in srgb,var(--ac) 55%,#fff)}
+.rb-page.t-dark .rb-side .rb-k b,.rb-page.t-profile .rb-side .rb-k b,.rb-page.t-dark .rb-side .rb-rf em,.rb-page.t-profile .rb-side .rb-rf em{color:#fff}
+.rb-page.t-concordance .rb-kp,.rb-page.t-concordance .rb-rfs{padding-left:58px}
 `;
 
 export const UnifiedResumeTemplate: React.FC<UnifiedResumeTemplateProps> = ({ data }) => {
@@ -345,6 +393,16 @@ export const UnifiedResumeTemplate: React.FC<UnifiedResumeTemplateProps> = ({ da
     personalInfo?.github?.replace(/^https?:\/\//, ''),
   ].filter(Boolean) as string[];
 
+  const ctxRoles = React.useContext(ConcordanceRolesContext);
+  const indexedRoles = ctxRoles ?? buildConcordanceRoles(data);
+
+  const skillHitsRole = (skill: string, roleText: string): boolean => {
+    const words = skill.toLowerCase().split(/[^\p{L}\p{N}+#.]+/u).filter(Boolean);
+    return words.length > 0 && words.every((w) => roleText.includes(w.length >= 7 ? w.slice(0, w.length - 3) : w));
+  };
+
+  let concordIndex = 0;
+
   const renderHeaderBlock = () => (
     <div data-ghost-header="true" className="rb-blk e rb-hd">
       <div className="rb-av">{initials}</div>
@@ -365,6 +423,11 @@ export const UnifiedResumeTemplate: React.FC<UnifiedResumeTemplateProps> = ({ da
         </div>
       )}
       <div className="rb-sig" aria-hidden="true">{personalInfo?.fullName || 'Your Name'}</div>
+      {tpl === 'concordance' && (
+        <div className="rb-meta" aria-hidden="true">
+          {String(indexedRoles.length).padStart(2, '0')} roles indexed
+        </div>
+      )}
     </div>
   );
 
@@ -393,8 +456,12 @@ export const UnifiedResumeTemplate: React.FC<UnifiedResumeTemplateProps> = ({ da
           <div key="experience" data-ghost-section="experience" className="rb-blk e">
             {renderSectionTitle(SECTION_TITLES.experience || 'Work Experience')}
             <div>
-              {experience.map((exp) => (
-                <div key={exp.id} data-ghost-item={exp.id} className="rb-it break-inside-avoid">
+              {experience.map((exp) => {
+                const isNb = tpl === 'concordance' && concordIndex < 8;
+                const nb = isNb ? String(++concordIndex).padStart(2, '0') : null;
+                return (
+                <div key={exp.id} data-ghost-item={exp.id} className={`rb-it${nb ? ' rb-nb' : ''} break-inside-avoid`}>
+                  {nb && <i className="rb-nm" aria-hidden="true">{nb}</i>}
                   <div data-ghost-item-header="true">
                     <div className="rb-row">
                       <span>{exp.role}</span>
@@ -414,7 +481,8 @@ export const UnifiedResumeTemplate: React.FC<UnifiedResumeTemplateProps> = ({ da
                     <ResumeHighlights highlights={exp.highlights} className="mt-1" />
                   )}
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         );
@@ -457,8 +525,12 @@ export const UnifiedResumeTemplate: React.FC<UnifiedResumeTemplateProps> = ({ da
           <div key="projects" data-ghost-section="projects" className="rb-blk e">
             {renderSectionTitle(SECTION_TITLES.projects || 'Projects')}
             <div>
-              {projects.map((proj) => (
-                <div key={proj.id} data-ghost-item={proj.id} className="rb-it break-inside-avoid">
+              {projects.map((proj) => {
+                const isNb = tpl === 'concordance' && concordIndex < 8;
+                const nb = isNb ? String(++concordIndex).padStart(2, '0') : null;
+                return (
+                <div key={proj.id} data-ghost-item={proj.id} className={`rb-it${nb ? ' rb-nb' : ''} break-inside-avoid`}>
+                  {nb && <i className="rb-nm" aria-hidden="true">{nb}</i>}
                   <div data-ghost-item-header="true">
                     <div className="rb-row">
                       <span>{proj.title}</span>
@@ -474,7 +546,8 @@ export const UnifiedResumeTemplate: React.FC<UnifiedResumeTemplateProps> = ({ da
                     <ResumeHighlights highlights={proj.highlights} className="mt-1" />
                   )}
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         );
@@ -482,6 +555,49 @@ export const UnifiedResumeTemplate: React.FC<UnifiedResumeTemplateProps> = ({ da
       case 'skills': {
         const activeSkills = (skills || []).filter((c) => c.enabled !== false && (c.items || []).length > 0);
         if (activeSkills.length === 0) return null;
+        if (tpl === 'concordance' && indexedRoles.length > 0) {
+          const nRoles = indexedRoles.length;
+          const colsStyle: React.CSSProperties = {
+            gridTemplateColumns: `minmax(0,1fr) repeat(${nRoles},24px) 34px`,
+          };
+          const allSkills = activeSkills.flatMap((cat) =>
+            (cat.items || []).map((skill, sIdx) => ({ catId: cat.id || 'sk', skill, sIdx }))
+          );
+          return (
+            <div key="skills" data-ghost-section="skills" className="rb-blk e">
+              {renderSectionTitle(SECTION_TITLES.skills || 'Skills')}
+              <div data-ghost-item={activeSkills[0]?.id || 'skills-matrix'}>
+                <div className="rb-mx rb-mh" style={colsStyle}>
+                  <span>Skill</span>
+                  {indexedRoles.map((_, i) => (
+                    <i key={i} style={{ gridColumn: i + 2 }}>
+                      {String(i + 1).padStart(2, '0')}
+                    </i>
+                  ))}
+                  <em style={{ gridColumn: nRoles + 2 }}>&#931;</em>
+                </div>
+                {allSkills.map(({ catId, skill, sIdx }, rowIdx) => {
+                  const hits = indexedRoles.map((r) => skillHitsRole(skill, r));
+                  const first = hits.indexOf(true);
+                  const last = hits.lastIndexOf(true);
+                  const count = hits.filter(Boolean).length;
+                  return (
+                    <div key={`${catId}-${sIdx}-${rowIdx}`} data-ghost-bullet={sIdx} className="rb-mx" style={colsStyle}>
+                      <span>{skill}</span>
+                      {first >= 0 && (
+                        <b className="rb-ln" style={{ gridColumn: `${first + 2} / ${last + 3}` }} />
+                      )}
+                      {hits.map((v, i) => (
+                        <i key={i} className={v ? 'on' : undefined} style={{ gridColumn: i + 2 }} />
+                      ))}
+                      <em style={{ gridColumn: nRoles + 2 }}>{count || ''}</em>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        }
         return (
           <div key="skills" data-ghost-section="skills" className="rb-blk e">
             {renderSectionTitle(SECTION_TITLES.skills || 'Skills')}

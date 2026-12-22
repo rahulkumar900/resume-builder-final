@@ -345,4 +345,17 @@ export const TEMPLATES: TemplateDefinition[] = [
     mainSections: TEMPLATE_COLUMN_CONTRACTS.signature.mainSections,
     sidebarSections: TEMPLATE_COLUMN_CONTRACTS.signature.sidebarSections,
   },
+  {
+    id: 'concordance',
+    name: 'Concordance',
+    subtitle: 'Single Column · Role-Indexed Skill Matrix',
+    isPro: false,
+    userCount: '19,200 users',
+    accentColor: '#1a73e8',
+    fontFamily: 'inter',
+    layout: 'single',
+    description: 'Analytical single-column resume with indexed role numbers, monospace rules, and a live skill-to-role matrix.',
+    mainSections: TEMPLATE_COLUMN_CONTRACTS.concordance.mainSections,
+    sidebarSections: [],
+  },
 ];

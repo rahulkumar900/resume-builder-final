@@ -7,6 +7,7 @@ import { GhostDOMMeasurer } from '@/components/common/GhostDOMMeasurer';
 import { paginateWithMeasuredDOM, DOMResumeMetrics } from '@/lib/ghost-dom-measurer';
 import { getPageFormatConfig } from '@/lib/page-format';
 import { getTemplateComponent } from '@/lib/templates/registry';
+import { ConcordanceRolesContext, buildConcordanceRoles } from '@/components/resume-templates/UnifiedResumeTemplate';
 import { getTemplateSignatureFont, sanitizeSkillsForRender } from '@/lib/templates';
 import { applyCanvasPlaceholders } from '@/components/builder/CanvasFieldMatcher';
 import { cn } from '@/lib/utils';
@@ -72,6 +73,11 @@ export const ResumeRenderer = React.forwardRef<HTMLDivElement, ResumeRendererPro
         },
       };
     }, [sanitizedBaseData, fitScale]);
+
+    const concordanceRoles = React.useMemo(
+      () => (sanitizedData.templateId === 'concordance' ? buildConcordanceRoles(sanitizedData) : null),
+      [sanitizedData]
+    );
 
     // Initial analytical pass (SSR safe & zero flash, memoized)
     const analyticalPages = React.useMemo(() => paginateResume(sanitizedData), [sanitizedData]);
@@ -256,6 +262,7 @@ export const ResumeRenderer = React.forwardRef<HTMLDivElement, ResumeRendererPro
           }}
         />
 
+        <ConcordanceRolesContext.Provider value={concordanceRoles}>
         {displayPages.map((pageData, idx) => {
           const currentPageNum = pageData.pageNumber || idx + 1;
           const totalPageNum = pageData.totalPages || pages.length;
@@ -280,6 +287,7 @@ export const ResumeRenderer = React.forwardRef<HTMLDivElement, ResumeRendererPro
             </div>
           );
         })}
+        </ConcordanceRolesContext.Provider>
 
         {/* Ghost DOM Measurer (Invisible, measures true rendered heights, disabled for preview cards) */}
         {!disableGhostDOM && <GhostDOMMeasurer data={sanitizedData} onMeasured={handleMeasured} />}

@@ -1,8 +1,10 @@
 'use client';
 
-import React from 'react';
-import { X, Plus, Sparkles, Check } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { X, Plus, Sparkles, Check, Search } from 'lucide-react';
 import { CustomSectionType, ResumeData, ResumeSectionId } from '@/types/resume';
+import { SECTION_METAS } from '@/components/builder/SectionReorderModal';
+import { CanvasSectionPreview } from './CanvasSectionPreview';
 
 export type QuickSectionKind =
   | 'experience'
@@ -13,37 +15,63 @@ export type QuickSectionKind =
   | 'internship'
   | 'language';
 
-const CORE_SECTION_OPTIONS: Array<{
-  kind?: QuickSectionKind;
-  sectionId: ResumeSectionId;
-  label: string;
-  desc: string;
+const QUICK_KIND_MAP: Partial<Record<ResumeSectionId, QuickSectionKind>> = {
+  experience: 'experience',
+  education: 'education',
+  projects: 'project',
+  skills: 'skill',
+  certifications: 'certification',
+  internships: 'internship',
+  languages: 'language',
+};
+
+const SECTION_GROUPS: Array<{
+  title: string;
+  ids: ResumeSectionId[];
 }> = [
-  { sectionId: 'summary', label: 'Summary', desc: 'Professional overview' },
-  { kind: 'experience', sectionId: 'experience', label: 'Experience', desc: 'Work history & achievements' },
-  { kind: 'education', sectionId: 'education', label: 'Education', desc: 'Degrees, school & GPA' },
-  { kind: 'project', sectionId: 'projects', label: 'Projects', desc: 'Key builds & live links' },
-  { kind: 'skill', sectionId: 'skills', label: 'Skills', desc: 'Technical & core skills' },
-  { kind: 'certification', sectionId: 'certifications', label: 'Certifications', desc: 'Credentials & licenses' },
-  { kind: 'internship', sectionId: 'internships', label: 'Internships', desc: 'Early career & training' },
-  { kind: 'language', sectionId: 'languages', label: 'Languages', desc: 'Spoken & written fluency' },
+  {
+    title: 'Core Sections',
+    ids: ['summary', 'experience', 'education', 'skills', 'projects', 'certifications', 'languages'],
+  },
+  {
+    title: 'Additional Roles & Experience',
+    ids: ['internships', 'freelance', 'volunteer', 'leadership', 'teaching', 'extracurricular', 'militaryService'],
+  },
+  {
+    title: 'Academic & Research',
+    ids: ['research', 'publications', 'conferences', 'patents', 'courses', 'testScores'],
+  },
+  {
+    title: 'Credentials & Recognition',
+    ids: ['achievements', 'awards', 'licenses', 'organizations'],
+  },
+  {
+    title: 'Links & Showcase',
+    ids: ['portfolio', 'openSource', 'speaking', 'professionalLinks', 'socialLinks'],
+  },
+  {
+    title: 'Closing & References',
+    ids: ['interests', 'references', 'declaration'],
+  },
 ];
+
+const ALL_FORMS_SECTION_IDS: ResumeSectionId[] = SECTION_GROUPS.flatMap((g) => g.ids);
 
 const CUSTOM_BLOCK_OPTIONS: Array<{
   type: CustomSectionType;
   label: string;
-  desc: string;
+  badge?: string;
 }> = [
-  { type: 'custom_timeline', label: 'Timeline', desc: 'Dated roles or milestones' },
-  { type: 'custom_showcase', label: 'Showcase', desc: 'Portfolio & tag highlights' },
-  { type: 'custom_academic', label: 'Academic', desc: 'Courses, honors & scores' },
-  { type: 'custom_awards', label: 'Accreditations', desc: 'Awards & recognitions' },
-  { type: 'custom_publication', label: 'Publications', desc: 'Papers, talks & articles' },
-  { type: 'custom_tags', label: 'Tag List', desc: 'Compact keyword groups' },
-  { type: 'custom_levels', label: 'Levels', desc: 'Proficiency bars & ratings' },
-  { type: 'custom_metrics', label: 'Key Metrics', desc: 'High-impact KPI numbers' },
-  { type: 'custom_statement', label: 'Statement', desc: 'Freeform text block' },
-  { type: 'custom_contacts', label: 'Contacts', desc: 'References & details' },
+  { type: 'custom_metrics', label: 'Key Metrics', badge: 'Unique' },
+  { type: 'custom_timeline', label: 'Custom Timeline' },
+  { type: 'custom_tags', label: 'Custom Tag List' },
+  { type: 'custom_levels', label: 'Custom Levels' },
+  { type: 'custom_statement', label: 'Custom Statement' },
+  { type: 'custom_contacts', label: 'Custom Contacts' },
+  { type: 'custom_showcase', label: 'Custom Showcase' },
+  { type: 'custom_academic', label: 'Custom Academic' },
+  { type: 'custom_awards', label: 'Custom Accreditations' },
+  { type: 'custom_publication', label: 'Custom Publications' },
 ];
 
 const ALWAYS_VISIBLE_CORE_SECTIONS = new Set<ResumeSectionId>([
@@ -61,6 +89,9 @@ function isSectionActive(resume: ResumeData, sectionId: ResumeSectionId): boolea
   if (hidden.has(sectionId)) return false;
 
   if (ALWAYS_VISIBLE_CORE_SECTIONS.has(sectionId)) return true;
+  if (sectionId === 'declaration') {
+    return Boolean(resume.declaration?.text || resume.declaration?.place);
+  }
   const val = resume[sectionId as keyof ResumeData];
   if (Array.isArray(val)) return val.length > 0;
   return false;
@@ -87,7 +118,37 @@ export function CanvasAddSectionModal({
   onToggleSection,
   onSelectCustomBlock,
 }: CanvasAddSectionModalProps) {
+  const [tab, setTab] = useState<'sections' | 'custom'>('sections');
+  const [search, setSearch] = useState('');
+
+  const filteredGroups = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return SECTION_GROUPS.map((group) => ({
+      title: group.title,
+      ids: group.ids.filter((id) => {
+        if (!q) return true;
+        const meta = SECTION_METAS[id];
+        return (
+          meta?.label.toLowerCase().includes(q) ||
+          id.toLowerCase().includes(q) ||
+          group.title.toLowerCase().includes(q)
+        );
+      }),
+    })).filter((group) => group.ids.length > 0);
+  }, [search]);
+
+  const filteredCustom = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return CUSTOM_BLOCK_OPTIONS.filter((opt) => {
+      if (!q) return true;
+      return opt.label.toLowerCase().includes(q);
+    });
+  }, [search]);
+
   if (!open) return null;
+
+  const accentColor = resume.themeColor || '#14805a';
+  const activeCount = ALL_FORMS_SECTION_IDS.filter((id) => isSectionActive(resume, id)).length;
 
   return (
     <div
@@ -95,9 +156,10 @@ export function CanvasAddSectionModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[540px] rounded-2xl bg-card border border-border shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150"
+        className="w-full max-w-[920px] rounded-2xl bg-card border border-border shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150"
         onClick={(e) => e.stopPropagation()}
       >
+        {/* Header */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-muted/30">
           <div>
             <h3 className="text-sm font-bold text-foreground flex items-center gap-1.5">
@@ -107,10 +169,10 @@ export function CanvasAddSectionModal({
             <p className="text-[11px] text-muted-foreground mt-0.5">
               {afterSectionLabel ? (
                 <>
-                  Inserting after <span className="font-semibold text-foreground">{afterSectionLabel}</span> &middot; Click any section to toggle Active / Inactive
+                  Inserting after <span className="font-semibold text-foreground">{afterSectionLabel}</span> &middot; Click any preview to toggle it
                 </>
               ) : (
-                'Click any section below to toggle it Active or Inactive'
+                `${activeCount} of ${ALL_FORMS_SECTION_IDS.length} sections active · Click any preview to toggle`
               )}
             </p>
           </div>
@@ -124,75 +186,137 @@ export function CanvasAddSectionModal({
           </button>
         </div>
 
-        <div className="p-4 max-h-[70vh] overflow-y-auto space-y-4">
-          <div>
-            <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-2">
-              Standard Resume Sections
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              {CORE_SECTION_OPTIONS.map((opt) => {
-                const active = isSectionActive(resume, opt.sectionId);
-                return (
-                  <button
-                    key={opt.sectionId}
-                    type="button"
-                    onClick={() => onToggleSection(opt.sectionId, active, opt.kind)}
-                    className={`text-left p-2.5 rounded-xl border transition-colors cursor-pointer group ${
-                      active
-                        ? 'border-[#14805a]/50 bg-[#14805a]/8 hover:bg-[#14805a]/14'
-                        : 'border-border bg-muted/25 opacity-75 hover:opacity-100 hover:bg-secondary/70 hover:border-[#14805a]/40'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-foreground">{opt.label}</span>
-                      <span
-                        className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold ${
-                          active
-                            ? 'bg-[#14805a] text-white'
-                            : 'bg-muted text-muted-foreground group-hover:bg-[#14805a]/15 group-hover:text-[#14805a]'
-                        }`}
-                      >
-                        {active ? (
-                          <>
-                            <Check className="w-2.5 h-2.5" />
-                            <span>Active</span>
-                          </>
-                        ) : (
-                          <>
-                            <Plus className="w-2.5 h-2.5" />
-                            <span>Inactive</span>
-                          </>
-                        )}
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-muted-foreground mt-0.5">{opt.desc}</p>
-                  </button>
-                );
-              })}
-            </div>
+        {/* Tabs + Search */}
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-border bg-background/60">
+          <div className="inline-flex rounded-lg bg-muted p-0.5 border border-border/60">
+            <button
+              type="button"
+              onClick={() => setTab('sections')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+                tab === 'sections'
+                  ? 'bg-background text-foreground shadow-xs'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              Resume Sections ({ALL_FORMS_SECTION_IDS.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab('custom')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+                tab === 'custom'
+                  ? 'bg-background text-foreground shadow-xs'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              Custom Layouts ({CUSTOM_BLOCK_OPTIONS.length})
+            </button>
           </div>
 
-          <div className="border-t border-border pt-3">
-            <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-2">
-              Custom Section Layouts
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              {CUSTOM_BLOCK_OPTIONS.map((opt) => (
+          <div className="relative flex-1 min-w-[180px] max-w-[260px]">
+            <Search className="w-3.5 h-3.5 text-muted-foreground absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search sections..."
+              className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-border bg-background text-xs focus:outline-none focus:ring-2 focus:ring-[#14805a]/30 focus:border-[#14805a]"
+            />
+          </div>
+        </div>
+
+        {/* Preview-Only Grid Body */}
+        <div className="p-4 overflow-y-auto max-h-[68vh] bg-muted/20 space-y-5">
+          {tab === 'sections' ? (
+            filteredGroups.length > 0 ? (
+              filteredGroups.map((group) => (
+                <div key={group.title}>
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-2.5 px-0.5">
+                    {group.title}
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    {group.ids.map((sectionId) => {
+                      const meta = SECTION_METAS[sectionId];
+                      if (!meta) return null;
+                      const active = isSectionActive(resume, sectionId);
+
+                      return (
+                        <button
+                          key={sectionId}
+                          type="button"
+                          onClick={() => onToggleSection(sectionId, active, QUICK_KIND_MAP[sectionId])}
+                          className={`relative text-left rounded-xl p-1.5 border transition-all cursor-pointer group ${
+                            active
+                              ? 'border-[#14805a] bg-[#14805a]/8 ring-1 ring-[#14805a]/25'
+                              : 'border-border bg-background/60 hover:border-[#14805a]/50 hover:shadow-sm'
+                          }`}
+                        >
+                          <div className="absolute top-2.5 right-2.5 z-10">
+                            <span
+                              className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold shadow-xs ${
+                                active
+                                  ? 'bg-[#14805a] text-white'
+                                  : 'bg-muted/95 text-muted-foreground group-hover:bg-[#14805a]/15 group-hover:text-[#14805a]'
+                              }`}
+                            >
+                              {active ? (
+                                <>
+                                  <Check className="w-2.5 h-2.5" />
+                                  <span>Active</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Plus className="w-2.5 h-2.5" />
+                                  <span>Inactive</span>
+                                </>
+                              )}
+                            </span>
+                          </div>
+                          <CanvasSectionPreview
+                            sectionId={sectionId}
+                            label={meta.label}
+                            accentColor={accentColor}
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))
+            ) : (
+              <div className="py-12 text-center text-xs text-muted-foreground">
+                No sections match &ldquo;{search}&rdquo;.
+              </div>
+            )
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {filteredCustom.map((opt) => (
                 <button
                   key={opt.type}
                   type="button"
                   onClick={() => onSelectCustomBlock(opt.type, opt.label)}
-                  className="text-left p-2.5 rounded-xl border border-border bg-muted/30 hover:bg-secondary/70 hover:border-[#14805a]/40 transition-colors cursor-pointer group"
+                  className="relative text-left rounded-xl p-1.5 border border-border bg-background/60 hover:border-[#14805a]/50 hover:shadow-sm transition-all cursor-pointer group"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-foreground">{opt.label}</span>
-                    <Plus className="w-3.5 h-3.5 text-[#14805a] opacity-70 group-hover:opacity-100" />
+                  <div className="absolute top-2.5 right-2.5 z-10 flex items-center gap-1">
+                    {opt.badge && (
+                      <span className="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-[#14805a]/15 text-[#14805a]">
+                        {opt.badge}
+                      </span>
+                    )}
+                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-muted/95 text-muted-foreground group-hover:bg-[#14805a] group-hover:text-white transition-colors">
+                      <Plus className="w-2.5 h-2.5" />
+                      <span>Add</span>
+                    </span>
                   </div>
-                  <p className="text-[11px] text-muted-foreground mt-0.5">{opt.desc}</p>
+                  <CanvasSectionPreview
+                    customType={opt.type}
+                    label={opt.label}
+                    accentColor={accentColor}
+                  />
                 </button>
               ))}
             </div>
-          </div>
+          )}
         </div>
       </div>
     </div>

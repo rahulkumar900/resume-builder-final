@@ -129,4 +129,5 @@ export const TEMPLATE_COLUMN_CONTRACTS: Record<TemplateId, TemplateColumnContrac
   stamp: makeSingle('main'),
   swiss: makeSingle('main'),
   signature: makeDouble('left', 'main', 0.31),
+  concordance: makeSingle('main'),
 };

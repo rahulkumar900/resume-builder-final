@@ -24,7 +24,8 @@ export type TemplateId =
   | 'metro'
   | 'stamp'
   | 'swiss'
-  | 'signature';
+  | 'signature'
+  | 'concordance';
 
 export type FontFamily =
   | 'inter'

@@ -553,28 +553,29 @@ export const UniversalSectionRenderer: React.FC<UniversalSectionRendererProps> =
       return (
         <div key="references" data-ghost-section={ghostSec('references')}>
           {renderHeader(sectionTitle, secId)}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="rb-rfs">
             {refs.map((r) => (
               <div
                 key={r.id}
                 data-ghost-item={r.id}
-                className="break-inside-avoid pl-2.5"
-                style={{ borderLeft: '2px solid var(--ac)' }}
+                className="rb-rf break-inside-avoid"
               >
-                <div data-ghost-item-header="true" className="font-bold">
+                <b data-ghost-item-header="true">
                   {r.name}
-                </div>
-                <div className="rb-sub">
-                  {r.position && <span>{r.position}</span>}
-                  {r.position && r.company ? ', ' : ''}
-                  {r.company && <span>{r.company}</span>}
-                </div>
+                </b>
+                {(r.position || r.company) && (
+                  <span>
+                    {r.position && <span>{r.position}</span>}
+                    {r.position && r.company ? ', ' : ''}
+                    {r.company && <span>{r.company}</span>}
+                  </span>
+                )}
                 {(r.email || r.phone) && (
-                  <div className="rb-dt mt-0.5" style={{ whiteSpace: 'normal', overflowWrap: 'anywhere' }}>
+                  <em>
                     {r.email && <span>{r.email}</span>}
                     {r.email && r.phone ? ' · ' : ''}
                     {r.phone && <span>{r.phone}</span>}
-                  </div>
+                  </em>
                 )}
               </div>
             ))}
@@ -631,27 +632,23 @@ export const UniversalSectionRenderer: React.FC<UniversalSectionRendererProps> =
 
                 {/* 3. Contacts / Reference Type */}
                 {normType === 'contacts' && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div className="rb-rfs">
                     {(sec.items || []).map((item, idx) => (
                       <div
                         key={item.id || idx}
                         data-ghost-item={item.id || `${sec.id}-${idx}`}
-                        className="rb-card p-2.5 rounded-lg min-w-0 break-words"
-                        style={{
-                          border: '1px solid color-mix(in srgb, var(--ac) 20%, transparent)',
-                          background: 'color-mix(in srgb, var(--ac) 4%, transparent)',
-                        }}
+                        className="rb-rf break-inside-avoid min-w-0 break-words"
                       >
-                        <div className="font-bold">{item.title}</div>
-                        {item.subtitle && <div className="rb-sub">{item.subtitle}</div>}
-                        {item.description && <RichText content={item.description} className="rb-sub" />}
+                        <b>{item.title}</b>
+                        {item.subtitle && <span>{item.subtitle}</span>}
                         {(item.email || item.phone) && (
-                          <div className="rb-dt mt-1" style={{ whiteSpace: 'normal', overflowWrap: 'anywhere' }}>
+                          <em>
                             {item.email && <span>{item.email}</span>}
                             {item.email && item.phone ? ' · ' : ''}
                             {item.phone && <span>{item.phone}</span>}
-                          </div>
+                          </em>
                         )}
+                        {item.description && <p><RichText content={item.description} /></p>}
                       </div>
                     ))}
                   </div>
@@ -870,20 +867,16 @@ export const UniversalSectionRenderer: React.FC<UniversalSectionRendererProps> =
 
                 {/* 9. Metrics / Key Impact Stats Type */}
                 {normType === 'metrics' && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+                  <div className="rb-kp">
                     {(sec.items || []).map((item, idx) => (
                       <div
                         key={item.id || idx}
                         data-ghost-item={item.id || `${sec.id}-${idx}`}
-                        className="rb-card p-2.5 rounded-xl text-center sm:text-left min-w-0 break-words"
-                        style={{
-                          border: '1px solid color-mix(in srgb, var(--ac) 22%, transparent)',
-                          background: 'color-mix(in srgb, var(--ac) 5%, transparent)',
-                        }}
+                        className="rb-k break-inside-avoid min-w-0 break-words"
                       >
-                        <div className="rb-stat-val" style={{ font: '700 1.35em var(--hf)', color: 'var(--ac)' }}>{item.title}</div>
-                        {item.subtitle && <div className="font-bold">{item.subtitle}</div>}
-                        {item.description && <RichText content={item.description} className="rb-sub" />}
+                        <b>{item.title}</b>
+                        {item.subtitle && <span>{item.subtitle}</span>}
+                        {item.description && <em><RichText content={item.description} /></em>}
                       </div>
                     ))}
                   </div>

@@ -69,8 +69,8 @@ const mockResumeData: ResumeData = {
 };
 
 describe('Unified Resume Builder.html Templates', () => {
-  it('registers all 26 templates and resolves them to UnifiedResumeTemplate', () => {
-    expect(TEMPLATES).toHaveLength(26);
+  it('registers all 27 templates and resolves them to UnifiedResumeTemplate', () => {
+    expect(TEMPLATES).toHaveLength(27);
     for (const t of TEMPLATES) {
       expect(getTemplateComponent(t.id)).toBe(UnifiedResumeTemplate);
     }
@@ -114,6 +114,16 @@ describe('Unified Resume Builder.html Templates', () => {
     expect(html).toContain('rb-sig');
     expect(html).toContain('data-ghost-col="main"');
     expect(html).toContain('data-ghost-col="sidebar"');
+  });
+
+  it('renders single-column Concordance template with role index and skill matrix', () => {
+    const html = renderToStaticMarkup(
+      <UnifiedResumeTemplate data={{ ...mockResumeData, templateId: 'concordance' }} />
+    );
+    expect(html).toContain('rb-page t-concordance');
+    expect(html).toContain('roles indexed');
+    expect(html).toContain('rb-nm');
+    expect(html).toContain('rb-mx');
   });
 
   it('paginates every registered template cleanly without throwing', () => {

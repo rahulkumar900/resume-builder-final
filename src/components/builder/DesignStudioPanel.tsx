@@ -118,7 +118,7 @@ export const DesignStudioPanel: React.FC<DesignStudioPanelProps> = ({
     }
     if (templateFilter === 'creative') {
       return TEMPLATES.filter((t) =>
-        ['banner', 'timeline', 'bars', 'bento', 'nova', 'aurora', 'monogram', 'ribbon', 'obsidian', 'colorblock', 'metro', 'stamp', 'swiss', 'signature'].includes(t.id)
+        ['banner', 'timeline', 'bars', 'bento', 'nova', 'aurora', 'monogram', 'ribbon', 'obsidian', 'colorblock', 'metro', 'stamp', 'swiss', 'signature', 'concordance'].includes(t.id)
       );
     }
     return TEMPLATES;

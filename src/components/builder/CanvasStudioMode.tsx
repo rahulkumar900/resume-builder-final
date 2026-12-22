@@ -30,6 +30,7 @@ import { CanvasHoverIssueCard } from '@/components/builder/canvas/CanvasHoverIss
 import { CanvasSectionToolbar } from '@/components/builder/canvas/CanvasSectionToolbar';
 import { CanvasInlineToolbar } from '@/components/builder/canvas/CanvasInlineToolbar';
 import { CanvasAddSectionModal, QuickSectionKind } from '@/components/builder/canvas/CanvasAddSectionModal';
+import { buildDefaultSectionItemPatch } from '@/components/builder/canvas/sectionDefaults';
 
 interface CanvasStudioModeProps {
   enabled: boolean;
@@ -1812,7 +1813,11 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
             <div className="relative" ref={addMenuRef}>
               <button
                 type="button"
-                onClick={() => setAddMenuOpen((prev) => !prev)}
+                onClick={() => {
+                  setAddMenuOpen(false);
+                  setActiveSectionBlock(null);
+                  setAddSectionModal({ open: true });
+                }}
                 className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-muted hover:bg-secondary text-foreground text-xs font-semibold border border-border transition-colors cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5 text-[#14805a]" />
@@ -2005,6 +2010,14 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
           }
           if (kind) {
             handleAddQuickItem(kind, addSectionModal.afterSectionId);
+            return;
+          }
+          const patch = buildDefaultSectionItemPatch(sectionId, resume);
+          if (Object.keys(patch).length > 0) {
+            onChange({
+              ...unhideSection(sectionId, addSectionModal.afterSectionId),
+              ...patch,
+            });
           }
         }}
         onSelectCustomBlock={(type, label) => {

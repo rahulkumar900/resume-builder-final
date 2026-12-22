@@ -29,6 +29,7 @@ export const TEMPLATE_COMPONENTS: Record<TemplateId, React.ComponentType<{ data:
   stamp: UnifiedResumeTemplate,
   swiss: UnifiedResumeTemplate,
   signature: UnifiedResumeTemplate,
+  concordance: UnifiedResumeTemplate,
 };
 
 export const getTemplateComponent = (
