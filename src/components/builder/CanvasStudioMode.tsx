@@ -116,7 +116,6 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
     left: 200,
   });
   const [highlightsOn, setHighlightsOn] = useState<boolean>(true);
-  const [addMenuOpen, setAddMenuOpen] = useState(false);
   const [tipIndex, setTipIndex] = useState(0);
 
   // Minimal hover popup state
@@ -152,7 +151,6 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
   const sectionBarRef = useRef<HTMLDivElement>(null);
   const sectionLineRef = useRef<HTMLDivElement>(null);
   const hoverPopupRef = useRef<HTMLDivElement>(null);
-  const addMenuRef = useRef<HTMLDivElement>(null);
   const activeElRef = useRef<HTMLElement | null>(null);
   const activeSectionElRef = useRef<HTMLElement | null>(null);
   const activeItemElRef = useRef<HTMLElement | null>(null);
@@ -287,7 +285,6 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
       setActiveSectionBlock(null);
       setHoverIssue(null);
       setAiOpen(false);
-      setAddMenuOpen(false);
     }
   }, [enabled, cleanupInlineElement]);
 
@@ -429,14 +426,10 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
         setActiveSectionBlock(null);
         setHoverIssue(null);
         setAiOpen(false);
-        setAddMenuOpen(false);
       }
     };
     const handleMouseDown = (e: MouseEvent) => {
       const t = e.target as HTMLElement;
-      if (addMenuRef.current && !addMenuRef.current.contains(t)) {
-        setAddMenuOpen(false);
-      }
       if (
         (!sectionBarRef.current || !sectionBarRef.current.contains(t)) &&
         (!sectionLineRef.current || !sectionLineRef.current.contains(t)) &&
@@ -1404,7 +1397,6 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
     kind: QuickSectionKind,
     afterSectionId?: ResumeSectionId
   ) => {
-    setAddMenuOpen(false);
     const id = `item-${Date.now()}`;
 
     if (kind === 'experience') {
@@ -1538,7 +1530,6 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
     defaultTitle: string,
     afterSectionId?: ResumeSectionId
   ) => {
-    setAddMenuOpen(false);
     const id = `custom-${Date.now()}`;
     const itemId = `citem-${Date.now()}`;
 
@@ -1789,113 +1780,37 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
             </button>
           </div>
 
-          {/* Right: Highlights toggle, Click-to-Edit hint, + Add Section, Open Forms */}
-          <div className="flex items-center gap-2 shrink-0">
-            <span className="hidden 2xl:inline-flex items-center gap-1.5 text-xs text-muted-foreground font-medium px-2">
-              <MousePointerClick className="w-3.5 h-3.5 text-[#14805a]" />
-              <span>Click any text to edit inline</span>
-            </span>
-
+          {/* Right: Highlights toggle, + Add Section, Open Forms */}
+          <div className="flex items-center gap-2 shrink-0 pl-3 border-l border-border/70">
             <button
               type="button"
               onClick={() => setHighlightsOn((v) => !v)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
                 highlightsOn
-                  ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-amber-300/70'
-                  : 'bg-muted text-muted-foreground border-border hover:text-foreground'
+                  ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-amber-300/70 shadow-2xs'
+                  : 'bg-muted/70 text-muted-foreground border-border hover:text-foreground hover:bg-muted'
               }`}
               title="Highlight weak phrases, missing metrics, and blank placeholders"
             >
               <Highlighter className="w-3.5 h-3.5" />
               <span>Highlights: {highlightsOn ? 'On' : 'Off'}</span>
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  highlightsOn ? 'bg-amber-500' : 'bg-muted-foreground/40'
+                }`}
+              />
             </button>
-
-            <div className="relative" ref={addMenuRef}>
-              <button
-                type="button"
-                onClick={() => {
-                  setAddMenuOpen(false);
-                  setActiveSectionBlock(null);
-                  setAddSectionModal({ open: true });
-                }}
-                className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-muted hover:bg-secondary text-foreground text-xs font-semibold border border-border transition-colors cursor-pointer"
-              >
-                <Plus className="w-3.5 h-3.5 text-[#14805a]" />
-                <span>Add Section</span>
-              </button>
-
-              {addMenuOpen && (
-                <div className="absolute right-0 mt-2 w-[276px] rounded-2xl bg-card border border-border shadow-xl p-2.5 z-40 space-y-2">
-                  <div>
-                    <div className="px-1.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                      Core Sections
-                    </div>
-                    <div className="grid grid-cols-2 gap-1">
-                      {(
-                        [
-                          ['experience', 'Experience'],
-                          ['education', 'Education'],
-                          ['project', 'Project'],
-                          ['skill', 'Skills'],
-                          ['certification', 'Certification'],
-                          ['internship', 'Internship'],
-                          ['language', 'Language'],
-                        ] as const
-                      ).map(([kind, label]) => (
-                        <button
-                          key={kind}
-                          type="button"
-                          onClick={() => handleAddQuickItem(kind)}
-                          className="text-left px-2 py-1.5 rounded-lg text-[11px] font-medium hover:bg-muted text-foreground transition-colors cursor-pointer truncate"
-                        >
-                          + {label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="border-t border-border pt-2">
-                    <div className="px-1.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                      Custom Blocks
-                    </div>
-                    <div className="grid grid-cols-2 gap-1">
-                      {(
-                        [
-                          ['custom_timeline', 'Timeline'],
-                          ['custom_showcase', 'Showcase'],
-                          ['custom_academic', 'Academic'],
-                          ['custom_awards', 'Accreditations'],
-                          ['custom_publication', 'Publications'],
-                          ['custom_tags', 'Tag List'],
-                          ['custom_levels', 'Levels'],
-                          ['custom_metrics', 'Key Metrics'],
-                          ['custom_statement', 'Statement'],
-                          ['custom_contacts', 'Contacts'],
-                        ] as Array<[CustomSectionType, string]>
-                      ).map(([cType, cLabel]) => (
-                        <button
-                          key={cType}
-                          type="button"
-                          onClick={() => handleAddCustomBlock(cType, cLabel)}
-                          className="text-left px-2 py-1.5 rounded-lg text-[11px] font-medium hover:bg-muted text-foreground transition-colors cursor-pointer truncate"
-                        >
-                          + {cLabel}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
 
             <button
               type="button"
-              onClick={() => onSwitchToSplit()}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0f2219] dark:bg-[#e9f2ed] text-[#f3f6f4] dark:text-[#0f2219] text-xs font-semibold shadow-xs hover:opacity-90 transition cursor-pointer"
-              title="Switch to Form + Preview split view"
+              onClick={() => {
+                setActiveSectionBlock(null);
+                setAddSectionModal({ open: true });
+              }}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-background hover:bg-secondary text-foreground text-xs font-semibold border border-border shadow-2xs transition-all cursor-pointer"
             >
-              <PanelLeft className="w-3.5 h-3.5" />
-              <span>Open Forms</span>
+              <Plus className="w-3.5 h-3.5 text-[#14805a]" />
+              <span>Add Section</span>
             </button>
           </div>
         </div>
