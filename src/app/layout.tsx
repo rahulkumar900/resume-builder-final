@@ -271,6 +271,7 @@ const rootStructuredData = {
       },
       sameAs: [
         'https://github.com/rahulkumar900/resume-builder-final',
+        'https://www.instagram.com/resumebabu',
       ],
       contactPoint: {
         '@type': 'ContactPoint',

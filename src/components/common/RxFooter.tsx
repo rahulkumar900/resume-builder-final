@@ -103,7 +103,7 @@ export function RxFooter() {
             <h3>Templates</h3>
             <ul>
               <li>
-                <Link href="/templates">All 50+ templates</Link>
+                <Link href="/templates">All 26 templates</Link>
               </li>
               <li>
                 <Link href="/templates/ats-friendly">ATS-friendly templates</Link>
