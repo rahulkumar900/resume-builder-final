@@ -9,6 +9,7 @@ import {
 import { SECTION_TITLES, normalizeCustomSectionType } from '@/lib/templates';
 import { ResumeHighlights } from '@/components/common/ResumeHighlights';
 import { RichText } from '@/components/common/RichText';
+import { formatEducationScore } from '@/lib/educationScore';
 
 export interface UniversalSectionRendererProps {
   secId: ResumeSectionId;
@@ -671,15 +672,14 @@ export const UniversalSectionRenderer: React.FC<UniversalSectionRendererProps> =
                           </div>
                         )}
                         {item.description && (
-                          /<(?:ul|ol|li)\b/i.test(item.description) ? (
+                          /<[a-z][\s\S]*>/i.test(item.description) ? (
                             <RichText content={item.description} />
                           ) : (
                             <ResumeHighlights
                               highlights={item.description
                                 .split(/\r?\n+/)
                                 .map((l) => l.trim())
-                                .filter(Boolean)
-                                .map((l) => (/^[•\-*]\s+/.test(l) ? l : `- ${l}`))}
+                                .filter(Boolean)}
                               className="mt-1"
                             />
                           )
@@ -713,24 +713,21 @@ export const UniversalSectionRenderer: React.FC<UniversalSectionRendererProps> =
                         </div>
                         {item.subtitle && <div className="rb-sub">{item.subtitle}</div>}
                         {item.description && (
-                          /<(?:ul|ol|li)\b/i.test(item.description) ? (
+                          /<[a-z][\s\S]*>/i.test(item.description) ? (
                             <RichText content={item.description} />
                           ) : (
                             <ResumeHighlights
                               highlights={item.description
                                 .split(/\r?\n+/)
                                 .map((l) => l.trim())
-                                .filter(Boolean)
-                                .map((l) => (/^[•\-*]\s+/.test(l) ? l : `- ${l}`))}
+                                .filter(Boolean)}
                               className="mt-1"
                             />
                           )
                         )}
                         {item.highlights && item.highlights.length > 0 && (
                           <ResumeHighlights
-                            highlights={item.highlights.map((h) =>
-                              /<[a-z][\s\S]*>/i.test(h) || /^[•\-*]\s+/.test(h.trim()) ? h : `- ${h}`
-                            )}
+                            highlights={item.highlights}
                             className="mt-1"
                           />
                         )}
@@ -748,25 +745,32 @@ export const UniversalSectionRenderer: React.FC<UniversalSectionRendererProps> =
                           <span>{item.title}</span>
                           {item.date && <span className="rb-dt">{item.date}</span>}
                         </div>
-                        {(item.subtitle || item.location || item.score) && (
-                          <div className="rb-sub">
-                            {item.subtitle && <span>{item.subtitle}</span>}
-                            {item.subtitle && item.location ? ' · ' : ''}
-                            {item.location && <span>{item.location}</span>}
-                            {(item.subtitle || item.location) && item.score ? ' · ' : ''}
-                            {item.score && <>GPA / Honors: <span>{item.score}</span></>}
-                          </div>
-                        )}
+                        {(item.subtitle || item.location || item.score) && (() => {
+                          const acadScore = formatEducationScore(item.score, undefined, 'GPA / Honors');
+                          return (
+                            <div className="rb-sub">
+                              {item.subtitle && <span>{item.subtitle}</span>}
+                              {item.subtitle && item.location ? ' · ' : ''}
+                              {item.location && <span>{item.location}</span>}
+                              {(item.subtitle || item.location) && acadScore.value ? ' · ' : ''}
+                              {acadScore.value && (
+                                <>
+                                  {acadScore.prefix}
+                                  <span>{acadScore.value}</span>
+                                </>
+                              )}
+                            </div>
+                          );
+                        })()}
                         {item.description && (
-                          /<(?:ul|ol|li)\b/i.test(item.description) ? (
+                          /<[a-z][\s\S]*>/i.test(item.description) ? (
                             <RichText content={item.description} />
                           ) : (
                             <ResumeHighlights
                               highlights={item.description
                                 .split(/\r?\n+/)
                                 .map((l) => l.trim())
-                                .filter(Boolean)
-                                .map((l) => (/^[•\-*]\s+/.test(l) ? l : `- ${l}`))}
+                                .filter(Boolean)}
                               className="mt-1"
                             />
                           )
@@ -800,15 +804,14 @@ export const UniversalSectionRenderer: React.FC<UniversalSectionRendererProps> =
                         </div>
                         {item.subtitle && <div className="rb-sub">{item.subtitle}</div>}
                         {item.description && (
-                          /<(?:ul|ol|li)\b/i.test(item.description) ? (
+                          /<[a-z][\s\S]*>/i.test(item.description) ? (
                             <RichText content={item.description} />
                           ) : (
                             <ResumeHighlights
                               highlights={item.description
                                 .split(/\r?\n+/)
                                 .map((l) => l.trim())
-                                .filter(Boolean)
-                                .map((l) => (/^[•\-*]\s+/.test(l) ? l : `- ${l}`))}
+                                .filter(Boolean)}
                               className="mt-1"
                             />
                           )
@@ -819,13 +822,15 @@ export const UniversalSectionRenderer: React.FC<UniversalSectionRendererProps> =
                 )}
 
                 {/* 8. Levels / Ranked Skills Type */}
-                {normType === 'levels' && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {normType === 'levels' && (() => {
+                  const levelStyle = sec.levelStyle || (isMeter ? 'bar' : 'text');
+                  const levelToDots = (l: string) =>
+                    /expert|native/i.test(l) ? 5 : /advanced|fluent|proficient/i.test(l) ? 4 : /intermediate|working/i.test(l) ? 3 : /elementary|basic|limited/i.test(l) ? 2 : 1;
+                  return (
+                  <div className={levelStyle === 'bar' ? 'grid grid-cols-1 sm:grid-cols-2 gap-2' : 'space-y-1'}>
                     {(sec.items || []).map((item, idx) => {
                       const lvl = item.level || item.subtitle || 'Intermediate';
-                      const score =
-                        lvl === 'Expert' ? 5 : lvl === 'Advanced' ? 4 : lvl === 'Intermediate' ? 3 : lvl === 'Elementary' ? 2 : 1;
-                      if (isMeter) {
+                      if (levelStyle === 'bar') {
                         return (
                           <div key={item.id || idx} data-ghost-item={item.id || `${sec.id}-${idx}`} className="rb-mt">
                             <span>{item.title}</span>
@@ -833,37 +838,35 @@ export const UniversalSectionRenderer: React.FC<UniversalSectionRendererProps> =
                           </div>
                         );
                       }
+                      if (levelStyle === 'dots') {
+                        const filled = levelToDots(lvl);
+                        return (
+                          <div key={item.id || idx} data-ghost-item={item.id || `${sec.id}-${idx}`} className="rb-mtd">
+                            <span>{item.title}</span>
+                            <span className="rb-dot-row" aria-label={`${filled} of 5`}>
+                              {[1, 2, 3, 4, 5].map((n) => (
+                                <i key={n} className={n <= filled ? 'on' : undefined} />
+                              ))}
+                            </span>
+                          </div>
+                        );
+                      }
                       return (
                         <div
                           key={item.id || idx}
                           data-ghost-item={item.id || `${sec.id}-${idx}`}
-                          className="rb-card flex items-center justify-between px-2.5 py-1.5 rounded-lg"
-                          style={{
-                            border: '1px solid color-mix(in srgb, var(--ac) 20%, transparent)',
-                            background: 'color-mix(in srgb, var(--ac) 5%, transparent)',
-                          }}
+                          className="rb-it break-inside-avoid"
                         >
-                          <span className="font-semibold">{item.title}</span>
-                          <div className="flex items-center gap-1.5">
+                          <div className="rb-row">
+                            <span>{item.title}</span>
                             <span className="rb-dt">{lvl}</span>
-                            <div className="rb-dots flex gap-0.5">
-                              {[1, 2, 3, 4, 5].map((s) => (
-                                <div
-                                  key={s}
-                                  className="w-1.5 h-1.5 rounded-full"
-                                  style={{
-                                    background:
-                                      s <= score ? 'var(--ac)' : 'color-mix(in srgb, var(--ac) 20%, transparent)',
-                                  }}
-                                />
-                              ))}
-                            </div>
                           </div>
                         </div>
                       );
                     })}
                   </div>
-                )}
+                  );
+                })()}
 
                 {/* 9. Metrics / Key Impact Stats Type */}
                 {normType === 'metrics' && (
@@ -895,24 +898,21 @@ export const UniversalSectionRenderer: React.FC<UniversalSectionRendererProps> =
                           {item.subtitle && <div className="rb-sub">{item.subtitle}</div>}
                         </div>
                         {item.description && (
-                          /<(?:ul|ol|li)\b/i.test(item.description) ? (
+                          /<[a-z][\s\S]*>/i.test(item.description) ? (
                             <RichText content={item.description} />
                           ) : (
                             <ResumeHighlights
                               highlights={item.description
                                 .split(/\r?\n+/)
                                 .map((l) => l.trim())
-                                .filter(Boolean)
-                                .map((l) => (/^[•\-*]\s+/.test(l) ? l : `- ${l}`))}
+                                .filter(Boolean)}
                               className="mt-1"
                             />
                           )
                         )}
                         {item.highlights && item.highlights.length > 0 && (
                           <ResumeHighlights
-                            highlights={item.highlights.map((h) =>
-                              /<[a-z][\s\S]*>/i.test(h) || /^[•\-*]\s+/.test(h.trim()) ? h : `- ${h}`
-                            )}
+                            highlights={item.highlights}
                             className="mt-1"
                           />
                         )}

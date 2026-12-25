@@ -8,7 +8,6 @@ import {
   Trash2,
   Settings,
   Check,
-  Loader2,
   Wand2,
   ArrowUp,
   ArrowDown,
@@ -21,11 +20,11 @@ import {
   Type,
   Link2,
   Calendar,
-  ChevronLeft,
-  ChevronRight,
   Layers,
+  Copy,
 } from 'lucide-react';
-import { ResumeData } from '@/types/resume';
+import { EducationScoreLabel, ResumeData } from '@/types/resume';
+import { EDUCATION_SCORE_LABEL_OPTIONS } from '@/lib/educationScore';
 import { AiTone } from '@/lib/ai/types';
 import { CanvasEditTarget } from './types';
 import {
@@ -35,6 +34,9 @@ import {
   moveOrDuplicateCanvasItem,
 } from './itemMutations';
 import { isPlaceholderText } from './placeholders';
+import { CanvasDatePopover, MONTHS } from './CanvasDatePopover';
+import { CanvasSettingsPopover, FLUENCY_LEVELS, SKILL_LEVEL_OPTIONS } from './CanvasSettingsPopover';
+import { CanvasAiPopover } from './CanvasAiPopover';
 
 const FORMAT_COMMANDS = [
   { cmd: 'bold', title: 'Bold (Ctrl+B)', Icon: Bold },
@@ -44,27 +46,9 @@ const FORMAT_COMMANDS = [
   { cmd: 'insertOrderedList', title: 'Numbered list', Icon: ListOrdered },
 ] as const;
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
-
-const FLUENCY_LEVELS = [
-  'Native',
-  'Fluent',
-  'Proficient',
-  'Intermediate',
-  'Basic',
-] as const;
-
-const SKILL_LEVEL_OPTIONS = [
-  'Beginner',
-  'Elementary',
-  'Intermediate',
-  'Advanced',
-  'Expert',
-] as const;
-
 interface CanvasInlineToolbarProps {
   activeTarget: CanvasEditTarget;
-  pos: { top: number; left: number; maxWidth?: number };
+  pos: { top: number; left: number; maxWidth?: number; placement?: 'above' | 'below' };
   toolbarRef: React.RefObject<HTMLDivElement | null>;
   activeElRef: React.RefObject<HTMLElement | null>;
   resume: ResumeData;
@@ -87,9 +71,13 @@ interface CanvasInlineToolbarProps {
   onSetFluency?: (level: string) => void;
   currentSkillLevel?: string;
   onSetSkillLevel?: (level: string) => void;
+  levelDisplayStyle?: 'text' | 'bar' | 'dots';
+  onSetLevelDisplayStyle?: (style: 'text' | 'bar' | 'dots') => void;
+  eduScoreLabel?: EducationScoreLabel;
+  onSetEduScoreLabel?: (label: EducationScoreLabel) => void;
   onMoveOrDuplicate: (action: 'up' | 'down' | 'duplicate') => void;
   onDeleteItem: (apply: () => Partial<ResumeData>) => void;
-  onUpdateDate?: (patch: Partial<ResumeData>) => void;
+  onUpdateDate?: (patch: Partial<ResumeData>, closeAfter?: boolean, nextDisplayText?: string) => void;
   onToggleList?: (listType: 'ul' | 'ol') => void;
   onOpenInForm: (step: string) => void;
 }
@@ -119,6 +107,10 @@ export function CanvasInlineToolbar({
   onSetFluency,
   currentSkillLevel,
   onSetSkillLevel,
+  levelDisplayStyle,
+  onSetLevelDisplayStyle,
+  eduScoreLabel,
+  onSetEduScoreLabel,
   onMoveOrDuplicate,
   onDeleteItem,
   onUpdateDate,
@@ -127,17 +119,45 @@ export function CanvasInlineToolbar({
 }: CanvasInlineToolbarProps) {
   const [hasTextSelection, setHasTextSelection] = useState(false);
   const [dateOpen, setDateOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [dateTab, setDateTab] = useState<'from' | 'to'>('from');
   const [yearStart, setYearStart] = useState<number>(() => new Date().getFullYear() - 5);
   const [selectedYear, setSelectedYear] = useState<number>(() => new Date().getFullYear());
   const [monthFmt, setMonthFmt] = useState<'short' | 'numeric'>('short');
 
-  // Reset popovers when switching active target
+  const isDateField =
+    /-(date|dates|daterange|grad)$/i.test(activeTarget.id) ||
+    /\b(date|dates|period|graduation|daterange)\b/i.test(activeTarget.label);
+  const isSkillOrTagField =
+    activeTarget.section === 'Skills' ||
+    activeTarget.id.includes('-tag') ||
+    activeTarget.id.startsWith('lang-');
+  const isRichTextField =
+    !isDateField &&
+    !isSkillOrTagField &&
+    Boolean(
+      activeTarget.multiline ||
+        activeTarget.isHighlightBullet ||
+        activeTarget.isSummary ||
+        /<[a-z][\s\S]*>/i.test(activeTarget.value)
+    );
+  const isItemHeaderField = !isDateField && !isSkillOrTagField && !isRichTextField;
+
+  const dateTarget = onUpdateDate && isDateField ? getCanvasItemDateTarget(activeTarget.id, resume) : null;
+
+  // Reset popovers when switching active target & auto-open date picker on date fields
   useEffect(() => {
-    setDateOpen(false);
+    setDateOpen(Boolean(isDateField));
+    setSettingsOpen(false);
     setDateTab('from');
     setHasTextSelection(false);
-  }, [activeTarget.id]);
+    const yrMatch = (activeTarget.value || '').match(/\b(19|20)\d{2}\b/);
+    if (yrMatch) {
+      const yr = parseInt(yrMatch[0], 10);
+      setSelectedYear(yr);
+      setYearStart(yr - 5);
+    }
+  }, [activeTarget.id, isDateField, activeTarget.value]);
 
   // Swap toolbar into compact Rich-Text Pill whenever user highlights text inside active element
   useEffect(() => {
@@ -155,11 +175,14 @@ export function CanvasInlineToolbar({
     return () => document.removeEventListener('selectionchange', checkSelection);
   }, [activeElRef, activeTarget.id]);
 
-  const showRichFormat = activeTarget.multiline || /<[a-z][\s\S]*>/i.test(activeTarget.value);
-  const showAi = Boolean(activeTarget.aiContext || activeTarget.isHighlightBullet || activeTarget.isSummary);
-  const canMove = Boolean(moveOrDuplicateCanvasItem(activeTarget.id, resume, 'duplicate'));
+  const showRichFormat = isRichTextField;
+  const showAi =
+    isRichTextField &&
+    Boolean(activeTarget.aiContext || activeTarget.isHighlightBullet || activeTarget.isSummary);
+  const canMove =
+    isItemHeaderField &&
+    Boolean(moveOrDuplicateCanvasItem(activeTarget.id, resume, 'duplicate'));
   const moveBounds = canMove ? getCanvasItemMoveBounds(activeTarget.id, resume) : { canMoveUp: false, canMoveDown: false };
-  const dateTarget = onUpdateDate ? getCanvasItemDateTarget(activeTarget.id, resume) : null;
   const isPlaceholderBullet = Boolean(
     activeTarget.onDeleteBullet && isPlaceholderText(activeTarget.value)
   );
@@ -168,6 +191,18 @@ export function CanvasInlineToolbar({
     : activeTarget.onDeleteBullet
     ? { label: 'Delete bullet', apply: () => activeTarget.onDeleteBullet!(resume) }
     : deleteCanvasItemById(activeTarget.id, resume);
+  const canOpenSettings = Boolean(
+    onSetLevelDisplayStyle ||
+      onToggleSkillGrouping ||
+      onToggleTagGrouping ||
+      onSetEduScoreLabel ||
+      onSetSkillLevel ||
+      onSetFluency ||
+      onAddEntry ||
+      canMove ||
+      itemDelete ||
+      activeTarget.quickSectionStep
+  );
 
   const handleSelectAll = () => {
     const el = activeElRef.current;
@@ -188,15 +223,35 @@ export function CanvasInlineToolbar({
         ? `${String(mIdx + 1).padStart(2, '0')}/${selectedYear}`
         : `${MONTHS[mIdx]} ${selectedYear}`;
     if (dateTarget.isRange && dateTab === 'to') {
-      onUpdateDate(dateTarget.apply({ endDate: formatted, current: false }));
+      const display = dateTarget.startDate ? `${dateTarget.startDate} – ${formatted}` : formatted;
+      onUpdateDate(dateTarget.apply({ endDate: formatted, current: false }), true, display);
       setDateOpen(false);
+    } else if (dateTarget.isRange) {
+      const endLabel = dateTarget.current ? 'Present' : dateTarget.endDate;
+      const display = endLabel ? `${formatted} – ${endLabel}` : formatted;
+      onUpdateDate(dateTarget.apply({ startDate: formatted }), false, display);
+      setDateTab('to');
     } else {
-      onUpdateDate(dateTarget.apply({ startDate: formatted }));
-      if (dateTarget.isRange) {
-        setDateTab('to');
-      } else {
-        setDateOpen(false);
-      }
+      onUpdateDate(dateTarget.apply({ startDate: formatted }), true, formatted);
+      setDateOpen(false);
+    }
+  };
+
+  const handlePickYearOnly = () => {
+    if (!dateTarget || !onUpdateDate) return;
+    const yr = String(selectedYear);
+    if (dateTarget.isRange && dateTab === 'to') {
+      const display = dateTarget.startDate ? `${dateTarget.startDate} – ${yr}` : yr;
+      onUpdateDate(dateTarget.apply({ endDate: yr, current: false }), true, display);
+      setDateOpen(false);
+    } else if (dateTarget.isRange) {
+      const endLabel = dateTarget.current ? 'Present' : dateTarget.endDate;
+      const display = endLabel ? `${yr} – ${endLabel}` : yr;
+      onUpdateDate(dateTarget.apply({ startDate: yr }), false, display);
+      setDateTab('to');
+    } else {
+      onUpdateDate(dateTarget.apply({ startDate: yr }), true, yr);
+      setDateOpen(false);
     }
   };
 
@@ -270,8 +325,12 @@ export function CanvasInlineToolbar({
       }}
       className="fixed z-50 pointer-events-none max-w-[calc(100vw-2rem)] animate-in fade-in zoom-in-95 duration-150"
     >
-      <div className="pointer-events-auto -translate-y-full inline-flex flex-wrap items-center gap-1 rounded-full bg-card/95 backdrop-blur-md border border-border shadow-lg px-1.5 py-1">
-        {onAddEntry ? (
+      <div
+        className={`pointer-events-auto ${
+          pos.placement === 'below' ? '' : '-translate-y-full'
+        } inline-flex flex-wrap items-center gap-1 rounded-full bg-card/95 backdrop-blur-md border border-border shadow-lg px-1.5 py-1`}
+      >
+        {isItemHeaderField && onAddEntry ? (
           <button
             type="button"
             onMouseDown={(e) => e.preventDefault()}
@@ -288,7 +347,7 @@ export function CanvasInlineToolbar({
           </span>
         )}
 
-        {canMove && (moveBounds.canMoveUp || moveBounds.canMoveDown) && (
+        {canMove && (
           <div className="inline-flex items-center gap-0.5 pl-0.5 border-l border-border">
             {moveBounds.canMoveUp && (
               <button
@@ -312,26 +371,63 @@ export function CanvasInlineToolbar({
                 <ArrowDown className="w-3.5 h-3.5" />
               </button>
             )}
+            <button
+              type="button"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => onMoveOrDuplicate('duplicate')}
+              className="p-1.5 rounded-full hover:bg-muted text-foreground cursor-pointer transition-colors"
+              title="Duplicate entry"
+              aria-label="Duplicate entry"
+            >
+              <Copy className="w-3.5 h-3.5" />
+            </button>
           </div>
         )}
 
         {showRichFormat && (
-          <button
-            type="button"
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={handleSelectAll}
-            className="p-1.5 rounded-full hover:bg-muted text-foreground cursor-pointer"
-            title="Select all text to format"
-          >
-            <Type className="w-3.5 h-3.5" />
-          </button>
+          <div className="inline-flex items-center gap-0.5 pl-0.5 border-l border-border">
+            {FORMAT_COMMANDS.map(({ cmd, title, Icon }) => (
+              <button
+                key={cmd}
+                type="button"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => {
+                  const el = activeElRef.current;
+                  if (el) el.focus();
+                  if (cmd === 'insertUnorderedList' && onToggleList) {
+                    onToggleList('ul');
+                  } else if (cmd === 'insertOrderedList' && onToggleList) {
+                    onToggleList('ol');
+                  } else {
+                    document.execCommand(cmd);
+                  }
+                }}
+                className="p-1.5 rounded-full hover:bg-muted text-foreground cursor-pointer transition-colors"
+                title={title}
+              >
+                <Icon className="w-3.5 h-3.5" />
+              </button>
+            ))}
+            <button
+              type="button"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={handleSelectAll}
+              className="p-1.5 rounded-full hover:bg-muted text-foreground cursor-pointer"
+              title="Select all text to format"
+            >
+              <Type className="w-3.5 h-3.5" />
+            </button>
+          </div>
         )}
 
         {dateTarget && (
           <button
             type="button"
             onMouseDown={(e) => e.preventDefault()}
-            onClick={() => setDateOpen((v) => !v)}
+            onClick={() => {
+              setSettingsOpen(false);
+              setDateOpen((v) => !v);
+            }}
             className={`p-1.5 rounded-full cursor-pointer transition-colors ${
               dateOpen
                 ? 'bg-emerald-50 dark:bg-emerald-950/60 text-[#10b981]'
@@ -347,7 +443,11 @@ export function CanvasInlineToolbar({
           <button
             type="button"
             onMouseDown={(e) => e.preventDefault()}
-            onClick={() => onFetchAi(activeTarget)}
+            onClick={() => {
+              setSettingsOpen(false);
+              setDateOpen(false);
+              onFetchAi(activeTarget);
+            }}
             className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#f2b632] hover:bg-[#ffc94d] text-[#0f2219] text-[10px] font-bold cursor-pointer transition-colors"
             title="AI rewrite suggestions"
           >
@@ -356,30 +456,19 @@ export function CanvasInlineToolbar({
           </button>
         )}
 
-        {activeTarget.onAddBullet && (
-          <button
-            type="button"
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={onAddBullet}
-            className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-muted hover:bg-secondary text-foreground text-[10px] font-semibold cursor-pointer"
-            title={
-              activeTarget.section === 'Skills'
-                ? 'Add skill'
-                : activeTarget.id.includes('-tag')
-                ? 'Add tag'
-                : 'Add bullet'
-            }
-          >
-            <Plus className="w-3 h-3 text-[#14805a]" />
-            <span>
-              {activeTarget.section === 'Skills'
-                ? 'Skill'
-                : activeTarget.id.includes('-tag')
-                ? 'Tag'
-                : 'Bullet'}
-            </span>
-          </button>
-        )}
+        {activeTarget.onAddBullet &&
+          (activeTarget.section === 'Skills' || activeTarget.id.includes('-tag')) && (
+            <button
+              type="button"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={onAddBullet}
+              className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-muted hover:bg-secondary text-foreground text-[10px] font-semibold cursor-pointer"
+              title={activeTarget.section === 'Skills' ? 'Add skill' : 'Add tag'}
+            >
+              <Plus className="w-3 h-3 text-[#14805a]" />
+              <span>{activeTarget.section === 'Skills' ? 'Skill' : 'Tag'}</span>
+            </button>
+          )}
 
         {activeTarget.section === 'Skills' && onToggleSkillGrouping && (
           <button
@@ -396,6 +485,33 @@ export function CanvasInlineToolbar({
             <Layers className="w-3 h-3 text-[#14805a]" />
             <span>{isSkillsGrouped ? 'Ungroup' : 'Group'}</span>
           </button>
+        )}
+
+        {onSetLevelDisplayStyle && (
+          <div className="inline-flex items-center rounded-full bg-muted p-0.5 border border-border/60">
+            {(['text', 'bar', 'dots'] as const).map((opt) => (
+              <button
+                key={opt}
+                type="button"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => onSetLevelDisplayStyle(opt)}
+                className={`px-2 py-0.5 rounded-full text-[10px] font-semibold cursor-pointer transition-colors ${
+                  (levelDisplayStyle || 'text') === opt
+                    ? 'bg-background text-foreground shadow-2xs'
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+                title={
+                  opt === 'text'
+                    ? 'Simple text display'
+                    : opt === 'bar'
+                    ? 'Progress bar display'
+                    : '5-dot level display'
+                }
+              >
+                {opt === 'text' ? 'Text' : opt === 'bar' ? 'Bar' : 'Dots'}
+              </button>
+            ))}
+          </div>
         )}
 
         {isTagSection && onToggleTagGrouping && (
@@ -451,7 +567,23 @@ export function CanvasInlineToolbar({
           </select>
         )}
 
-        {itemDelete && (
+        {/^edu-\d+-gpa$/.test(activeTarget.id) && onSetEduScoreLabel && (
+          <select
+            aria-label="Education score type"
+            value={eduScoreLabel || 'GPA'}
+            onChange={(e) => onSetEduScoreLabel(e.target.value as EducationScoreLabel)}
+            className="px-2 py-0.5 rounded-full bg-muted hover:bg-secondary text-foreground text-[10px] font-semibold border border-border/60 cursor-pointer focus:outline-none"
+            title="Choose GPA, CGPA, Percentage, Grade, Score, or no label"
+          >
+            {EDUCATION_SCORE_LABEL_OPTIONS.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+        )}
+
+        {!isDateField && !isRichTextField && itemDelete && (
           <button
             type="button"
             onMouseDown={(e) => e.preventDefault()}
@@ -463,13 +595,23 @@ export function CanvasInlineToolbar({
           </button>
         )}
 
-        {activeTarget.quickSectionStep && (
+        {canOpenSettings && (
           <button
             type="button"
             onMouseDown={(e) => e.preventDefault()}
-            onClick={() => onOpenInForm(activeTarget.quickSectionStep!)}
-            className="p-1.5 rounded-full text-foreground hover:bg-muted cursor-pointer"
+            onClick={() => {
+              onCloseAi();
+              setDateOpen(false);
+              setSettingsOpen((o) => !o);
+            }}
+            className={`p-1.5 rounded-full cursor-pointer transition-colors ${
+              settingsOpen
+                ? 'bg-[#10b981] text-white'
+                : 'text-foreground hover:bg-muted'
+            }`}
             title="Section settings"
+            aria-expanded={settingsOpen}
+            aria-label="Section settings"
           >
             <Settings className="w-3.5 h-3.5" />
           </button>
@@ -486,191 +628,70 @@ export function CanvasInlineToolbar({
         </button>
       </div>
 
-      {/* Enhancv-style From / To Date Picker Popover */}
       {dateOpen && dateTarget && (
-        <div
-          onMouseDown={(e) => e.preventDefault()}
-          className="pointer-events-auto mt-1.5 w-[268px] rounded-xl bg-card border border-border shadow-xl overflow-hidden text-xs"
-        >
-          {dateTarget.isRange && (
-            <div className="grid grid-cols-2 border-b border-border text-center font-semibold">
-              <button
-                type="button"
-                onClick={() => setDateTab('from')}
-                className={`py-2 cursor-pointer transition-colors ${
-                  dateTab === 'from'
-                    ? 'bg-card text-[#10b981] border-b-2 border-[#10b981]'
-                    : 'bg-muted/50 text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                From
-              </button>
-              <button
-                type="button"
-                onClick={() => setDateTab('to')}
-                className={`py-2 cursor-pointer transition-colors ${
-                  dateTab === 'to'
-                    ? 'bg-card text-[#10b981] border-b-2 border-[#10b981]'
-                    : 'bg-muted/50 text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                To
-              </button>
-            </div>
-          )}
+        <CanvasDatePopover
+          dateTarget={dateTarget}
+          dateTab={dateTab}
+          yearStart={yearStart}
+          selectedYear={selectedYear}
+          monthFmt={monthFmt}
+          onTabChange={setDateTab}
+          onShiftYears={(delta) => setYearStart((y) => y + delta)}
+          onSelectYear={setSelectedYear}
+          onPickMonth={handlePickMonth}
+          onPickYearOnly={handlePickYearOnly}
+          onToggleMonthFmt={setMonthFmt}
+          onTogglePresent={() => {
+            const nextCurr = !dateTarget.current;
+            const nextEnd = nextCurr ? 'Present' : '';
+            const display = dateTarget.startDate
+              ? nextEnd
+                ? `${dateTarget.startDate} – ${nextEnd}`
+                : dateTarget.startDate
+              : nextEnd;
+            onUpdateDate?.(dateTarget.apply({ current: nextCurr, endDate: nextEnd }), true, display);
+            setDateOpen(false);
+          }}
+        />
+      )}
 
-          <div className="p-2.5 space-y-2.5">
-            {dateTarget.isRange && dateTab === 'to' && (
-              <button
-                type="button"
-                onClick={() => {
-                  onUpdateDate?.(dateTarget.apply({ current: !dateTarget.current, endDate: !dateTarget.current ? 'Present' : '' }));
-                  setDateOpen(false);
-                }}
-                className={`w-full py-1.5 rounded-lg border text-[11px] font-semibold cursor-pointer transition-colors ${
-                  dateTarget.current
-                    ? 'border-[#10b981] bg-emerald-50 dark:bg-emerald-950/50 text-[#10b981]'
-                    : 'border-border hover:bg-muted text-foreground'
-                }`}
-              >
-                {dateTarget.current ? '✓ Currently here (Present)' : 'Set as Present / Ongoing'}
-              </button>
-            )}
-
-            <div className="flex items-center justify-between px-1">
-              <button
-                type="button"
-                onClick={() => setYearStart((y) => y - 11)}
-                className="p-1 rounded hover:bg-muted text-muted-foreground cursor-pointer"
-                title="Previous years"
-              >
-                <ChevronLeft className="w-3.5 h-3.5" />
-              </button>
-              <span className="text-[11px] font-semibold text-muted-foreground">
-                {yearStart} &ndash; {yearStart + 10}
-              </span>
-              <button
-                type="button"
-                onClick={() => setYearStart((y) => y + 11)}
-                className="p-1 rounded hover:bg-muted text-muted-foreground cursor-pointer"
-                title="Next years"
-              >
-                <ChevronRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-
-            <div className="grid grid-cols-3 gap-1 border-b border-border pb-2">
-              {Array.from({ length: 11 }, (_, i) => yearStart + i).map((yr) => (
-                <button
-                  key={yr}
-                  type="button"
-                  onClick={() => setSelectedYear(yr)}
-                  className={`py-1 rounded text-[11px] font-medium cursor-pointer transition-colors ${
-                    selectedYear === yr
-                      ? 'bg-[#10b981] text-white font-bold'
-                      : 'hover:bg-muted text-foreground'
-                  }`}
-                >
-                  {yr}
-                </button>
-              ))}
-            </div>
-
-            <div className="grid grid-cols-4 gap-1">
-              {MONTHS.map((m, mIdx) => (
-                <button
-                  key={m}
-                  type="button"
-                  onClick={() => handlePickMonth(mIdx)}
-                  className="py-1.5 rounded hover:bg-emerald-50 dark:hover:bg-emerald-950/50 hover:text-[#10b981] text-[11px] font-medium text-foreground cursor-pointer transition-colors"
-                >
-                  {m}
-                </button>
-              ))}
-            </div>
-
-            <div className="flex items-center justify-between pt-2 border-t border-border text-[10px]">
-              <span className="text-muted-foreground">Month format:</span>
-              <div className="inline-flex rounded-full bg-muted p-0.5">
-                <button
-                  type="button"
-                  onClick={() => setMonthFmt('short')}
-                  className={`px-2 py-0.5 rounded-full cursor-pointer ${
-                    monthFmt === 'short' ? 'bg-card text-foreground font-semibold shadow-2xs' : 'text-muted-foreground'
-                  }`}
-                >
-                  Jan {selectedYear}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setMonthFmt('numeric')}
-                  className={`px-2 py-0.5 rounded-full cursor-pointer ${
-                    monthFmt === 'numeric' ? 'bg-card text-[#10b981] font-semibold shadow-2xs' : 'text-muted-foreground'
-                  }`}
-                >
-                  01/{selectedYear}
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+      {settingsOpen && (
+        <CanvasSettingsPopover
+          sectionName={activeTarget.section}
+          targetId={activeTarget.id}
+          levelDisplayStyle={levelDisplayStyle}
+          onSetLevelDisplayStyle={onSetLevelDisplayStyle}
+          isSkillsGrouped={isSkillsGrouped}
+          onToggleSkillGrouping={onToggleSkillGrouping}
+          isTagSection={isTagSection}
+          isTagGrouped={isTagGrouped}
+          onToggleTagGrouping={onToggleTagGrouping}
+          currentSkillLevel={currentSkillLevel}
+          onSetSkillLevel={onSetSkillLevel}
+          currentFluency={currentFluency}
+          onSetFluency={onSetFluency}
+          eduScoreLabel={eduScoreLabel}
+          onSetEduScoreLabel={onSetEduScoreLabel}
+          onAddEntry={onAddEntry}
+          canMove={canMove}
+          moveBounds={moveBounds}
+          onMoveOrDuplicate={onMoveOrDuplicate}
+          itemDelete={itemDelete}
+          onDeleteItem={onDeleteItem}
+          onClose={() => setSettingsOpen(false)}
+        />
       )}
 
       {aiOpen && (
-        <div className="pointer-events-auto mt-1.5 w-[310px] max-w-[calc(100vw-2rem)] rounded-xl bg-card border border-border shadow-xl p-2.5 space-y-2">
-          <div className="flex items-center justify-between gap-1">
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#14805a] dark:text-[#5ad1a2]">
-              <Sparkles className="w-3 h-3" />
-              <span>AI Rewrite</span>
-            </span>
-            <div className="inline-flex items-center gap-0.5 bg-muted rounded-full p-0.5">
-              {(['metrics', 'leadership', 'concise'] as AiTone[]).map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => onFetchAi(activeTarget, t)}
-                  className={`px-1.5 py-0.5 rounded-full text-[9px] font-semibold capitalize cursor-pointer transition-colors ${
-                    aiTone === t
-                      ? 'bg-[#0f2219] dark:bg-[#e9f2ed] text-[#f3f6f4] dark:text-[#0f2219]'
-                      : 'text-muted-foreground hover:text-foreground'
-                  }`}
-                >
-                  {t}
-                </button>
-              ))}
-            </div>
-            <button
-              type="button"
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={onCloseAi}
-              className="p-0.5 rounded-full hover:bg-muted text-muted-foreground cursor-pointer"
-            >
-              <X className="w-3 h-3" />
-            </button>
-          </div>
-
-          {aiLoading ? (
-            <div className="flex items-center gap-2 py-3 justify-center text-[11px] text-muted-foreground">
-              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#14805a]" />
-              <span>Generating rewrites...</span>
-            </div>
-          ) : (
-            <div className="space-y-1 max-h-48 overflow-y-auto pr-0.5">
-              {aiSuggestions.slice(0, 3).map((s, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => onApplyAi(s)}
-                  className="w-full text-left p-2 rounded-lg border border-border bg-muted/40 hover:bg-secondary/70 hover:border-[#14805a]/40 text-[11px] text-foreground leading-snug transition-colors cursor-pointer"
-                >
-                  {s}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
+        <CanvasAiPopover
+          activeTarget={activeTarget}
+          aiLoading={aiLoading}
+          aiTone={aiTone}
+          aiSuggestions={aiSuggestions}
+          onFetchAi={onFetchAi}
+          onApplyAi={onApplyAi}
+          onClose={onCloseAi}
+        />
       )}
     </div>
   );

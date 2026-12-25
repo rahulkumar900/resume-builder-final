@@ -15,6 +15,9 @@ import {
 } from '@/lib/templates';
 import { RichText } from '@/components/common/RichText';
 import { ResumeHighlights } from '@/components/common/ResumeHighlights';
+import { formatEducationScore } from '@/lib/educationScore';
+import { getLevelDots, getLevelPercent } from '@/lib/levelMetrics';
+import { ConcordanceDotRow, ConcordanceMatrixHeader } from './common/ConcordanceDotMatrix';
 import { UniversalSectionRenderer } from './common/UniversalSectionRenderer';
 
 interface UnifiedResumeTemplateProps {
@@ -33,12 +36,12 @@ export function buildConcordanceRoles(data: ResumeData): string[] {
 }
 
 const TWO_COL_TEMPLATES = new Set<string>([
-  'side', 'dark', 'right', 'exec', 'duo', 'profile', 'bento', 'nova', 'aurora', 'obsidian', 'signature',
+  'side', 'dark', 'right', 'exec', 'duo', 'bento', 'nova', 'aurora', 'obsidian', 'signature',
 ]);
 const TOP_HEADER_TEMPLATES = new Set<string>([
   'exec', 'duo', 'split', 'bento', 'nova', 'aurora', 'monogram', 'obsidian', 'signature',
 ]);
-const SIDEBAR_HEADER_TEMPLATES = new Set<string>(['profile']);
+const SIDEBAR_HEADER_TEMPLATES = new Set<string>([]);
 const METER_TEMPLATES = new Set<string>(['nova', 'aurora', 'obsidian']);
 
 function getFontCssStack(font?: FontFamily): string {
@@ -86,23 +89,6 @@ function getFontCssStack(font?: FontFamily): string {
     case 'inter':
     default:
       return "var(--font-inter), 'Inter', system-ui, sans-serif";
-  }
-}
-
-function getLevelPercent(level?: string): number {
-  switch (level) {
-    case 'Expert':
-      return 95;
-    case 'Advanced':
-      return 82;
-    case 'Intermediate':
-      return 65;
-    case 'Elementary':
-      return 45;
-    case 'Beginner':
-      return 30;
-    default:
-      return 85;
   }
 }
 
@@ -190,23 +176,29 @@ const UNIFIED_CSS = `
 .rb-page.t-bento .rb-main{padding:var(--ct) 10px var(--pm) var(--pm)}
 .rb-page.t-bento h3.rb-sh{border:0;background:color-mix(in srgb,var(--ac) 14%,#fff);padding:.35em .7em;border-radius:8px}
 .rb-page.t-bento .rb-it{border:1px solid #e3e3e3;border-radius:10px;padding:8px 12px;background:#fbfbfb}
-.rb-page.t-profile .rb-side{background:color-mix(in srgb,var(--ac) 34%,#10141a);color:#eef1f5;width:250px}
-.rb-page.t-profile .rb-side h3.rb-sh{color:#fff;border-bottom-color:rgba(255,255,255,.35)}
-.rb-page.t-profile .rb-side .rb-tg{background:rgba(255,255,255,.15);color:#fff}
-.rb-page.t-profile .rb-side .rb-dt,.rb-page.t-profile .rb-side .rb-sub{color:#c9d0da}
-.rb-page.t-profile .rb-av{display:flex;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.6);align-items:center;justify-content:center;font:700 28px var(--hf);margin:0 auto 14px;color:#fff}
-.rb-page.t-profile .rb-side .rb-hd{text-align:center}
-.rb-page.t-profile .rb-side h1{font-size:1.7em;color:#fff}
-.rb-page.t-profile .rb-side .rb-ti{color:#fff}
-.rb-page.t-profile .rb-side .rb-ct{color:#d5dbe3;line-height:1.7}
-.rb-page.t-label .rb-blk{display:grid;grid-template-columns:132px 1fr}
-.rb-page.t-label .rb-blk>:not(h3.rb-sh){grid-column:2}
-.rb-page.t-label .rb-blk>h3.rb-sh{grid-column:1;grid-row:1;border:0;padding:.2em 8px 0 0;margin:0;font-size:.8em}
+.rb-page.t-label .rb-blk{display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:8px;align-items:start}
+.rb-page.t-label .rb-blk>:not(h3.rb-sh){grid-column:2;min-width:0}
+.rb-page.t-label .rb-blk>h3.rb-sh{grid-column:1;grid-row:1;border:0;padding:.2em 4px 0 0;margin:0;font-size:.8em;overflow-wrap:anywhere;align-self:start}
 .rb-page.t-label .rb-blk.rb-hd{display:block;border-bottom:2px solid var(--ac)}
 .rb-page .rb-mt{margin:0 0 .5em}
 .rb-page .rb-mt span{display:block;font-size:.92em}
 .rb-page .rb-mt i{display:block;height:5px;border-radius:3px;background:rgba(0,0,0,.12);margin-top:3px;position:relative}
 .rb-page .rb-mt i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--l);border-radius:3px;background:var(--ac)}
+.rb-page .rb-mtd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 .42em}
+.rb-page .rb-mtd span{font-size:.92em;min-width:0;overflow-wrap:anywhere}
+.rb-page .rb-mtd .rb-dot-row{display:inline-flex;align-items:center;gap:4px;flex:none}
+.rb-page .rb-mtd .rb-dot-row i{width:8px;height:8px;border-radius:50%;background:#dfe3e9;display:inline-block}
+.rb-page .rb-mtd .rb-dot-row i.on{background:var(--ac)}
+.rb-page.t-obsidian .rb-mtd .rb-dot-row i,.rb-page.t-dark .rb-side .rb-mtd .rb-dot-row i{background:rgba(255,255,255,.2)}
+.rb-page.t-obsidian .rb-mtd .rb-dot-row i.on{background:color-mix(in srgb,var(--ac) 65%,#fff)}
+.rb-page.t-dark .rb-side .rb-mtd .rb-dot-row i.on{background:#fff}
+.rb-page.t-ats .rb-mtd .rb-dot-row i.on{background:#000}
+.rb-page.t-concordance .rb-mtd{padding:3px 0;margin:0}
+.rb-page.t-concordance .rb-mtd .rb-dot-row{gap:8px}
+.rb-page.t-concordance .rb-mtd .rb-dot-row i{width:8px;height:8px;background:#dfe3e9}
+.rb-page.t-concordance .rb-mtd .rb-dot-row i.on{width:8px;height:8px;background:var(--ac)}
+.rb-page.t-concordance .rb-mx.rb-mx-flat{border-bottom:0}
+.rb-page.t-concordance .rb-mx.rb-mx-flat i,.rb-page.t-concordance .rb-mx.rb-mx-flat i.on{width:8px;height:8px}
 .rb-page.t-nova .rb-top{background:color-mix(in srgb,var(--ac) 9%,#fff);border-bottom:4px solid var(--ac);padding:var(--pm) var(--pm) 22px}
 .rb-page.t-nova .rb-top .rb-hd,.rb-page.t-aurora .rb-top .rb-hd{display:grid;grid-template-columns:92px 1fr;column-gap:22px;align-items:center}
 .rb-page.t-nova .rb-av,.rb-page.t-aurora .rb-av{display:flex;grid-row:1/4;width:92px;height:92px;border-radius:50%;align-items:center;justify-content:center;font:700 30px var(--hf);color:#fff}
@@ -325,7 +317,7 @@ const UNIFIED_CSS = `
 .rb-page .rb-rf em{display:block;font-style:normal;font-size:.88em;color:var(--ac);overflow-wrap:anywhere}
 .rb-page .rb-rf p{margin:.2em 0 0;font-size:.88em;opacity:.7}
 .rb-page.t-obsidian .rb-k b,.rb-page.t-obsidian .rb-rf em{color:color-mix(in srgb,var(--ac) 55%,#fff)}
-.rb-page.t-dark .rb-side .rb-k b,.rb-page.t-profile .rb-side .rb-k b,.rb-page.t-dark .rb-side .rb-rf em,.rb-page.t-profile .rb-side .rb-rf em{color:#fff}
+.rb-page.t-dark .rb-side .rb-k b,.rb-page.t-dark .rb-side .rb-rf em{color:#fff}
 .rb-page.t-concordance .rb-kp,.rb-page.t-concordance .rb-rfs{padding-left:58px}
 `;
 
@@ -365,36 +357,58 @@ export const UnifiedResumeTemplate: React.FC<UnifiedResumeTemplateProps> = ({ da
   const sg = Math.round(layout?.spacing?.betweenSections ?? (spacing === 'compact' ? 12 : spacing === 'relaxed' ? 24 : defaultSg));
   const ig = Math.round(layout?.spacing?.betweenBlocks ?? (spacing === 'compact' ? 6 : spacing === 'relaxed' ? 14 : defaultIg));
 
-  const pageVars = {
-    '--ac': themeColor,
-    '--hf': hf,
-    '--bf': bf,
-    '--fs': `${fs}px`,
-    '--lh': String(lh),
-    '--pm': `${pm}px`,
-    '--sg': `${sg}px`,
-    '--ig': `${ig}px`,
-    '--ct': isTopHeader && isPage1 ? '24px' : `${pm}px`,
-  } as React.CSSProperties;
+  const pageVars = React.useMemo(
+    () =>
+      ({
+        '--ac': themeColor,
+        '--hf': hf,
+        '--bf': bf,
+        '--fs': `${fs}px`,
+        '--lh': String(lh),
+        '--pm': `${pm}px`,
+        '--sg': `${sg}px`,
+        '--ig': `${ig}px`,
+        '--ct': isTopHeader && isPage1 ? '24px' : `${pm}px`,
+      }) as React.CSSProperties,
+    [themeColor, hf, bf, fs, lh, pm, sg, ig, isTopHeader, isPage1]
+  );
 
-  const initials = (personalInfo?.fullName || 'AM')
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0].toUpperCase())
-    .join('') || 'AM';
+  const initials = React.useMemo(
+    () =>
+      (personalInfo?.fullName || 'AM')
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((w) => w[0].toUpperCase())
+        .join('') || 'AM',
+    [personalInfo?.fullName]
+  );
 
-  const contactItems = [
-    personalInfo?.email,
-    personalInfo?.phone,
-    personalInfo?.location,
-    personalInfo?.website?.replace(/^https?:\/\//, ''),
-    personalInfo?.linkedin?.replace(/^https?:\/\//, ''),
-    personalInfo?.github?.replace(/^https?:\/\//, ''),
-  ].filter(Boolean) as string[];
+  const contactItems = React.useMemo(
+    () =>
+      [
+        personalInfo?.email,
+        personalInfo?.phone,
+        personalInfo?.location,
+        personalInfo?.website?.replace(/^https?:\/\//, ''),
+        personalInfo?.linkedin?.replace(/^https?:\/\//, ''),
+        personalInfo?.github?.replace(/^https?:\/\//, ''),
+      ].filter(Boolean) as string[],
+    [
+      personalInfo?.email,
+      personalInfo?.phone,
+      personalInfo?.location,
+      personalInfo?.website,
+      personalInfo?.linkedin,
+      personalInfo?.github,
+    ]
+  );
 
   const ctxRoles = React.useContext(ConcordanceRolesContext);
-  const indexedRoles = ctxRoles ?? buildConcordanceRoles(data);
+  const indexedRoles = React.useMemo(
+    () => ctxRoles ?? buildConcordanceRoles(data),
+    [ctxRoles, data]
+  );
 
   const skillHitsRole = (skill: string, roleText: string): boolean => {
     const words = skill.toLowerCase().split(/[^\p{L}\p{N}+#.]+/u).filter(Boolean);
@@ -416,7 +430,7 @@ export const UnifiedResumeTemplate: React.FC<UnifiedResumeTemplateProps> = ({ da
         <div className="rb-ct">
           {contactItems.map((c, i) => (
             <React.Fragment key={i}>
-              {i > 0 && (['profile', 'split', 'exec'].includes(tpl) ? <br /> : ' · ')}
+              {i > 0 && (['split', 'exec'].includes(tpl) ? <br /> : ' · ')}
               <span>{c}</span>
             </React.Fragment>
           ))}
@@ -500,15 +514,23 @@ export const UnifiedResumeTemplate: React.FC<UnifiedResumeTemplateProps> = ({ da
                       <span>{edu.degree}</span>
                       <span className="rb-dt">{edu.graduationDate}</span>
                     </div>
-                    {(edu.school || edu.location || edu.gpa) && (
-                      <div className="rb-sub">
-                        {edu.school && <span>{edu.school}</span>}
-                        {edu.school && edu.location ? ', ' : ''}
-                        {edu.location && <span>{edu.location}</span>}
-                        {(edu.school || edu.location) && edu.gpa ? ' · ' : ''}
-                        {edu.gpa && <>GPA: <span>{edu.gpa}</span></>}
-                      </div>
-                    )}
+                    {(edu.school || edu.location || edu.gpa) && (() => {
+                      const eduScore = formatEducationScore(edu.gpa, edu.gpaLabel);
+                      return (
+                        <div className="rb-sub">
+                          {edu.school && <span>{edu.school}</span>}
+                          {edu.school && edu.location ? ', ' : ''}
+                          {edu.location && <span>{edu.location}</span>}
+                          {(edu.school || edu.location) && eduScore.value ? ' · ' : ''}
+                          {eduScore.value && (
+                            <>
+                              {eduScore.prefix}
+                              <span>{eduScore.value}</span>
+                            </>
+                          )}
+                        </div>
+                      );
+                    })()}
                   </div>
                   {edu.highlights && edu.highlights.length > 0 && (
                     <ResumeHighlights highlights={edu.highlights} className="mt-1" />
@@ -555,45 +577,64 @@ export const UnifiedResumeTemplate: React.FC<UnifiedResumeTemplateProps> = ({ da
       case 'skills': {
         const activeSkills = (skills || []).filter((c) => c.enabled !== false && (c.items || []).length > 0);
         if (activeSkills.length === 0) return null;
-        if (tpl === 'concordance' && indexedRoles.length > 0) {
-          const nRoles = indexedRoles.length;
-          const colsStyle: React.CSSProperties = {
-            gridTemplateColumns: `minmax(0,1fr) repeat(${nRoles},24px) 34px`,
-          };
-          const allSkills = activeSkills.flatMap((cat) =>
-            (cat.items || []).map((skill, sIdx) => ({ catId: cat.id || 'sk', skill, sIdx }))
-          );
+        const skillStyle = data.skillsConfig?.levelStyle || (tpl === 'concordance' ? 'dots' : isMeter ? 'bar' : 'text');
+        if (tpl === 'concordance' && skillStyle === 'dots') {
+          const useRoleMatrix = !data.skillsConfig?.levelStyle && indexedRoles.length > 0;
+          if (useRoleMatrix) {
+            const nRoles = indexedRoles.length;
+            const colsStyle: React.CSSProperties = {
+              gridTemplateColumns: `minmax(0,1fr) repeat(${nRoles},24px) 34px`,
+            };
+            const allSkills = activeSkills.flatMap((cat) =>
+              (cat.items || []).map((skill, sIdx) => ({ catId: cat.id || 'sk', skill, sIdx }))
+            );
+            return (
+              <div key="skills" data-ghost-section="skills" className="rb-blk e">
+                {renderSectionTitle(SECTION_TITLES.skills || 'Skills')}
+                <div data-ghost-item={activeSkills[0]?.id || 'skills-matrix'}>
+                  <ConcordanceMatrixHeader label="Skill" columnCount={nRoles} style={colsStyle} />
+                  {allSkills.map(({ catId, skill, sIdx }, rowIdx) => {
+                    const hits = indexedRoles.map((r) => skillHitsRole(skill, r));
+                    const first = hits.indexOf(true);
+                    const last = hits.lastIndexOf(true);
+                    const count = hits.filter(Boolean).length;
+                    return (
+                      <div key={`${catId}-${sIdx}-${rowIdx}`} data-ghost-bullet={sIdx} className="rb-mx" style={colsStyle}>
+                        <span>{skill}</span>
+                        {first >= 0 && (
+                          <b className="rb-ln" style={{ gridColumn: `${first + 2} / ${last + 3}` }} />
+                        )}
+                        {hits.map((v, i) => (
+                          <i key={i} className={v ? 'on' : undefined} style={{ gridColumn: i + 2 }} />
+                        ))}
+                        <em style={{ gridColumn: nRoles + 2 }}>{count || ''}</em>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          }
           return (
             <div key="skills" data-ghost-section="skills" className="rb-blk e">
               {renderSectionTitle(SECTION_TITLES.skills || 'Skills')}
-              <div data-ghost-item={activeSkills[0]?.id || 'skills-matrix'}>
-                <div className="rb-mx rb-mh" style={colsStyle}>
-                  <span>Skill</span>
-                  {indexedRoles.map((_, i) => (
-                    <i key={i} style={{ gridColumn: i + 2 }}>
-                      {String(i + 1).padStart(2, '0')}
-                    </i>
-                  ))}
-                  <em style={{ gridColumn: nRoles + 2 }}>&#931;</em>
-                </div>
-                {allSkills.map(({ catId, skill, sIdx }, rowIdx) => {
-                  const hits = indexedRoles.map((r) => skillHitsRole(skill, r));
-                  const first = hits.indexOf(true);
-                  const last = hits.lastIndexOf(true);
-                  const count = hits.filter(Boolean).length;
-                  return (
-                    <div key={`${catId}-${sIdx}-${rowIdx}`} data-ghost-bullet={sIdx} className="rb-mx" style={colsStyle}>
-                      <span>{skill}</span>
-                      {first >= 0 && (
-                        <b className="rb-ln" style={{ gridColumn: `${first + 2} / ${last + 3}` }} />
-                      )}
-                      {hits.map((v, i) => (
-                        <i key={i} className={v ? 'on' : undefined} style={{ gridColumn: i + 2 }} />
-                      ))}
-                      <em style={{ gridColumn: nRoles + 2 }}>{count || ''}</em>
-                    </div>
-                  );
-                })}
+              <div>
+                <ConcordanceMatrixHeader label="Skill" />
+                {activeSkills.map((cat: SkillCategory, idx: number) => (
+                  <div key={cat.id || idx} data-ghost-item={cat.id || `skills-${idx}`} className="rb-it break-inside-avoid">
+                    {cat.category && data.skillsConfig?.enableGrouping !== false && (
+                      <div className="rb-sub font-semibold mt-1 mb-0.5">{cat.category}</div>
+                    )}
+                    {(cat.items || []).map((skill, sIdx) => (
+                      <ConcordanceDotRow
+                        key={sIdx}
+                        name={skill}
+                        filled={getLevelDots(cat.levels?.[skill])}
+                        ghostBulletIdx={sIdx}
+                      />
+                    ))}
+                  </div>
+                ))}
               </div>
             </div>
           );
@@ -607,7 +648,7 @@ export const UnifiedResumeTemplate: React.FC<UnifiedResumeTemplateProps> = ({ da
                   {cat.category && data.skillsConfig?.enableGrouping !== false && (
                     <div className="rb-sub font-semibold mb-1">{cat.category}</div>
                   )}
-                  {isMeter ? (
+                  {skillStyle === 'bar' ? (
                     <div>
                       {(cat.items || []).map((skill, sIdx) => {
                         const pct = getLevelPercent(cat.levels?.[skill]);
@@ -619,13 +660,32 @@ export const UnifiedResumeTemplate: React.FC<UnifiedResumeTemplateProps> = ({ da
                         );
                       })}
                     </div>
+                  ) : skillStyle === 'dots' ? (
+                    <div>
+                      {(cat.items || []).map((skill, sIdx) => {
+                        const filled = getLevelDots(cat.levels?.[skill]);
+                        return (
+                          <div key={sIdx} data-ghost-bullet={sIdx} className="rb-mtd">
+                            <span>{skill}</span>
+                            <span className="rb-dot-row" aria-label={`${filled} of 5`}>
+                              {[1, 2, 3, 4, 5].map((n) => (
+                                <i key={n} className={n <= filled ? 'on' : undefined} />
+                              ))}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
                   ) : (
                     <div>
-                      {(cat.items || []).map((skill, sIdx) => (
-                        <span key={sIdx} data-ghost-bullet={sIdx} className="rb-tg">
-                          {skill}
-                        </span>
-                      ))}
+                      {(cat.items || []).map((skill, sIdx) => {
+                        const lvl = data.skillsConfig?.showLevels ? cat.levels?.[skill] : undefined;
+                        return (
+                          <span key={sIdx} data-ghost-bullet={sIdx} className="rb-tg">
+                            {lvl ? `${skill} · ${lvl}` : skill}
+                          </span>
+                        );
+                      })}
                     </div>
                   )}
                 </div>
@@ -654,18 +714,47 @@ export const UnifiedResumeTemplate: React.FC<UnifiedResumeTemplateProps> = ({ da
           </div>
         );
 
-      case 'languages':
+      case 'languages': {
         if (!languages || languages.length === 0) return null;
+        const langStyle = data.languagesConfig?.levelStyle || (isMeter ? 'bar' : 'text');
+        if (tpl === 'concordance' && langStyle === 'dots') {
+          return (
+            <div key="languages" data-ghost-section="languages" className="rb-blk e">
+              {renderSectionTitle(SECTION_TITLES.languages || 'Languages')}
+              <div>
+                <ConcordanceMatrixHeader label="Language" />
+                {languages.map((lang, idx) => (
+                  <ConcordanceDotRow
+                    key={lang.id || idx}
+                    name={lang.language}
+                    filled={getLevelDots(lang.proficiency)}
+                    ghostItemId={lang.id || `languages-${idx}`}
+                    className="break-inside-avoid"
+                  />
+                ))}
+              </div>
+            </div>
+          );
+        }
         return (
           <div key="languages" data-ghost-section="languages" className="rb-blk e">
             {renderSectionTitle(SECTION_TITLES.languages || 'Languages')}
             <div>
               {languages.map((lang, idx) => (
                 <div key={lang.id || idx} data-ghost-item={lang.id || `languages-${idx}`} className="rb-it break-inside-avoid">
-                  {isMeter ? (
+                  {langStyle === 'bar' ? (
                     <div className="rb-mt">
                       <span>{lang.language}</span>
                       <i style={{ '--l': `${getLevelPercent(lang.proficiency)}%` } as React.CSSProperties} />
+                    </div>
+                  ) : langStyle === 'dots' ? (
+                    <div className="rb-mtd">
+                      <span>{lang.language}</span>
+                      <span className="rb-dot-row" aria-label={`${getLevelDots(lang.proficiency)} of 5`}>
+                        {[1, 2, 3, 4, 5].map((n) => (
+                          <i key={n} className={n <= getLevelDots(lang.proficiency) ? 'on' : undefined} />
+                        ))}
+                      </span>
                     </div>
                   ) : (
                     <div className="rb-row">
@@ -678,6 +767,7 @@ export const UnifiedResumeTemplate: React.FC<UnifiedResumeTemplateProps> = ({ da
             </div>
           </div>
         );
+      }
 
       case 'customSections': {
         const customSecs = data.customSections || [];

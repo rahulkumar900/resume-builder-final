@@ -224,17 +224,31 @@ export function getCanvasItemDateTarget(
   if (prefix === 'custom' && subKey === 'item' && subIdx !== undefined) {
     const item = resume.customSections?.[idx]?.items?.[subIdx];
     if (!item) return null;
+    const rawDate = (item.date || '').trim();
+    const isRange = /[-–—]/.test(rawDate) && !/^\d{4}-\d{2}$/.test(rawDate);
+    const parts = isRange ? rawDate.split(/\s*[–—-]\s*/) : [rawDate];
+    const startVal = (parts[0] || '').trim();
+    const endRaw = isRange ? parts.slice(1).join(' – ').trim() : '';
+    const isCurr = /^present$/i.test(endRaw);
     return {
-      isRange: false,
-      startDate: item.date || '',
-      endDate: '',
+      isRange,
+      startDate: startVal,
+      endDate: endRaw,
+      current: isCurr,
       apply: (patch) => {
         const copy = [...(resume.customSections || [])];
         const sec = copy[idx];
         if (!sec) return {};
         const items = [...(sec.items || [])];
         if (!items[subIdx]) return {};
-        items[subIdx] = { ...items[subIdx], date: patch.startDate ?? items[subIdx].date };
+        if (isRange) {
+          const nextStart = patch.startDate ?? startVal;
+          const nextEnd = patch.current ? 'Present' : patch.endDate ?? endRaw;
+          const nextCombined = nextStart && nextEnd ? `${nextStart} – ${nextEnd}` : nextStart || nextEnd;
+          items[subIdx] = { ...items[subIdx], date: nextCombined };
+        } else {
+          items[subIdx] = { ...items[subIdx], date: patch.startDate ?? items[subIdx].date };
+        }
         copy[idx] = { ...sec, items };
         return { customSections: copy };
       },

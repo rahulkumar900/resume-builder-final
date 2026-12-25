@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { EducationItem } from '@/types/resume';
+import { EducationItem, EducationScoreLabel } from '@/types/resume';
+import { EDUCATION_SCORE_LABEL_OPTIONS, formatEducationScore } from '@/lib/educationScore';
 import { SectionComponentProps } from '@/types/builder';
 import { Plus, Trash2, ChevronDown, ChevronUp, GraduationCap, Pencil, GripVertical } from 'lucide-react';
 import { Input } from '@/components/ui/input';
@@ -172,14 +173,43 @@ export const EducationSection: React.FC<SectionComponentProps<EducationItem[]>> 
           />
         </div>
         <div className="space-y-2">
-          <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">GPA / Honors (Optional)</Label>
-          <Input
-            type="text"
-            value={edu.gpa || ''}
-            placeholder="e.g. 3.8 / 4.0 or Magna Cum Laude"
-            onChange={(e) => updateEducation(idx, { gpa: e.target.value })}
-            className="h-10 text-sm"
-          />
+          <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+            Score / GPA / Percentage (Optional)
+          </Label>
+          <div className="flex gap-2">
+            <select
+              aria-label="Education score type"
+              value={edu.gpaLabel || 'GPA'}
+              onChange={(e) =>
+                updateEducation(idx, { gpaLabel: e.target.value as EducationScoreLabel })
+              }
+              className="h-10 rounded-md border border-slate-200 dark:border-border bg-white dark:bg-card px-2.5 text-sm text-slate-800 dark:text-foreground shrink-0"
+            >
+              {EDUCATION_SCORE_LABEL_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+            <Input
+              type="text"
+              value={edu.gpa || ''}
+              placeholder={
+                EDUCATION_SCORE_LABEL_OPTIONS.find((o) => o.value === (edu.gpaLabel || 'GPA'))
+                  ?.placeholder || 'e.g. 3.8 / 4.0'
+              }
+              onChange={(e) => {
+                const next = e.target.value;
+                const autoLabel =
+                  next.includes('%') && !edu.gpaLabel ? 'Percentage' : edu.gpaLabel;
+                updateEducation(idx, {
+                  gpa: next,
+                  ...(autoLabel !== edu.gpaLabel ? { gpaLabel: autoLabel } : {}),
+                });
+              }}
+              className="h-10 text-sm flex-1 min-w-0"
+            />
+          </div>
         </div>
       </div>
 
@@ -278,7 +308,8 @@ export const EducationSection: React.FC<SectionComponentProps<EducationItem[]>> 
                       {edu.degree || 'Degree'} {edu.school ? `@ ${edu.school}` : ''}
                     </span>
                     <span className="text-[11px] text-slate-400 dark:text-muted-foreground block truncate">
-                      {edu.graduationDate || 'Graduation date'} {edu.gpa ? `• GPA: ${edu.gpa}` : ''}
+                      {edu.graduationDate || 'Graduation date'}{' '}
+                      {edu.gpa ? `• ${formatEducationScore(edu.gpa, edu.gpaLabel).full}` : ''}
                     </span>
                   </div>
                 </div>

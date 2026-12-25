@@ -325,6 +325,10 @@ export const BuilderForm: React.FC<BuilderFormProps> = ({
           <LanguagesSection
             key="languages"
             data={resume.languages || []}
+            levelStyle={resume.languagesConfig?.levelStyle}
+            onChangeLevelStyle={(levelStyle) =>
+              onChange({ languagesConfig: { ...(resume.languagesConfig || {}), levelStyle } })
+            }
             onChange={(languages) => onChange({ languages })}
           />
         );

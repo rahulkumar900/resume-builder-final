@@ -115,7 +115,6 @@ export const TEMPLATE_COLUMN_CONTRACTS: Record<TemplateId, TemplateColumnContrac
   bars: makeSingle('main'),
   exec: makeDouble('left', 'main', 0.30),
   duo: makeDouble('right', 'main', 0.36),
-  profile: makeDouble('left', 'main', 0.33),
   label: makeSingle('main'),
   split: makeSingle('main'),
   bento: makeDouble('right', 'main', 0.38),

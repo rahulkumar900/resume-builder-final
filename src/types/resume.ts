@@ -11,7 +11,6 @@ export type TemplateId =
   | 'bars'
   | 'exec'
   | 'duo'
-  | 'profile'
   | 'label'
   | 'split'
   | 'bento'
@@ -151,6 +150,8 @@ export interface ExtracurricularItem extends Identifiable, DateRange, WithHighli
 }
 
 // 2. Academic & Scholarly Archetype
+export type EducationScoreLabel = 'GPA' | 'CGPA' | 'Percentage' | 'Grade' | 'Score' | 'none';
+
 export interface EducationItem {
   id: string;
   degree: string;
@@ -158,6 +159,7 @@ export interface EducationItem {
   location: string;
   graduationDate: string;
   gpa?: string;
+  gpaLabel?: EducationScoreLabel;
   highlights?: string[];
 }
 
@@ -262,9 +264,12 @@ export interface SkillCategory {
   levels?: Record<string, SkillLevel | string>; // Maps skill item string -> level
 }
 
+export type LevelDisplayStyle = 'text' | 'bar' | 'dots';
+
 export interface SkillsConfig {
   enableGrouping?: boolean; // Defaults to true; false renders skills as a flat list
   showLevels?: boolean; // Defaults to true; false hides levels from resume
+  levelStyle?: LevelDisplayStyle; // 'text' (simple text / pills), 'bar' (progress meter), or 'dots' (5 dots)
 }
 
 export interface LanguageItem {
@@ -381,6 +386,7 @@ export interface CustomSection {
   title: string;
   type?: CustomSectionType;
   content?: string;
+  levelStyle?: LevelDisplayStyle;
   items: CustomSectionItem[];
 }
 
@@ -453,6 +459,7 @@ export interface ResumeData {
   projects: ProjectItem[];
   certifications: CertificationItem[];
   languages: LanguageItem[];
+  languagesConfig?: { levelStyle?: LevelDisplayStyle };
 
   // Extended 33 sections
   achievements?: AchievementItem[];

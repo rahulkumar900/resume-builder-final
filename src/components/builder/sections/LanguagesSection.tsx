@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { LanguageItem } from '@/types/resume';
+import { LanguageItem, LevelDisplayStyle } from '@/types/resume';
 import { SectionComponentProps } from '@/types/builder';
 import { Plus, Trash2, ChevronDown, ChevronUp, Languages, Pencil, GripVertical } from 'lucide-react';
 import { Input } from '@/components/ui/input';
@@ -9,10 +9,17 @@ import { Button } from '@/components/ui/button';
 import { MobileFullscreenItemModal } from '@/components/builder/MobileFullscreenItemModal';
 import { SortableList } from '@/components/ui/sortable-list';
 
-export const LanguagesSection: React.FC<SectionComponentProps<LanguageItem[]>> = ({
+interface LanguagesSectionProps extends SectionComponentProps<LanguageItem[]> {
+  levelStyle?: LevelDisplayStyle;
+  onChangeLevelStyle?: (style: LevelDisplayStyle) => void;
+}
+
+export const LanguagesSection: React.FC<LanguagesSectionProps> = ({
   data = [],
   onChange,
   hideHeader = false,
+  levelStyle,
+  onChangeLevelStyle,
 }) => {
   const [expandedDesktopIds, setExpandedDesktopIds] = useState<Set<string>>(new Set());
   const [mobileEditingId, setMobileEditingId] = useState<string | null>(null);
@@ -88,9 +95,29 @@ export const LanguagesSection: React.FC<SectionComponentProps<LanguageItem[]>> =
   return (
     <div className="space-y-5">
       {!hideHeader && (
-        <div>
-          <h2 className="text-xl font-bold text-slate-900 dark:text-foreground tracking-tight">Languages</h2>
-          <p className="text-sm text-slate-500 dark:text-muted-foreground mt-1">Spoken and written language competencies</p>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-foreground tracking-tight">Languages</h2>
+            <p className="text-sm text-slate-500 dark:text-muted-foreground mt-1">Spoken and written language competencies</p>
+          </div>
+          {onChangeLevelStyle && (
+            <div className="inline-flex rounded-full bg-muted p-0.5 border border-border/60">
+              {(['text', 'bar', 'dots'] as const).map((opt) => (
+                <button
+                  key={opt}
+                  type="button"
+                  onClick={() => onChangeLevelStyle(opt)}
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${
+                    (levelStyle || 'text') === opt
+                      ? 'bg-background text-foreground shadow-xs'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  {opt === 'text' ? 'Simple Text' : opt === 'bar' ? 'Progress Bar' : '5 Dots'}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       )}
 

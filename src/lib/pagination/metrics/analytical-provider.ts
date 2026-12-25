@@ -233,7 +233,7 @@ export class AnalyticalMetricsProvider implements IMetricsProvider {
         const normalizedBullets = normalizeHighlights(item.highlights);
         if (Array.isArray(normalizedBullets)) {
           normalizedBullets.forEach((bullet: string, bIdx: number) => {
-            const bH = this.estimateBulletHeight(bullet, isSidebar, isSingleColumn, spacing);
+            const bH = this.estimateBulletHeight(bullet, isSidebar, isSingleColumn, spacing, templateId);
             bullets.push({ idx: bIdx, height: Math.ceil(bH) });
             bulletsSumH += bH;
           });
@@ -256,7 +256,8 @@ export class AnalyticalMetricsProvider implements IMetricsProvider {
         const count = items.length;
         if (isSingleColumn) {
           const text = `${sk.category}: ${items.join(', ')}`;
-          const textH = estimateTextHeight(text, 96, 18);
+          const charsPerLine = templateId === 'label' ? 76 : 96;
+          const textH = estimateTextHeight(text, charsPerLine, 18);
           const h = Math.max(18, textH + 4) * mult;
           return { id: itemId, sectionId, height: Math.ceil(h), bullets: [], splitStrategy: 'atomic' };
         }
@@ -339,7 +340,7 @@ export class AnalyticalMetricsProvider implements IMetricsProvider {
         const normalizedCustomBullets = normalizeHighlights(customItem.highlights);
         if (Array.isArray(normalizedCustomBullets)) {
           normalizedCustomBullets.forEach((bullet: string, bIdx: number) => {
-            const bH = this.estimateBulletHeight(bullet, isSidebar, isSingleColumn, spacing);
+            const bH = this.estimateBulletHeight(bullet, isSidebar, isSingleColumn, spacing, templateId);
             bullets.push({ idx: bIdx, height: Math.ceil(bH) });
             bulletsSumH += bH;
           });
@@ -407,10 +408,18 @@ export class AnalyticalMetricsProvider implements IMetricsProvider {
     bullet: string,
     isSidebar: boolean,
     isSingleColumn: boolean,
-    spacing: 'compact' | 'normal' | 'relaxed'
+    spacing: 'compact' | 'normal' | 'relaxed',
+    templateId?: TemplateId
   ): number {
     const mult = spacing === 'compact' ? 0.85 : spacing === 'relaxed' ? 1.18 : 1.0;
-    const charsPerLine = isSidebar ? 28 : isSingleColumn ? 96 : 52;
+    // Editorial ('label') uses a 132px left rail, reducing content width by ~20%.
+    const charsPerLine = isSidebar
+      ? 28
+      : templateId === 'label'
+      ? 76
+      : isSingleColumn
+      ? 96
+      : 52;
     const lineHeight = isSingleColumn ? 18 : 20;
     const bulletH = estimateTextHeight(bullet, charsPerLine - 4, lineHeight);
     const pad = isSingleColumn ? 3 : 6;

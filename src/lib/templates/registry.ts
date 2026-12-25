@@ -15,7 +15,6 @@ export const TEMPLATE_COMPONENTS: Record<TemplateId, React.ComponentType<{ data:
   bars: UnifiedResumeTemplate,
   exec: UnifiedResumeTemplate,
   duo: UnifiedResumeTemplate,
-  profile: UnifiedResumeTemplate,
   label: UnifiedResumeTemplate,
   split: UnifiedResumeTemplate,
   bento: UnifiedResumeTemplate,

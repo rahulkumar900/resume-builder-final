@@ -1,5 +1,11 @@
 import { ResumeData } from '@/types/resume';
 import {
+  detectEducationScoreLabel,
+  EDUCATION_SCORE_PREFIX_LOOSE_RE,
+  formatEducationScore,
+  stripEducationScorePrefix,
+} from '@/lib/educationScore';
+import {
   normalize,
   normalizeBullet,
   normalizeUrl,
@@ -206,10 +212,38 @@ export function matchCanvasTarget(
     }
 
     const highlights = item.highlights || [];
+    const cNormAll = normalizeBullet(clicked);
+    const cCompact = cNormAll.replace(/\s+/g, '');
+    if (highlights.length > 1 && cCompact.length > 0) {
+      const combinedCompact = highlights.map((h) => normalizeBullet(h).replace(/\s+/g, '')).join('');
+      if (combinedCompact === cCompact) {
+        return {
+          id: `exp-${i}-hl-all`,
+          section: 'Experience',
+          label: `${item.role || item.company || `Role ${i + 1}`} · Description`,
+          value: highlights.join('\n'),
+          multiline: true,
+          quickSectionStep: 'experience',
+          isHighlightBullet: true,
+          aiContext: { section: 'experience', company: item.company },
+          applyValue: (cur, next) => {
+            const copy = [...(cur.experience || [])];
+            if (!copy[i]) return {};
+            copy[i] = { ...copy[i], highlights: [next] };
+            return { experience: copy };
+          },
+        };
+      }
+    }
     for (let j = 0; j < highlights.length; j++) {
       const hNorm = normalizeBullet(highlights[j]);
-      const cNorm = normalizeBullet(clicked);
-      if (hNorm && (hNorm === cNorm || (cNorm.length > 14 && hNorm.includes(cNorm)))) {
+      const hCompact = hNorm.replace(/\s+/g, '');
+      if (
+        hNorm &&
+        (hNorm === cNormAll ||
+          (cCompact.length > 0 && hCompact === cCompact) ||
+          (cNormAll.length > 14 && hNorm.includes(cNormAll)))
+      ) {
         return {
           id: `exp-${i}-hl-${j}`,
           section: 'Experience',
@@ -270,7 +304,17 @@ export function matchCanvasTarget(
     ];
     for (const sf of scalarFields) {
       const val = normalize(item[sf.key]);
-      if (val && (val === clicked || (sf.key === 'gpa' && (`GPA: ${val}` === clicked || `GPA ${val}` === clicked)))) {
+      const formattedGpa =
+        sf.key === 'gpa' ? normalize(formatEducationScore(item.gpa, item.gpaLabel).full) : '';
+      const isGpaMatch =
+        sf.key === 'gpa' &&
+        Boolean(val) &&
+        (val === clicked ||
+          formattedGpa === clicked ||
+          stripEducationScorePrefix(clicked) === stripEducationScorePrefix(val) ||
+          (EDUCATION_SCORE_PREFIX_LOOSE_RE.test(clicked) &&
+            clicked.replace(EDUCATION_SCORE_PREFIX_LOOSE_RE, '') === stripEducationScorePrefix(val)));
+      if (val && (val === clicked || isGpaMatch)) {
         return {
           id: `edu-${i}-${sf.key}`,
           section: 'Education',
@@ -287,7 +331,17 @@ export function matchCanvasTarget(
                 id: item.id.startsWith('placeholder-') ? `edu-${Date.now()}` : item.id,
               };
             }
-            copy[i] = { ...copy[i], [sf.key]: next.replace(/^GPA:\s*/i, '') };
+            if (sf.key === 'gpa') {
+              const cleaned = stripEducationScorePrefix(next);
+              const detected = detectEducationScoreLabel(next);
+              copy[i] = {
+                ...copy[i],
+                gpa: cleaned,
+                ...(detected ? { gpaLabel: detected } : {}),
+              };
+            } else {
+              copy[i] = { ...copy[i], [sf.key]: next };
+            }
             return { education: copy };
           },
         };
@@ -476,10 +530,38 @@ export function matchCanvasTarget(
     }
 
     const highlights = item.highlights || [];
+    const cNormAll = normalizeBullet(clicked);
+    const cCompact = cNormAll.replace(/\s+/g, '');
+    if (highlights.length > 1 && cCompact.length > 0) {
+      const combinedCompact = highlights.map((h) => normalizeBullet(h).replace(/\s+/g, '')).join('');
+      if (combinedCompact === cCompact) {
+        return {
+          id: `proj-${i}-hl-all`,
+          section: 'Projects',
+          label: `${item.title || `Project ${i + 1}`} · Description`,
+          value: highlights.join('\n'),
+          multiline: true,
+          quickSectionStep: 'projects',
+          isHighlightBullet: true,
+          aiContext: { section: 'project', projectName: item.title },
+          applyValue: (cur, next) => {
+            const copy = [...(cur.projects || [])];
+            if (!copy[i]) return {};
+            copy[i] = { ...copy[i], highlights: [next] };
+            return { projects: copy };
+          },
+        };
+      }
+    }
     for (let j = 0; j < highlights.length; j++) {
       const hNorm = normalizeBullet(highlights[j]);
-      const cNorm = normalizeBullet(clicked);
-      if (hNorm && (hNorm === cNorm || (cNorm.length > 14 && hNorm.includes(cNorm)))) {
+      const hCompact = hNorm.replace(/\s+/g, '');
+      if (
+        hNorm &&
+        (hNorm === cNormAll ||
+          (cCompact.length > 0 && hCompact === cCompact) ||
+          (cNormAll.length > 14 && hNorm.includes(cNormAll)))
+      ) {
         return {
           id: `proj-${i}-hl-${j}`,
           section: 'Projects',
@@ -980,6 +1062,49 @@ export function matchCanvasTarget(
             const copy = [...((cur[sec.key] as any[]) || [])];
             if (!copy[i]) return {};
             copy[i] = { ...copy[i], [sec.orgField]: next };
+            return { [sec.key]: copy };
+          },
+        };
+      }
+      if (normalize(item.location) === clicked) {
+        return {
+          id: `${sec.key}-${i}-loc`,
+          section: sec.label,
+          label: `${sec.label} ${i + 1} · Location`,
+          value: item.location || '',
+          multiline: false,
+          quickSectionStep: sec.key,
+          skipSpellCheck: true,
+          applyValue: (cur, next) => {
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            const copy = [...((cur[sec.key] as any[]) || [])];
+            if (!copy[i]) return {};
+            copy[i] = { ...copy[i], location: next };
+            return { [sec.key]: copy };
+          },
+        };
+      }
+      if (matchesDateRange(clicked, item.startDate, item.endDate, item.current)) {
+        const display = `${item.startDate || ''} – ${item.current ? 'Present' : item.endDate || ''}`.trim();
+        return {
+          id: `${sec.key}-${i}-daterange`,
+          section: sec.label,
+          label: `${item.role || sec.label} · Dates`,
+          value: display,
+          multiline: false,
+          quickSectionStep: sec.key,
+          skipSpellCheck: true,
+          applyValue: (cur, next) => {
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            const copy = [...((cur[sec.key] as any[]) || [])];
+            if (!copy[i]) return {};
+            const parsed = parseDateRange(next);
+            copy[i] = {
+              ...copy[i],
+              startDate: parsed.startDate,
+              endDate: parsed.endDate,
+              current: Boolean(parsed.current),
+            };
             return { [sec.key]: copy };
           },
         };
@@ -1744,7 +1869,7 @@ function matchCustomSectionsTarget(
         if (!val) continue;
         const cleanClicked = clicked
           .replace(/^[✉️📞🔗•\-]\s*/u, '')
-          .replace(/^(?:GPA(?:\s*\/\s*Honors)?:\s*|Patent\s*#|License\s*#)/i, '')
+          .replace(/^(?:(?:GPA(?:\s*\/\s*Honors)?|CGPA|SGPA|CPI|Percentage|Percent|Grade|Score|Marks|Honors):\s*|Patent\s*#|License\s*#)/i, '')
           .trim();
         const matched =
           normalize(val) === clicked ||

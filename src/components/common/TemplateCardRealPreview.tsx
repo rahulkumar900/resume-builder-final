@@ -43,7 +43,7 @@ export const TemplateCardRealPreview: React.FC<TemplateCardRealPreviewProps> = (
     const isGov = templateId === 'classic';
     const isIndianIT = templateId === 'modern';
     const isExecutive = ['exec', 'dark', 'right'].includes(templateId);
-    const isCreative = ['aurora', 'bento', 'duo', 'ribbon', 'timeline', 'monogram', 'bars', 'nova', 'obsidian', 'banner', 'split', 'profile'].includes(templateId);
+    const isCreative = ['aurora', 'bento', 'duo', 'ribbon', 'timeline', 'monogram', 'bars', 'nova', 'obsidian', 'banner', 'split'].includes(templateId);
 
     // 2. Persona Role & Name selection
     let role = customRole;

@@ -50,7 +50,6 @@ export const TEMPLATE_DISPLAY_NAMES: Partial<Record<TemplateId, string>> = {
   bars: 'Bold bars',
   exec: 'Executive',
   duo: 'Magazine',
-  profile: 'Profile',
   label: 'Editorial',
   split: 'Split header',
   bento: 'Bento cards',

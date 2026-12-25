@@ -365,13 +365,6 @@ export class PageCapacityPlanner implements ICapacityPlanner {
     let mainHeaderH = metrics.headerHeightPage1;
     let sidebarHeaderH = metrics.headerHeightPage1;
 
-    if (templateId === 'profile') {
-      mainHeaderH = spacing === 'compact' ? 65 : spacing === 'relaxed' ? 85 : 75;
-      sidebarHeaderH = hasAvatar
-        ? (spacing === 'compact' ? 210 : spacing === 'relaxed' ? 270 : 240)
-        : (spacing === 'compact' ? 110 : spacing === 'relaxed' ? 150 : 130);
-    }
-
     const mainPage1Capacity = Math.max(
       400,
       pageHeightPx - metrics.pagePaddingVertical - mainHeaderH - metrics.safetyMargin

@@ -114,8 +114,8 @@ export function isPlaceholderText(text: string): boolean {
   if (CANVAS_PLACEHOLDER_STRINGS.has(norm)) return true;
   if (/^(Skill|Tag|Tech)\s+\d+$/i.test(norm)) return true;
 
-  // Match prefixed placeholders (e.g. "GPA: 3.8 / 4.0", "GPA / Honors: Expert", "Patent #Patent Number", "License #License Number")
-  const prefixMatch = norm.match(/^(?:GPA(?:\s*\/\s*Honors)?:\s*|Patent\s*#|License\s*#)(.+)$/i);
+  // Match prefixed placeholders (e.g. "GPA: 3.8 / 4.0", "CGPA: 8.6 / 10", "Percentage: 88%", "Patent #Patent Number", "License #License Number")
+  const prefixMatch = norm.match(/^(?:(?:GPA(?:\s*\/\s*Honors)?|CGPA|SGPA|CPI|Percentage|Percent|Grade|Score|Marks|Honors):\s*|Patent\s*#|License\s*#)(.+)$/i);
   if (prefixMatch && CANVAS_PLACEHOLDER_STRINGS.has(prefixMatch[1].trim())) return true;
 
   // Match combined date ranges or strong-separator pairs first (keeps "City, Country" intact)

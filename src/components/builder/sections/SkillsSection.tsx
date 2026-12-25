@@ -378,6 +378,33 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
             />
           </button>
         </div>
+
+        {/* Section Design Type: Simple Text vs Progress Bar */}
+        <div className="flex items-center justify-between px-3 py-2.5 rounded-2xl bg-slate-50 dark:bg-card border border-slate-200/90 dark:border-border">
+          <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
+            Level Display Style
+          </span>
+          <div className="inline-flex rounded-full bg-muted p-0.5 border border-border/60">
+            {(['text', 'bar', 'dots'] as const).map((styleOpt) => {
+              const active = (config?.levelStyle || 'text') === styleOpt;
+              return (
+                <button
+                  key={styleOpt}
+                  type="button"
+                  onClick={() => onChange(data, { ...(config || {}), levelStyle: styleOpt })}
+                  className={cn(
+                    'px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer',
+                    active
+                      ? 'bg-background text-foreground shadow-xs'
+                      : 'text-muted-foreground hover:text-foreground'
+                  )}
+                >
+                  {styleOpt === 'text' ? 'Simple Text' : styleOpt === 'bar' ? 'Progress Bar' : '5 Dots'}
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
       {/* ========================================================= */}

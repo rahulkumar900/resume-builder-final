@@ -69,8 +69,8 @@ const mockResumeData: ResumeData = {
 };
 
 describe('Unified Resume Builder.html Templates', () => {
-  it('registers all 27 templates and resolves them to UnifiedResumeTemplate', () => {
-    expect(TEMPLATES).toHaveLength(27);
+  it('registers all 26 templates and resolves them to UnifiedResumeTemplate', () => {
+    expect(TEMPLATES).toHaveLength(26);
     for (const t of TEMPLATES) {
       expect(getTemplateComponent(t.id)).toBe(UnifiedResumeTemplate);
     }

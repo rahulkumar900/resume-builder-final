@@ -111,10 +111,23 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
   children,
 }) => {
   const [activeTarget, setActiveTarget] = useState<CanvasEditTarget | null>(null);
-  const [toolbarPos, setToolbarPos] = useState<{ top: number; left: number; maxWidth?: number }>({
+  const [toolbarPos, setToolbarPos] = useState<{
+    top: number;
+    left: number;
+    maxWidth?: number;
+    placement?: 'above' | 'below';
+  }>({
     top: 140,
     left: 200,
+    placement: 'above',
   });
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const showToast = useCallback((msg: string) => {
+    setToastMsg(msg);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setToastMsg(null), 1600);
+  }, []);
   const [highlightsOn, setHighlightsOn] = useState<boolean>(true);
   const [tipIndex, setTipIndex] = useState(0);
 
@@ -487,10 +500,14 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
   const positionFloatingBar = useCallback((rect: DOMRect) => {
     const barWidth = rect.width > 180 ? Math.max(300, Math.min(440, rect.width + 12)) : 420;
     const vw = typeof window !== 'undefined' ? window.innerWidth : 1280;
+    const vh = typeof window !== 'undefined' ? window.innerHeight : 800;
 
     const left = Math.max(16, Math.min(rect.left, vw - barWidth - 20));
-    const top = Math.max(108, rect.top - 14);
-    setToolbarPos({ top, left, maxWidth: barWidth });
+    // Flip cleanly below the active element when near the top navbar so the toolbar never obscures it
+    const flipBelow = rect.top < 158 && rect.bottom + 56 < vh;
+    const placement: 'above' | 'below' = flipBelow ? 'below' : 'above';
+    const top = flipBelow ? Math.min(vh - 56, rect.bottom + 10) : Math.max(108, rect.top - 10);
+    setToolbarPos({ top, left, maxWidth: barWidth, placement });
   }, []);
 
   const positionHoverPopup = useCallback((rect: DOMRect) => {
@@ -1010,21 +1027,36 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
     setAiOpen(false);
 
     // If the user clicked inside a <RichText> container (.rich-text-content),
-    // target the whole rich-text block rather than an inner <li> or <p> bullet.
+    // try matching the whole rich-text block first, and if that doesn't match,
+    // also try the specific clicked <p> / <li> child.
     const richTextRoot = rawTarget.closest('.rich-text-content') as HTMLElement | null;
-
-    // Find best matching leaf/text element up to 6 levels
-    let cursor: HTMLElement | null = richTextRoot && docEl.contains(richTextRoot) ? richTextRoot : rawTarget;
-    let matched: CanvasEditTarget | null = null;
+    const clickedBlock = rawTarget.closest('li, p') as HTMLElement | null;
     const anchorHref = anchor?.getAttribute('href') || undefined;
     const preferredSection =
       rawTarget.closest('[data-ghost-section]')?.getAttribute('data-ghost-section') || undefined;
 
-    for (let depth = 0; depth < 6 && cursor && cursor !== docEl; depth++) {
-      const txt = cursor.textContent || '';
-      matched = matchCanvasTarget(txt, displayResume, anchorHref, preferredSection);
-      if (matched) break;
-      cursor = cursor.parentElement;
+    let cursor: HTMLElement | null = richTextRoot && docEl.contains(richTextRoot) ? richTextRoot : rawTarget;
+    let matched: CanvasEditTarget | null = null;
+
+    if (richTextRoot && docEl.contains(richTextRoot)) {
+      matched = matchCanvasTarget(richTextRoot.textContent || '', displayResume, anchorHref, preferredSection);
+      if (matched) {
+        cursor = richTextRoot;
+      } else if (clickedBlock && richTextRoot.contains(clickedBlock)) {
+        matched = matchCanvasTarget(clickedBlock.textContent || '', displayResume, anchorHref, preferredSection);
+        if (matched) cursor = clickedBlock;
+      }
+    }
+
+    // Find best matching leaf/text element up to 6 levels
+    if (!matched) {
+      cursor = rawTarget;
+      for (let depth = 0; depth < 6 && cursor && cursor !== docEl; depth++) {
+        const txt = cursor.textContent || '';
+        matched = matchCanvasTarget(txt, displayResume, anchorHref, preferredSection);
+        if (matched) break;
+        cursor = cursor.parentElement;
+      }
     }
 
       // If user clicked whitespace/padding inside an entry block or header block, activate its first editable field
@@ -1376,9 +1408,9 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
     if (kind) {
       handleAddQuickItem(kind);
       setActiveSectionBlock(null);
+      showToast('Entry added');
       return;
     }
-    // For summary or extended sections, switch to that section in form if no quick template exists
     if (sectionId === 'summary') {
       const summaryVal = resume.personalInfo.summary || 'Results-driven professional with experience delivering measurable outcomes.';
       onChange({
@@ -1386,6 +1418,17 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
         personalInfo: { ...resume.personalInfo, summary: summaryVal },
       });
       setActiveSectionBlock(null);
+      showToast('Summary added');
+      return;
+    }
+    const patch = buildDefaultSectionItemPatch(sectionId, resume);
+    if (Object.keys(patch).length > 0) {
+      onChange({
+        ...unhideSection(sectionId),
+        ...patch,
+      });
+      setActiveSectionBlock(null);
+      showToast('Entry added');
       return;
     }
     const match = activeSectionBlock?.match;
@@ -1567,7 +1610,7 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
             location: 'City',
             date: '2024',
             score: '3.9 / 4.0',
-            highlights: ['Relevant coursework, honors, or GPA highlights.'],
+            description: 'Relevant coursework, honors, or GPA highlights.',
           },
         ],
       },
@@ -1693,9 +1736,11 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
             caret-color: #10b981;
             border-radius: 3px;
             cursor: text !important;
-            min-height: 1.2em;
           }
-          span[data-canvas-inline-editing="true"] {
+          [data-canvas-inline-editing="true"][data-canvas-empty="true"] {
+            min-height: 1em;
+          }
+          span[data-canvas-inline-editing="true"][data-canvas-empty="true"] {
             display: inline-block;
             min-width: 2px;
             vertical-align: baseline;
@@ -1945,7 +1990,20 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
       {enabled && activeTarget && (
         <CanvasInlineToolbar
           activeTarget={activeTarget}
-          onUpdateDate={(patch) => onChange(patch)}
+          onUpdateDate={(patch, closeAfter, nextDisplayText) => {
+            if (activeElRef.current && nextDisplayText !== undefined) {
+              activeElRef.current.textContent = nextDisplayText;
+              activeElRef.current.removeAttribute('data-canvas-empty');
+            }
+            draftValueRef.current = null;
+            onChange(patch);
+            showToast('Date updated');
+            if (closeAfter) {
+              cleanupInlineElement(false);
+              setActiveTarget(null);
+              setAiOpen(false);
+            }
+          }}
           onToggleList={(listType) => {
             const el = activeElRef.current;
             const target = activeTargetRef.current;
@@ -2094,6 +2152,75 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
             setActiveTarget(null);
             setAiOpen(false);
           }}
+          levelDisplayStyle={(() => {
+            const cur = resumeRef.current;
+            if (activeTarget.section === 'Skills') return cur.skillsConfig?.levelStyle;
+            if (activeTarget.id.startsWith('lang-')) return cur.languagesConfig?.levelStyle;
+            const cm = activeTarget.id.match(/^custom-(\d+)-/);
+            if (cm) return cur.customSections?.[parseInt(cm[1], 10)]?.levelStyle;
+            return undefined;
+          })()}
+          onSetLevelDisplayStyle={(() => {
+            const cur = resumeRef.current;
+            const toastFor = (style: 'text' | 'bar' | 'dots') =>
+              style === 'bar' ? 'Progress bar style' : style === 'dots' ? '5-dot level style' : 'Simple text style';
+            if (activeTarget.section === 'Skills') {
+              return (style) => {
+                cleanupInlineElement(true);
+                onChange({ skillsConfig: { ...(cur.skillsConfig || {}), levelStyle: style } });
+                showToast(toastFor(style));
+                setActiveTarget(null);
+                setAiOpen(false);
+              };
+            }
+            if (activeTarget.id.startsWith('lang-')) {
+              return (style) => {
+                cleanupInlineElement(true);
+                onChange({ languagesConfig: { ...(cur.languagesConfig || {}), levelStyle: style } });
+                showToast(toastFor(style));
+                setActiveTarget(null);
+                setAiOpen(false);
+              };
+            }
+            const cm = activeTarget.id.match(/^custom-(\d+)-/);
+            if (cm) {
+              const csIdx = parseInt(cm[1], 10);
+              const cs = cur.customSections?.[csIdx];
+              if (cs?.type === 'custom_levels') {
+                return (style) => {
+                  cleanupInlineElement(true);
+                  const copy = [...(cur.customSections || [])];
+                  copy[csIdx] = { ...copy[csIdx], levelStyle: style };
+                  onChange({ customSections: copy });
+                  showToast(toastFor(style));
+                  setActiveTarget(null);
+                  setAiOpen(false);
+                };
+              }
+            }
+            return undefined;
+          })()}
+          eduScoreLabel={(() => {
+            const m = activeTarget.id.match(/^edu-(\d+)-/);
+            if (!m) return undefined;
+            return resumeRef.current.education?.[parseInt(m[1], 10)]?.gpaLabel;
+          })()}
+          onSetEduScoreLabel={(() => {
+            const m = activeTarget.id.match(/^edu-(\d+)-/);
+            if (!m) return undefined;
+            const eIdx = parseInt(m[1], 10);
+            return (label) => {
+              cleanupInlineElement(true);
+              const cur = resumeRef.current;
+              const copy = [...(cur.education || [])];
+              if (!copy[eIdx]) return;
+              copy[eIdx] = { ...copy[eIdx], gpaLabel: label };
+              onChange({ education: copy });
+              showToast(label === 'none' ? 'Score label hidden' : `Label set to ${label}`);
+              setActiveTarget(null);
+              setAiOpen(false);
+            };
+          })()}
           currentFluency={(() => {
             if (!activeTarget.id.startsWith('lang-')) return undefined;
             const lIdx = parseInt(activeTarget.id.split('-')[1] || '', 10);
@@ -2162,13 +2289,19 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
           onMoveOrDuplicate={(action) => {
             cleanupInlineElement(true);
             const patch = moveOrDuplicateCanvasItem(activeTarget.id, resumeRef.current, action);
-            if (patch) onChange(patch);
+            if (patch) {
+              onChange(patch);
+              showToast(
+                action === 'duplicate' ? 'Entry duplicated' : action === 'up' ? 'Moved up' : 'Moved down'
+              );
+            }
             setActiveTarget(null);
             setAiOpen(false);
           }}
           onDeleteItem={(apply) => {
             cleanupInlineElement(false);
             onChange(apply());
+            showToast('Entry deleted');
             setActiveTarget(null);
             setAiOpen(false);
           }}
@@ -2179,6 +2312,17 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
             onSwitchToSplit(step);
           }}
         />
+      )}
+
+      {/* Subtle tactile toast for Canvas actions */}
+      {enabled && toastMsg && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 px-3.5 py-1.5 rounded-full bg-[#0f2219] dark:bg-[#e9f2ed] text-[#f3f6f4] dark:text-[#0f2219] text-xs font-semibold shadow-lg pointer-events-none animate-in fade-in slide-in-from-bottom-2 duration-150"
+        >
+          {toastMsg}
+        </div>
       )}
     </div>
   );

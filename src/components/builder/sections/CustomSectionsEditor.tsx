@@ -10,7 +10,7 @@ import {
 import { normalizeCustomSectionType } from '@/lib/templates';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
+import { RichTextEditor } from '@/components/ui/RichTextEditor';
 import { CanvasSectionPreview } from '@/components/builder/canvas/CanvasSectionPreview';
 import {
   Plus,
@@ -458,6 +458,27 @@ export const CustomSectionsEditor: React.FC<CustomSectionsEditorProps> = ({
                 {/* Collapsible Body */}
                 {!isCollapsed && (
                   <div className="p-4 space-y-3">
+                    {normType === 'levels' && (
+                      <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 dark:bg-muted/30 border border-border/60">
+                        <span className="text-xs font-semibold text-foreground">Level Display Style</span>
+                        <div className="inline-flex rounded-full bg-muted p-0.5 border border-border/60">
+                          {(['text', 'bar', 'dots'] as const).map((styleOpt) => (
+                            <button
+                              key={styleOpt}
+                              type="button"
+                              onClick={() => updateSection(sIdx, { levelStyle: styleOpt })}
+                              className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${
+                                (sec.levelStyle || 'text') === styleOpt
+                                  ? 'bg-background text-foreground shadow-xs'
+                                  : 'text-muted-foreground hover:text-foreground'
+                              }`}
+                            >
+                              {styleOpt === 'text' ? 'Simple Text' : styleOpt === 'bar' ? 'Progress Bar' : '5 Dots'}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                     {normType === 'statement' ? (
                       <div className="space-y-1.5">
                         <div className="flex items-center justify-between">
@@ -468,12 +489,12 @@ export const CustomSectionsEditor: React.FC<CustomSectionsEditorProps> = ({
                             {(sec.content || sec.items?.[0]?.description || '').length} chars
                           </span>
                         </div>
-                        <Textarea
+                        <RichTextEditor
                           value={sec.content || sec.items?.[0]?.description || ''}
-                          onChange={(e) => updateSection(sIdx, { content: e.target.value })}
+                          onChange={(html) => updateSection(sIdx, { content: html })}
                           placeholder="Write your custom statement, philosophy, or notes..."
-                          rows={4}
-                          className="text-xs leading-relaxed"
+                          minHeight="120px"
+                          sectionName={sec.title || 'Custom Statement'}
                         />
                       </div>
                     ) : (
@@ -731,12 +752,14 @@ export const CustomSectionsEditor: React.FC<CustomSectionsEditorProps> = ({
                                     />
                                   )}
                                 </div>
-                                <Textarea
+                                <RichTextEditor
                                   value={item.description || ''}
-                                  onChange={(e) => updateItem(sIdx, iIdx, { description: e.target.value })}
-                                  placeholder="Key highlights or summary (one bullet per line)..."
-                                  rows={3}
-                                  className="text-xs leading-relaxed"
+                                  onChange={(html) => updateItem(sIdx, iIdx, { description: html })}
+                                  placeholder="Key highlights or summary..."
+                                  minHeight="110px"
+                                  defaultBulletList={normType === 'timeline' || normType === 'showcase'}
+                                  sectionName={sec.title || activeOpt.label}
+                                  roleContext={item.title || ''}
                                 />
                               </div>
                             )}
