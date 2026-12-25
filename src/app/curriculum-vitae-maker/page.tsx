@@ -301,11 +301,11 @@ export default function CurriculumVitaeMakerPage() {
                 Looking for a non-academic corporate resume?
               </span>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
-                If applying for corporate or technical roles, use our <Link href="/generate-resume" className="text-emerald-700 dark:text-emerald-400 font-semibold underline underline-offset-2">Instant Resume Generator</Link> to craft pre-written bullet points, or check out our general <Link href="/cv-maker" className="text-emerald-700 dark:text-emerald-400 font-semibold underline underline-offset-2">CV Maker</Link> and <Link href="/free-resume-builder" className="text-emerald-700 dark:text-emerald-400 font-semibold underline underline-offset-2">Free Resume Builder</Link>.
+                If applying for corporate or technical roles, use our <Link href="/ai-resume-builder" className="text-emerald-700 dark:text-emerald-400 font-semibold underline underline-offset-2">AI Resume Builder</Link> for bullet-point suggestions, or check out our <Link href="/cv-maker" className="text-emerald-700 dark:text-emerald-400 font-semibold underline underline-offset-2">CV Maker</Link> and <Link href="/free-resume-builder" className="text-emerald-700 dark:text-emerald-400 font-semibold underline underline-offset-2">Free Resume Builder</Link>.
               </p>
             </div>
             <Link
-              href="/generate-resume"
+              href="/ai-resume-builder"
               className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-card border border-border text-xs font-bold text-slate-900 dark:text-white hover:border-emerald-500/40 transition shrink-0 shadow-xs"
             >
               <span>Instant Generator</span>

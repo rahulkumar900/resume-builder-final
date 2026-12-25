@@ -94,7 +94,7 @@ export function RxFooter() {
                 <Link href="/cv-maker">CV maker</Link>
               </li>
               <li>
-                <Link href="/download-resume-free-pdf">Free PDF download</Link>
+                <Link href="/free-resume-builder">Free PDF download</Link>
               </li>
             </ul>
           </div>

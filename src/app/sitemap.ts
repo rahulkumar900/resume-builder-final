@@ -29,18 +29,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
-      url: `${BASE_URL}/simple-resume-builder`,
-      lastModified: LAST_STATIC_UPDATE,
-      changeFrequency: 'daily',
-      priority: 1.0,
-    },
-    {
-      url: `${BASE_URL}/resume-maker`,
-      lastModified: LAST_STATIC_UPDATE,
-      changeFrequency: 'daily',
-      priority: 1.0,
-    },
-    {
       url: `${BASE_URL}/resume-builder-for-freshers`,
       lastModified: LAST_STATIC_UPDATE,
       changeFrequency: 'daily',
@@ -95,18 +83,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     },
     {
-      url: `${BASE_URL}/download-resume-free-pdf`,
-      lastModified: LAST_STATIC_UPDATE,
-      changeFrequency: 'daily',
-      priority: 0.95,
-    },
-    {
-      url: `${BASE_URL}/resume-format-download`,
-      lastModified: LAST_STATIC_UPDATE,
-      changeFrequency: 'daily',
-      priority: 0.95,
-    },
-    {
       url: `${BASE_URL}/ai-resume-builder`,
       lastModified: LAST_CONTENT_UPDATE,
       changeFrequency: 'daily',
@@ -127,12 +103,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${BASE_URL}/resume-editor`,
       lastModified: LAST_CONTENT_UPDATE,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/generate-resume`,
-      lastModified: LAST_STATIC_UPDATE,
       changeFrequency: 'weekly',
       priority: 0.9,
     },

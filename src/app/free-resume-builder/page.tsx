@@ -519,11 +519,11 @@ export default function FreeResumeBabuPage() {
                   Looking for quick AI generation or academic layouts?
                 </span>
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
-                  Short on time? Build an entire resume in under 5 minutes with our <Link href="/generate-resume" className="text-emerald-700 dark:text-emerald-400 font-semibold underline underline-offset-2">Instant Resume Generator</Link>. Applying for residency, professorship, or research fellowships? Switch to our <Link href="/curriculum-vitae-maker" className="text-emerald-700 dark:text-emerald-400 font-semibold underline underline-offset-2">Curriculum Vitae Maker</Link>.
+                  Short on time? Build an entire resume in minutes with our <Link href="/ai-resume-builder" className="text-emerald-700 dark:text-emerald-400 font-semibold underline underline-offset-2">AI Resume Builder</Link>. Applying for residency, professorship, or research fellowships? Switch to our <Link href="/curriculum-vitae-maker" className="text-emerald-700 dark:text-emerald-400 font-semibold underline underline-offset-2">Curriculum Vitae Maker</Link>.
                 </p>
               </div>
               <Link
-                href="/generate-resume"
+                href="/ai-resume-builder"
                 className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-card border border-border text-xs font-bold text-slate-900 dark:text-white hover:border-emerald-500/40 transition shrink-0 shadow-xs"
               >
                 <span>Instant Generator</span>

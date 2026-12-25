@@ -437,7 +437,7 @@ export default function CvMakerPage() {
                 Looking for alternative formats?
               </span>
               <p className="text-xs text-slate-600 dark:text-slate-400">
-                Explore our specialized <Link href="/curriculum-vitae-maker" className="text-emerald-700 dark:text-emerald-400 font-semibold underline underline-offset-2">Curriculum Vitae Maker</Link> for academic and medical positions, or use our <Link href="/generate-resume" className="text-emerald-700 dark:text-emerald-400 font-semibold underline underline-offset-2">Instant Resume Generator</Link> for fast corporate roles.
+                Explore our specialized <Link href="/curriculum-vitae-maker" className="text-emerald-700 dark:text-emerald-400 font-semibold underline underline-offset-2">Curriculum Vitae Maker</Link> for academic and medical positions, or use our <Link href="/ai-resume-builder" className="text-emerald-700 dark:text-emerald-400 font-semibold underline underline-offset-2">AI Resume Builder</Link> for fast corporate roles.
               </p>
             </div>
             <Link
