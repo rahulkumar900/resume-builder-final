@@ -61,7 +61,7 @@ export default function TemplatesShowcasePage() {
     '@type': 'CollectionPage',
     name: '30+ Free ATS-Friendly Resume Templates',
     description:
-      'Explore 30+ professionally engineered, ATS-compliant resume templates tested across Workday, Taleo, and Greenhouse with instant A4 pagination.',
+      'Explore 26 ATS-friendly resume templates designed for clean parsing across Workday, Taleo, and Greenhouse with live A4 pagination.',
     url: 'https://resumebabu.com/templates',
   };
 

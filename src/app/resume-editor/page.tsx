@@ -72,13 +72,6 @@ export default function ResumeEditorPage() {
       price: '0',
       priceCurrency: 'USD',
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '1720',
-      bestRating: '5',
-      worstRating: '1',
-    },
     description:
       'Real-time visual resume editor with live A4 rendering, section reordering, font styling, and automated ATS compatibility checking.',
   };

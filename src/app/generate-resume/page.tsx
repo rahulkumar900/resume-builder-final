@@ -21,7 +21,7 @@ import { TEMPLATES } from '@/lib/templates';
 export const metadata: Metadata = {
   title: 'Generate Resume: Free Online Resume Generator',
   description:
-    'Generate resume free online in 3 minutes. Free online resume generator with 30+ ATS templates, pre-written bullets, and instant vector PDF export.',
+    'Generate resume free online in 3 minutes. Free online resume generator with 26 ATS templates, pre-written bullets, and instant vector PDF export.',
   keywords: [
     'generate resume',
     'resume generator free',
@@ -75,13 +75,6 @@ export default function GenerateResumePage() {
       price: '0',
       priceCurrency: 'USD',
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '1460',
-      bestRating: '5',
-      worstRating: '1',
-    },
     description:
       'Fast automated resume generator that creates recruiter-ready resumes in under 5 minutes with free vector PDF export.',
   };
@@ -114,7 +107,7 @@ export default function GenerateResumePage() {
         name: 'How can I generate a resume online for free?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Simply select any of our 30+ ATS-compliant templates, enter your job title to receive pre-written bullet point suggestions, customize your details, and click download. You will get a high-resolution vector PDF in under 3 minutes with zero payment required.',
+          text: 'Simply select any of our 26 ATS-friendly templates, enter your job title for bullet suggestions, customize your details, and download a crisp vector PDF in under 3 minutes with zero payment required.',
         },
       },
       {

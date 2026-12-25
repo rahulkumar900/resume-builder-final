@@ -61,13 +61,6 @@ export default function ResumeBabuForFreshersPage() {
     url: 'https://resumebabu.com/resume-builder-for-freshers',
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'All',
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      ratingCount: '8450',
-      bestRating: '5',
-      worstRating: '1',
-    },
     offers: {
       '@type': 'Offer',
       price: '0',

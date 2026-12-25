@@ -88,13 +88,6 @@ export default function FreeResumeBabuPage() {
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '12480',
-      bestRating: '5',
-      worstRating: '1',
-    },
     description:
       'Free online resume builder and CV maker with zero paywalls, instant vector PDF downloads, and real-time ATS compatibility checking.',
   };
@@ -135,7 +128,7 @@ export default function FreeResumeBabuPage() {
         name: 'How do I create resume online free without a credit card?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'You can create resume online free by selecting any of our 30+ ATS templates, adding your work experience and skills with AI assistance, and clicking download. You never need to enter payment credentials or start an auto-renewing trial.',
+          text: 'You can create resume online free by selecting any of our 26 ATS templates, adding your work experience and skills with AI assistance, and clicking download. You never need to enter payment credentials or start an auto-renewing trial.',
         },
       },
       {

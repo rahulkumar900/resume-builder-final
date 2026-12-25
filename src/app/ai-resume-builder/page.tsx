@@ -62,13 +62,6 @@ export default function AiResumeBabuPage() {
       price: '0',
       priceCurrency: 'USD',
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '2410',
-      bestRating: '5',
-      worstRating: '1',
-    },
     description:
       'Free AI resume builder & AI resume writer that generates recruiter-grade bullet points with Google XYZ metrics and tailors resumes to job descriptions.',
   };

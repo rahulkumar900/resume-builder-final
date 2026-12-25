@@ -69,13 +69,6 @@ export default function CurriculumVitaeMakerPage() {
     name: 'Curriculum Vitae Academic & Medical Maker',
     operatingSystem: 'All Modern Web Browsers',
     applicationCategory: 'BusinessApplication',
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      ratingCount: '1180',
-      bestRating: '5',
-      worstRating: '1',
-    },
     offers: {
       '@type': 'Offer',
       price: '0',

@@ -69,13 +69,6 @@ export default function DownloadResumeFreePdfPage() {
     name: 'ResumeBabu Free PDF Download Engine',
     operatingSystem: 'All Modern Web Browsers',
     applicationCategory: 'BusinessApplication',
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      ratingCount: '1640',
-      bestRating: '5',
-      worstRating: '1',
-    },
     offers: {
       '@type': 'Offer',
       price: '0',

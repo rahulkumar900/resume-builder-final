@@ -115,11 +115,6 @@ export default async function CompetitorComparisonPage({ params }: PageProps) {
           priceCurrency: 'USD',
           availability: 'https://schema.org/InStock',
         },
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: '4.9',
-          reviewCount: '1240',
-        },
       },
       {
         '@type': 'FAQPage',

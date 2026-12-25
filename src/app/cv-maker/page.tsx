@@ -72,13 +72,6 @@ export default function CvMakerPage() {
     name: 'ResumeBabu Corporate & International CV Maker',
     operatingSystem: 'All Modern Web Browsers',
     applicationCategory: 'BusinessApplication',
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      ratingCount: '1420',
-      bestRating: '5',
-      worstRating: '1',
-    },
     offers: {
       '@type': 'Offer',
       price: '0',
@@ -207,7 +200,7 @@ export default function CvMakerPage() {
             </h1>
 
             <p className="mt-6 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto font-sans leading-relaxed">
-              The premier CV maker free for job seekers. Create CV online free with our intuitive CV builder free, choose from 30+ ATS friendly CV templates, format multi-page A4 layouts, and download vector PDFs with zero paywalls.
+              Build a clean CV for UK, European, Indian, and Gulf job applications. Choose from 26 ATS-friendly A4 templates with multi-page layout support and download a free selectable PDF—no paywalls or watermarks.
             </p>
 
             <div className="mt-8 flex flex-wrap justify-center gap-4">

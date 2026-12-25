@@ -82,13 +82,6 @@ export default function SimpleResumeBabuPage() {
       price: '0',
       priceCurrency: 'USD',
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '1680',
-      bestRating: '5',
-      worstRating: '1',
-    },
     featureList: [
       'Minimalist single-column and clean typography layouts',
       'Automated A4 single-page budget and overflow protection',

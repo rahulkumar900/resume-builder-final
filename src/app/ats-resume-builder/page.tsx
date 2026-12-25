@@ -84,13 +84,6 @@ export default function AtsResumeBabuPage() {
       price: '0',
       priceCurrency: 'USD',
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '1920',
-      bestRating: '5',
-      worstRating: '1',
-    },
     featureList: [
       'Semantic single and hybrid column parsing structure',
       'Real-time job description keyword match scoring',
@@ -160,7 +153,7 @@ export default function AtsResumeBabuPage() {
         name: 'Why choose ResumeBabu over Rezi or Novorésumé?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'While Rezi and Novorésumé gate vector PDF downloads, multi-page layouts, or keyword matching behind $19.99–$29/month subscriptions, ResumeBabu offers 100% free unlimited vector PDF exports, 30+ ATS templates, live A4 pagination, and instant job description matching with zero paywalls.',
+          text: 'While Rezi and Novorésumé gate vector PDF downloads, multi-page layouts, or keyword matching behind $19.99–$29/month subscriptions, ResumeBabu offers 100% free unlimited vector PDF exports, 26 ATS templates, live A4 pagination, and instant job description matching with zero paywalls.',
         },
       },
       {
@@ -560,7 +553,7 @@ export default function AtsResumeBabuPage() {
                 Certified ATS Compliant Resume Templates &amp; CV Formats<span className="text-emerald-700 dark:text-emerald-400">.</span>
               </h2>
               <p className="text-base text-slate-600 dark:text-slate-400 mt-2 font-sans">
-                Browse 30+ ATS friendly resume templates and ATS friendly CV templates engineered with semantic tags and linear column ordering.
+                Browse 26 ATS-friendly resume and CV templates built with semantic HTML and a clean single-direction reading order.
               </p>
             </div>
             <Link
@@ -667,7 +660,7 @@ export default function AtsResumeBabuPage() {
                   Why choose ResumeBabu over Rezi or Novor&eacute;sum&eacute;?
                 </h3>
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed pl-6 font-sans">
-                  While Rezi and Novor&eacute;sum&eacute; gate vector PDF downloads, multi-page layouts, or keyword matching behind $19.99&ndash;$29/month subscriptions, ResumeBabu offers 100% free unlimited vector PDF exports, 30+ ATS templates, live A4 pagination, and instant job description matching with zero paywalls.
+                  While Rezi and Novor&eacute;sum&eacute; gate vector PDF downloads, multi-page layouts, or keyword matching behind $19.99&ndash;$29/month subscriptions, ResumeBabu offers 100% free unlimited vector PDF exports, 26 ATS templates, live A4 pagination, and instant job description matching with zero paywalls.
                 </p>
               </div>
 

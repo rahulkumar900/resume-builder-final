@@ -84,7 +84,7 @@ export default function Image() {
               margin: 0,
             }}
           >
-            30+ recruiter-approved templates, real-time A4 GhostDOM page splitting, vector PDF export, and zero hidden paywalls.
+            26 recruiter-ready templates, real-time A4 pagination, clean PDF export, and zero hidden paywalls.
           </p>
         </div>
 

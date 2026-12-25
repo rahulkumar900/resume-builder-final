@@ -83,13 +83,6 @@ export default function StudentResumeBabuPage() {
       price: '0',
       priceCurrency: 'USD',
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '1540',
-      bestRating: '5',
-      worstRating: '1',
-    },
     featureList: [
       'Tailored coursework, club leadership, and volunteer work sections',
       'Automatic A4 single-page budget protection',

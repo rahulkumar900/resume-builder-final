@@ -84,13 +84,6 @@ export default function ResumeFormatDownloadPage() {
       price: '0',
       priceCurrency: 'USD',
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '1850',
-      bestRating: '5',
-      worstRating: '1',
-    },
     featureList: [
       'Pre-formatted layouts for IT, corporate, freshers, and executive jobs',
       'Instant vector PDF download with selectable text layers',

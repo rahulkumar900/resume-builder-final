@@ -24,7 +24,7 @@ import { TEMPLATES } from '@/lib/templates';
 export const metadata: Metadata = {
   title: 'Free Resume Maker Online in 3 Minutes',
   description:
-    'Free online resume maker with 30+ ATS templates. Create, edit, and download your professional resume in minutes without watermarks or credit cards.',
+    'Free online resume maker with 26 ATS templates. Create, edit, and download your professional resume in minutes without watermarks or credit cards.',
   keywords: [
     'resume maker',
     'resume maker free',
@@ -82,13 +82,6 @@ export default function ResumeMakerPage() {
       price: '0',
       priceCurrency: 'USD',
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '2140',
-      bestRating: '5',
-      worstRating: '1',
-    },
     featureList: [
       'Interactive 3-minute resume maker',
       'Real-time A4 page break visualizer',
@@ -134,7 +127,7 @@ export default function ResumeMakerPage() {
         name: 'How do I make resume online free with instant PDF export?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'To make resume online free, choose any of our 30+ ATS templates, fill in your background with AI bullet assistance, and download your crisp vector PDF immediately in under 3 minutes with zero fees.',
+          text: 'To make a resume online for free, choose any of our 26 ATS templates, fill in your experience with bullet suggestions, and download a crisp PDF in minutes with zero fees.',
         },
       },
       {

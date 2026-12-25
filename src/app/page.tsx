@@ -51,7 +51,7 @@ const softwareApplicationSchema = {
     availability: 'https://schema.org/InStock',
   },
   description:
-    'Free online resume builder with real-time A4 pagination, 30+ ATS templates, and instant 1200 DPI vector PDF downloads with zero watermarks.',
+    'Free online resume builder with real-time A4 pagination, 26 ATS templates, and instant 1200 DPI vector PDF downloads with zero watermarks.',
 };
 
 const faqStructuredData = {

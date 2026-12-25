@@ -80,13 +80,6 @@ export default function BTechResumeBabuPage() {
     url: 'https://resumebabu.com/btech-resume-builder',
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'All',
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '5840',
-      bestRating: '5',
-      worstRating: '1',
-    },
     offers: {
       '@type': 'Offer',
       price: '0',
