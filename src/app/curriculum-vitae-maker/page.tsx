@@ -19,9 +19,9 @@ import { Footer } from '@/components/dashboard/Footer';
 import { TEMPLATES } from '@/lib/templates';
 
 export const metadata: Metadata = {
-  title: 'Curriculum Vitae Maker: Academic & Medical',
+  title: 'Academic & Medical Curriculum Vitae (CV) Maker',
   description:
-    'Free curriculum vitae maker for academic and medical CVs. Multi-page A4 formatting for publications, grants, and 100% free vector PDF downloads.',
+    'Free curriculum vitae maker for PhD, research, academic, and medical CVs. Multi-page A4 layouts for publications, grants, and teaching roles—free PDF export.',
   keywords: [
     'curriculum vitae maker',
     'curriculum vitae format',

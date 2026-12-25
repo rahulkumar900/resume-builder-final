@@ -21,9 +21,9 @@ import { Footer } from '@/components/dashboard/Footer';
 import { TEMPLATES } from '@/lib/templates';
 
 export const metadata: Metadata = {
-  title: 'Free CV Maker Online: Curriculum Vitae PDF',
+  title: 'Free CV Maker Online for Corporate & Global Jobs',
   description:
-    'Free CV maker online. Create professional curriculum vitae with 30+ ATS friendly CV templates, multi-page A4 support, and free vector PDF downloads.',
+    'Build a job-ready corporate CV for UK, Europe, India, and Gulf applications. Choose from 26 ATS-friendly A4 templates and download a free selectable PDF.',
   keywords: [
     'cv maker',
     'curriculum vitae maker',
@@ -38,9 +38,9 @@ export const metadata: Metadata = {
     'build cv online free'
   ],
   openGraph: {
-    title: 'Free CV Maker Online: Curriculum Vitae PDF | ResumeBabu',
+    title: 'Free CV Maker Online for Corporate & Global Jobs | ResumeBabu',
     description:
-      'Format professional CVs for UK, Europe, academic, and international applications. Zero paywalls, free vector PDF download.',
+      'Build job-ready CVs for UK, Europe, India, and Gulf roles. Zero paywalls, free selectable A4 PDF export.',
     type: 'website',
     url: 'https://resumebabu.com/cv-maker',
     images: [
@@ -55,9 +55,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free CV Maker Online: Curriculum Vitae PDF | ResumeBabu',
+    title: 'Free CV Maker Online for Corporate & Global Jobs | ResumeBabu',
     description:
-      'Format professional CVs for UK, Europe, academic, and international applications. Zero paywalls, free vector PDF download.',
+      'Build job-ready CVs for UK, Europe, India, and Gulf roles. Zero paywalls, free selectable A4 PDF export.',
     images: ['https://resumebabu.com/og-image.png'],
   },
   alternates: {
@@ -69,7 +69,7 @@ export default function CvMakerPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: 'ResumeBabu CV Maker & Curriculum Vitae Creator',
+    name: 'ResumeBabu Corporate & International CV Maker',
     operatingSystem: 'All Modern Web Browsers',
     applicationCategory: 'BusinessApplication',
     aggregateRating: {
@@ -86,7 +86,7 @@ export default function CvMakerPage() {
       availability: 'https://schema.org/InStock',
     },
     description:
-      'Multi-page CV builder for international, executive, and academic roles with clean A4 formatting and ATS-friendly exports.',
+      'Multi-page CV builder for UK, Europe, India, Gulf, and executive job applications with clean A4 formatting and ATS-friendly exports.',
   };
 
   const breadcrumbJsonLd = {

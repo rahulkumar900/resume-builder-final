@@ -20,9 +20,9 @@ import { Navbar } from '@/components/dashboard/Navbar';
 import { Footer } from '@/components/dashboard/Footer';
 
 export const metadata: Metadata = {
-  title: 'Free Online Resume Editor: A4 WYSIWYG',
+  title: 'Online Resume Editor: Edit & Update Your Resume Free',
   description:
-    'Edit your resume online with real-time A4 preview, dynamic section reordering, font styling, and instant vector PDF downloads with zero paywalls.',
+    'Edit and update your existing resume online with live A4 preview, drag-and-drop sections, typography controls, and free selectable PDF export.',
   keywords: [
     'resume editor',
     'resume editor online',
@@ -33,9 +33,9 @@ export const metadata: Metadata = {
     'free resume maker and editor'
   ],
   openGraph: {
-    title: 'Free Online Resume Editor | Real-Time A4 Visual Editing',
+    title: 'Online Resume Editor: Edit & Update Your Resume Free',
     description:
-      'Customize sections, typography, colors, and margins with real-time A4 preview and instant ATS error scanning.',
+      'Click directly on your resume to edit text, reorder sections, switch fonts, and adjust margins with live A4 preview.',
     type: 'website',
     url: 'https://resumebabu.com/resume-editor',
     images: [
@@ -50,9 +50,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free Online Resume Editor | Real-Time A4 Visual Editing',
+    title: 'Online Resume Editor: Edit & Update Your Resume Free',
     description:
-      'Customize sections, typography, colors, and margins with real-time A4 preview and instant ATS error scanning.',
+      'Click directly on your resume to edit text, reorder sections, switch fonts, and adjust margins with live A4 preview.',
     images: ['https://resumebabu.com/og-image.png'],
   },
   alternates: {
