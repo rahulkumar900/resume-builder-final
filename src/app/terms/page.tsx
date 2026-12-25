@@ -3,16 +3,16 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { Navbar } from '@/components/dashboard/Navbar';
 import { Footer } from '@/components/dashboard/Footer';
-import { ShieldCheck, FileText, ArrowRight, CheckCircle2, AlertCircle, HelpCircle } from 'lucide-react';
+import { FileText, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
   description:
-    'Read the terms of service and user agreement for ResumeBabu. Learn about your intellectual property rights, data ownership, and acceptable use terms.',
+    'Plain-English terms for using ResumeBabu: you own your resume content, downloads are free without watermarks, and you are responsible for verifying your details.',
   openGraph: {
     title: 'Terms of Service | ResumeBabu',
     description:
-      'Read the terms of service and user agreement for ResumeBabu.',
+      'Plain-English terms for using ResumeBabu. You own your resume content and exported files.',
     type: 'website',
     url: 'https://resumebabu.com/terms',
     images: [
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Terms of Service | ResumeBabu',
     description:
-      'Read the terms of service and user agreement for ResumeBabu.',
+      'Plain-English terms for using ResumeBabu. You own your resume content and exported files.',
     images: ['https://resumebabu.com/og-image.png'],
   },
   alternates: {
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 };
 
 export default function TermsPage() {
-  const lastUpdated = 'October 1, 2026';
+  const lastUpdated = 'December 25, 2026';
 
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
@@ -75,18 +75,18 @@ export default function TermsPage() {
           <div className="max-w-4xl mx-auto px-4 sm:px-8 text-center">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100/80 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-300 text-xs font-mono font-medium shadow-2xs mb-6">
               <FileText className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
-              <span>Legal &amp; User Agreement</span>
+              <span>Terms of Service</span>
             </div>
             <h1 className="font-serif text-4xl sm:text-6xl font-normal tracking-tight text-slate-900 dark:text-white leading-[1.08] max-w-4xl mx-auto">
-              Our fair &amp; transparent{' '}
-              <span className="italic font-serif text-emerald-700 dark:text-emerald-400 font-medium">terms of service</span>.
+              Simple, clear{' '}
+              <span className="italic font-serif text-emerald-700 dark:text-emerald-400 font-medium">terms</span>.
             </h1>
             <p className="mt-4 text-xs sm:text-sm font-mono text-slate-500 dark:text-slate-400">
-              Last updated: <span className="font-semibold text-slate-700 dark:text-slate-300">{lastUpdated}</span> &bull; Effective immediately upon account creation or service use.
+              Last updated: <span className="font-semibold text-slate-700 dark:text-slate-300">{lastUpdated}</span>
             </p>
 
             <div className="mt-8 p-5 rounded-2xl bg-card/90 border border-emerald-500/30 dark:border-emerald-800/60 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-medium shadow-xs text-left">
-              <strong className="text-slate-900 dark:text-white">Quick Summary:</strong> You own 100% of your resume content, uploaded materials, and exported PDF documents. We provide an intelligent builder, ATS diagnostics, and AI suggestions. We will never hold your resume hostage behind watermark ransom paywalls.
+              <strong className="text-slate-900 dark:text-white">Short version:</strong> Everything you write in your resume belongs to you. We provide the editor, 26 templates, ATS checks, and PDF/Word exports—free without watermarks. Just use the site honestly, double-check any AI suggestions before applying, and don&apos;t try to break or scrape our servers.
             </div>
           </div>
         </section>
@@ -97,136 +97,126 @@ export default function TermsPage() {
             {/* Section 1 */}
             <section className="space-y-3">
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <span className="text-emerald-700 dark:text-emerald-400">1.</span> Acceptance of Terms
+                <span className="text-emerald-700 dark:text-emerald-400">1.</span> Using ResumeBabu
               </h2>
               <p>
-                By accessing, browsing, or using the ResumeBabu platform (&quot;Service&quot;, &quot;Platform&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;), you agree to be bound by these Terms of Service (&quot;Terms&quot;) and our Privacy Policy. If you do not agree to these Terms, please do not use our Service.
-              </p>
-              <p>
-                These Terms apply to all visitors, registered users, job seekers, and any other parties who access or use the Service.
+                When you use ResumeBabu (resumebabu.com), you agree to these terms and our{' '}
+                <Link href="/privacy" className="text-emerald-700 dark:text-emerald-400 underline underline-offset-2">
+                  Privacy Policy
+                </Link>
+                . If you don&apos;t agree with them, please don&apos;t use the site.
               </p>
             </section>
 
             {/* Section 2 */}
             <section className="space-y-3">
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <span className="text-emerald-700 dark:text-emerald-400">2.</span> Service Description
+                <span className="text-emerald-700 dark:text-emerald-400">2.</span> What the site gives you
               </h2>
-              <p>
-                ResumeBabu provides software tools enabling users to design, format, audit, optimize, and export professional resumes, curriculum vitae (CVs), and job applications. Core features include:
-              </p>
+              <p>ResumeBabu lets you build, edit, check, and download resumes or CVs in your browser:</p>
               <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
-                <li>Dynamic A4 multi-page pagination engine with vector PDF export.</li>
-                <li>Applicant Tracking System (ATS) compatibility analysis and diagnostic scoring.</li>
-                <li>Job description keyword extraction and resume-matching suggestions.</li>
-                <li>AI-assisted content suggestions, STAR bullet rewriters, and formatting helpers.</li>
-                <li>Pre-configured layout templates tailored for tech, executive, academic, and fresher roles.</li>
+                <li>Form mode and direct Canvas editing on A4 or Letter pages.</li>
+                <li>26 single-column, two-column, and creative resume templates.</li>
+                <li>ATS formatting checks and job-description keyword matching.</li>
+                <li>Optional AI writing suggestions powered by Google&apos;s Gemini API.</li>
+                <li>Free PDF and Word (.docx) downloads with no watermark.</li>
               </ul>
             </section>
 
             {/* Section 3 */}
             <section className="space-y-3">
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <span className="text-emerald-700 dark:text-emerald-400">3.</span> Intellectual Property &amp; Content Ownership
+                <span className="text-emerald-700 dark:text-emerald-400">3.</span> Who owns what
               </h2>
               <div className="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 text-emerald-900 dark:text-emerald-200 text-xs font-medium space-y-1">
                 <div className="font-bold flex items-center gap-1.5 text-emerald-800 dark:text-emerald-300">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                  Your Resumes Belong to You
+                  Your resume content is yours
                 </div>
                 <p>
-                  You retain complete, exclusive ownership of all text, work experience, career milestones, personal contact details, images, and documents you input or generate through ResumeBabu.
+                  You keep full ownership of everything you type, paste, upload, or export—including your contact details, work history, projects, and photos.
                 </p>
               </div>
               <p>
-                ResumeBabu claims zero ownership rights over your personal resume data. By using the platform, you grant us only the limited, temporary license necessary to process, format, paginate, and generate your requested PDF files.
+                We only process your content to display, save (if you sign in), check, and export your resume when you ask. We do not claim rights over your career history.
               </p>
               <p>
-                The platform software, interface design, code, typography configurations, templates, graphics, algorithms, and logos are the proprietary property of ResumeBabu and protected by intellectual property laws.
+                The ResumeBabu codebase, template designs, site layout, and branding belong to ResumeBabu. Please don&apos;t copy or resell our templates or app as your own product.
               </p>
             </section>
 
             {/* Section 4 */}
             <section className="space-y-3">
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <span className="text-emerald-700 dark:text-emerald-400">4.</span> Acceptable Use Policy
+                <span className="text-emerald-700 dark:text-emerald-400">4.</span> Fair use rules
               </h2>
-              <p>
-                You agree to use ResumeBabu solely for lawful personal or professional recruitment purposes. You agree NOT to:
-              </p>
+              <p>Please use ResumeBabu for real job applications and personal career prep. Don&apos;t:</p>
               <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
-                <li>Create fraudulent, defamatory, impersonating, or intentionally misleading resumes.</li>
-                <li>Reverse-engineer, decompile, crawl, or scrape our platform or template structures.</li>
-                <li>Abuse, overload, or disrupt our AI generation APIs or server infrastructure.</li>
-                <li>Use our tools to generate spam, automated unsolicited applications, or harmful content.</li>
-                <li>Attempt to bypass security features, rate limits, or access controls.</li>
+                <li>Create fake or impersonating resumes intended to deceive employers.</li>
+                <li>Scrape, copy, or reverse-engineer our templates or backend APIs.</li>
+                <li>Hammer our AI endpoints or PDF generator with automated traffic or spam.</li>
+                <li>Try to bypass rate limits, authentication, or security controls.</li>
               </ul>
             </section>
 
             {/* Section 5 */}
             <section className="space-y-3">
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <span className="text-emerald-700 dark:text-emerald-400">5.</span> Free Tier &amp; Pro Subscriptions
+                <span className="text-emerald-700 dark:text-emerald-400">5.</span> Free access &amp; future changes
               </h2>
               <p>
-                <strong>Free Forever Features:</strong> The core resume builder, selection of standard templates, real-time A4 pagination, and vector PDF exports are completely free of charge. We do not demand credit card information or add watermarks to your downloads.
-              </p>
-              <p>
-                <strong>Pro Upgrades:</strong> Optional paid plans provide enhanced capabilities such as unlimited AI bullet rewrites, deep multi-page ATS audits, and priority rendering. Paid subscriptions are billed in advance on a recurring monthly or annual basis, and can be cancelled at any time through your dashboard with no cancellation penalties.
+                Building resumes, switching between our templates, running ATS checks, and downloading PDF/Word files are free today with no credit card required and no watermark. If we ever introduce optional paid features later, we will clearly label them before asking for payment—we won&apos;t lock existing free downloads behind a surprise paywall.
               </p>
             </section>
 
             {/* Section 6 */}
             <section className="space-y-3">
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <span className="text-emerald-700 dark:text-emerald-400">6.</span> AI Assistance &amp; Employment Disclaimer
+                <span className="text-emerald-700 dark:text-emerald-400">6.</span> AI suggestions &amp; job results
               </h2>
               <div className="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-amber-900 dark:text-amber-200 text-xs space-y-1">
                 <div className="font-bold flex items-center gap-1.5 text-amber-800 dark:text-amber-300">
                   <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-                  Important Disclaimer
+                  Read before you send
                 </div>
                 <p>
-                  ResumeBabu provides automated formatting, keyword detection, and AI recommendations to improve your application quality. However, we do NOT guarantee job interviews, employment offers, or hiring outcomes.
+                  AI can occasionally invent numbers, rephrase skills inaccurately, or exaggerate scope. Always review every line before sending a resume to an employer.
                 </p>
               </div>
               <p>
-                You are solely responsible for verifying the factual accuracy, truthfulness, and completeness of all information included in your resume before submitting it to employers.
+                ResumeBabu helps you write and format a stronger application, but we cannot guarantee interviews, shortlists, or job offers.
               </p>
             </section>
 
             {/* Section 7 */}
             <section className="space-y-3">
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <span className="text-emerald-700 dark:text-emerald-400">7.</span> Limitation of Liability
+                <span className="text-emerald-700 dark:text-emerald-400">7.</span> Liability &amp; availability
               </h2>
               <p>
-                To the maximum extent permitted by applicable law, ResumeBabu, its founders, and affiliates shall not be liable for any indirect, incidental, punitive, or consequential damages resulting from your use or inability to use the service, including application rejection, lost job opportunities, or system downtime.
+                We work hard to keep ResumeBabu accurate and online, but the service is provided &quot;as is.&quot; To the extent allowed by law, we aren&apos;t liable for indirect losses such as missed deadlines, rejected applications, or temporary downtime. Because browser storage can be cleared by your device, keep a downloaded PDF copy of any resume you care about.
               </p>
             </section>
 
             {/* Section 8 */}
             <section className="space-y-3">
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <span className="text-emerald-700 dark:text-emerald-400">8.</span> Account Termination &amp; Data Deletion
+                <span className="text-emerald-700 dark:text-emerald-400">8.</span> Deleting your account &amp; governing law
               </h2>
               <p>
-                You may discontinue your use of ResumeBabu at any time. You have the full right to delete your resumes, clear locally cached drafts, or request total account erasure by contacting support or via your user settings.
+                You can stop using ResumeBabu at any time. Delete local drafts from your browser or dashboard, or email us to remove a signed-in account. These terms are governed by the laws of India.
               </p>
             </section>
 
             {/* Section 9 */}
             <section className="space-y-3">
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <span className="text-emerald-700 dark:text-emerald-400">9.</span> Contact Information
+                <span className="text-emerald-700 dark:text-emerald-400">9.</span> Contact
               </h2>
-              <p>
-                If you have questions regarding these Terms of Service, please reach out to our legal and support team:
-              </p>
+              <p>Questions about these terms? Send us a note:</p>
               <div className="p-4 rounded-xl bg-[#F8F7F3] dark:bg-[#161512] border border-border text-xs font-mono space-y-1">
-                <div><strong className="text-slate-900 dark:text-white">Email:</strong> legal@resumebabu.com</div>
+                <div><strong className="text-slate-900 dark:text-white">Legal:</strong> legal@resumebabu.com</div>
                 <div><strong className="text-slate-900 dark:text-white">Support:</strong> support@resumebabu.com</div>
-                <div><strong className="text-slate-900 dark:text-white">Address:</strong> ResumeBabu Technologies, Bengaluru, Karnataka, India</div>
               </div>
             </section>
           </div>
@@ -234,9 +224,9 @@ export default function TermsPage() {
           {/* Quick Action Card */}
           <div className="mt-16 relative overflow-hidden rounded-3xl bg-card/90 border border-border p-8 sm:p-14 text-center shadow-xs">
             <div className="absolute inset-0 pointer-events-none -z-10 bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgba(16,185,129,0.08),rgba(248,247,243,0))] dark:bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgba(16,185,129,0.06),rgba(16,15,12,0))]" />
-            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-2">Ready to build your ATS-friendly resume<span className="text-emerald-700 dark:text-emerald-400">?</span></h3>
+            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-2">Ready to build your resume<span className="text-emerald-700 dark:text-emerald-400">?</span></h3>
             <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto mb-6">
-              Create and download a recruiter-tested vector PDF in minutes. No credit card required.
+              Pick a template and download a clean PDF in minutes. No credit card required.
             </p>
             <Link
               href="/create"

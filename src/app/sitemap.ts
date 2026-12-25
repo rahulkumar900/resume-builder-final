@@ -186,13 +186,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE_URL}/privacy`,
-      lastModified: LAST_STATIC_UPDATE,
+      lastModified: LAST_CONTENT_UPDATE,
       changeFrequency: 'yearly',
       priority: 0.7,
     },
     {
       url: `${BASE_URL}/terms`,
-      lastModified: LAST_STATIC_UPDATE,
+      lastModified: LAST_CONTENT_UPDATE,
       changeFrequency: 'yearly',
       priority: 0.7,
     },

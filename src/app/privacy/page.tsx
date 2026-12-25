@@ -3,16 +3,16 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { Navbar } from '@/components/dashboard/Navbar';
 import { Footer } from '@/components/dashboard/Footer';
-import { ShieldCheck, Lock, CheckCircle2, ArrowRight, Eye, Server, RefreshCw } from 'lucide-react';
+import { ShieldCheck, Lock, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy & Data Security',
+  title: 'Privacy Policy',
   description:
-    'Learn how ResumeBabu protects your resume data and privacy. We do not sell your personal information or train public AI models on your private resumes.',
+    'Plain-English privacy policy for ResumeBabu: what data stays in your browser, what syncs when you sign in, how AI requests work, and how to delete your account.',
   openGraph: {
-    title: 'Privacy Policy & Data Security | ResumeBabu',
+    title: 'Privacy Policy | ResumeBabu',
     description:
-      'Learn how ResumeBabu protects your resume data and privacy. We do not sell your personal information.',
+      'Plain-English privacy policy for ResumeBabu. We do not sell your personal information or your resume history.',
     type: 'website',
     url: 'https://resumebabu.com/privacy',
     images: [
@@ -27,9 +27,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Privacy Policy & Data Security | ResumeBabu',
+    title: 'Privacy Policy | ResumeBabu',
     description:
-      'Learn how ResumeBabu protects your resume data and privacy. We do not sell your personal information.',
+      'Plain-English privacy policy for ResumeBabu. We do not sell your personal information or your resume history.',
     images: ['https://resumebabu.com/og-image.png'],
   },
   alternates: {
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPage() {
-  const lastUpdated = 'October 1, 2026';
+  const lastUpdated = 'December 25, 2026';
 
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
@@ -75,18 +75,18 @@ export default function PrivacyPage() {
           <div className="max-w-4xl mx-auto px-4 sm:px-8 text-center">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100/80 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-300 text-xs font-mono font-medium shadow-2xs mb-6">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
-              <span>Data Protection &amp; Confidentiality</span>
+              <span>Privacy Policy</span>
             </div>
             <h1 className="font-serif text-4xl sm:text-6xl font-normal tracking-tight text-slate-900 dark:text-white leading-[1.08] max-w-4xl mx-auto">
-              Our commitment to your{' '}
-              <span className="italic font-serif text-emerald-700 dark:text-emerald-400 font-medium">privacy</span>.
+              How we handle your{' '}
+              <span className="italic font-serif text-emerald-700 dark:text-emerald-400 font-medium">data</span>.
             </h1>
             <p className="mt-4 text-xs sm:text-sm font-mono text-slate-500 dark:text-slate-400">
-              Last updated: <span className="font-semibold text-slate-700 dark:text-slate-300">{lastUpdated}</span> &bull; Compliant with global privacy standards &amp; Indian DPDP Act.
+              Last updated: <span className="font-semibold text-slate-700 dark:text-slate-300">{lastUpdated}</span>
             </p>
 
             <div className="mt-8 p-5 rounded-2xl bg-card/90 border border-emerald-500/30 dark:border-emerald-800/60 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-medium shadow-xs text-left">
-              <strong className="text-slate-900 dark:text-white">Core Privacy Commitment:</strong> We never sell your personal data or resume history. Your resume content is strictly confidential and is <u>never used to train public generative AI foundation models</u> without explicit consent.
+              <strong className="text-slate-900 dark:text-white">Short version:</strong> You can build and download resumes without creating an account—drafts save in your own browser storage. If you sign in, we store your resumes so they sync across devices. We never sell your personal details, phone number, or resume text to recruiters or ad networks.
             </div>
           </div>
         </section>
@@ -97,27 +97,27 @@ export default function PrivacyPage() {
             {/* Section 1 */}
             <section className="space-y-3">
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <span className="text-emerald-700 dark:text-emerald-400">1.</span> Information We Collect
+                <span className="text-emerald-700 dark:text-emerald-400">1.</span> What data we handle
               </h2>
               <p>
-                We collect only the minimum necessary information required to generate, format, and audit your resume:
+                ResumeBabu only handles the information needed to build, check, and export your resume:
               </p>
               <div className="space-y-2.5 text-xs text-slate-600 dark:text-slate-400 pl-1">
                 <div className="p-3.5 rounded-xl bg-[#F8F7F3] dark:bg-[#161512] border border-border">
-                  <strong className="text-slate-900 dark:text-white block mb-0.5">A. Account Credentials:</strong>
-                  When you sign up or log in, we collect your email address and optional profile name via our secure authentication provider.
+                  <strong className="text-slate-900 dark:text-white block mb-0.5">Account info (optional):</strong>
+                  If you choose to sign in to sync your drafts across devices, we store your email address and basic profile name through Supabase Auth.
                 </div>
                 <div className="p-3.5 rounded-xl bg-[#F8F7F3] dark:bg-[#161512] border border-border">
-                  <strong className="text-slate-900 dark:text-white block mb-0.5">B. Resume Content:</strong>
-                  Personal contact information (phone, email, links), employment history, education milestones, skills, project summaries, and certifications you explicitly type or import.
+                  <strong className="text-slate-900 dark:text-white block mb-0.5">Resume drafts:</strong>
+                  Your name, contact details, work history, education, skills, projects, and anything else you type or import. If you are not signed in, drafts stay in your browser&apos;s local storage.
                 </div>
                 <div className="p-3.5 rounded-xl bg-[#F8F7F3] dark:bg-[#161512] border border-border">
-                  <strong className="text-slate-900 dark:text-white block mb-0.5">C. Target Job Descriptions:</strong>
-                  Job text you paste into our Job Tailor or ATS Matcher to calculate skill gap scores.
+                  <strong className="text-slate-900 dark:text-white block mb-0.5">Job descriptions you paste:</strong>
+                  When you run the JD Match or ATS check, we process the job text you paste to highlight missing keywords and phrasing gaps.
                 </div>
                 <div className="p-3.5 rounded-xl bg-[#F8F7F3] dark:bg-[#161512] border border-border">
-                  <strong className="text-slate-900 dark:text-white block mb-0.5">D. Anonymous Telemetry:</strong>
-                  Standard technical logs (browser type, device screen dimensions, error crash logs) to optimize page rendering and performance.
+                  <strong className="text-slate-900 dark:text-white block mb-0.5">Basic error &amp; server logs:</strong>
+                  Standard technical details like browser type, page path, and error messages so we can debug crashes and keep the editor fast.
                 </div>
               </div>
             </section>
@@ -125,33 +125,35 @@ export default function PrivacyPage() {
             {/* Section 2 */}
             <section className="space-y-3">
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <span className="text-emerald-700 dark:text-emerald-400">2.</span> How We Use Your Information
+                <span className="text-emerald-700 dark:text-emerald-400">2.</span> What we use it for
               </h2>
-              <p>Your information is used strictly to power the core services you request:</p>
               <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
-                <li>Generating and rendering pixel-perfect vector A4 PDFs.</li>
-                <li>Executing real-time ATS keyword matching and parsing diagnostic tests.</li>
-                <li>Delivering section-specific AI rewriters and bullet point optimizations.</li>
-                <li>Saving your resume drafts locally in your browser and syncing across devices when logged in.</li>
-                <li>Responding to your customer support requests and bug reports.</li>
+                <li>Rendering A4/Letter resume previews and generating downloadable PDF and Word files.</li>
+                <li>Running ATS formatting checks and comparing your resume against a job description.</li>
+                <li>Returning bullet-point or summary rewrite suggestions when you click an AI button.</li>
+                <li>Saving drafts locally and syncing them to your account if you sign in.</li>
+                <li>Replying when you email us for help or report a bug.</li>
               </ul>
+              <p className="text-xs text-slate-600 dark:text-slate-400">
+                We do not sell your resume data, rent email lists, or share your contact details with third-party recruiters.
+              </p>
             </section>
 
             {/* Section 3 */}
             <section className="space-y-3">
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <span className="text-emerald-700 dark:text-emerald-400">3.</span> AI Privacy &amp; Data Safeguards
+                <span className="text-emerald-700 dark:text-emerald-400">3.</span> How AI features handle your text
               </h2>
               <div className="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800/60 text-slate-800 dark:text-slate-200 text-xs sm:text-sm space-y-2">
                 <div className="font-bold flex items-center gap-1.5 text-emerald-900 dark:text-emerald-300">
                   <Lock className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
-                  Enterprise AI Boundary Guarantee
+                  Sent only when you ask
                 </div>
                 <p>
-                  When you use our AI features (such as STAR bullet optimization or JD tailoring), the content snippet is transmitted over TLS 1.3 encrypted connections directly to enterprise API endpoints.
+                  We only send resume snippets to Google&apos;s Gemini API when you explicitly click an AI action (like rewrite suggestions or job tailoring). Editing your resume in Form or Canvas mode does not call the AI API.
                 </p>
-                <p>
-                  <strong>No Model Training:</strong> Under our enterprise agreements, your personal career history, contact details, and custom bullet points are <u>zero-retention</u> and are not used by AI providers to train public models.
+                <p className="text-xs text-slate-700 dark:text-slate-300">
+                  Paid Gemini API requests are not used by Google to train its models under Google&apos;s API terms. Even so, we recommend leaving out sensitive ID numbers (such as Aadhaar, PAN, passport, or bank numbers) from any resume draft or AI prompt.
                 </p>
               </div>
             </section>
@@ -159,67 +161,60 @@ export default function PrivacyPage() {
             {/* Section 4 */}
             <section className="space-y-3">
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <span className="text-emerald-700 dark:text-emerald-400">4.</span> Data Storage &amp; Security
+                <span className="text-emerald-700 dark:text-emerald-400">4.</span> Storage &amp; security
               </h2>
-              <p>
-                We employ industry-standard administrative, technical, and physical safeguards:
-              </p>
               <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
-                <li><strong>Browser-First Architecture:</strong> Your draft edits are saved locally in your browser storage (IndexedDB/LocalStorage) so you never lose work during network disconnects.</li>
-                <li><strong>Encryption in Transit:</strong> All web communication uses HTTPS with strict transport security (HSTS) and modern TLS protocols.</li>
-                <li><strong>Cloud Security:</strong> Database records are encrypted at rest using AES-256 standards with strict row-level access controls.</li>
+                <li><strong>Local-first drafts:</strong> Changes save automatically in your browser storage (localStorage) so you can keep working even if your connection drops.</li>
+                <li><strong>HTTPS everywhere:</strong> All traffic between your browser and our servers travels over HTTPS/TLS.</li>
+                <li><strong>Cloud sync (signed-in users):</strong> Synced resumes are stored in Supabase with access restricted to your authenticated account.</li>
               </ul>
             </section>
 
             {/* Section 5 */}
             <section className="space-y-3">
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <span className="text-emerald-700 dark:text-emerald-400">5.</span> Your Rights &amp; 1-Click Data Erasure
+                <span className="text-emerald-700 dark:text-emerald-400">5.</span> Services we rely on
               </h2>
-              <p>You have full ownership and control over your personal data at all times:</p>
-              <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
-                <li><strong>Access &amp; Export:</strong> You can download and export all your resumes in vector PDF format or JSON format anytime.</li>
-                <li><strong>Modification:</strong> You can update or alter any piece of information directly within the builder interface.</li>
-                <li><strong>Right to Be Forgotten:</strong> You can permanently delete any individual resume or request total deletion of your user account. Once initiated, all associated resume drafts are scrubbed from our systems.</li>
-              </ul>
+              <p>To run ResumeBabu, we use these infrastructure providers:</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
+                <div className="p-3.5 rounded-xl bg-[#F8F7F3] dark:bg-[#161512] border border-border">
+                  <strong className="text-slate-900 dark:text-white">Auth &amp; Database:</strong> Supabase
+                </div>
+                <div className="p-3.5 rounded-xl bg-[#F8F7F3] dark:bg-[#161512] border border-border">
+                  <strong className="text-slate-900 dark:text-white">Hosting:</strong> Vercel
+                </div>
+                <div className="p-3.5 rounded-xl bg-[#F8F7F3] dark:bg-[#161512] border border-border">
+                  <strong className="text-slate-900 dark:text-white">AI Suggestions:</strong> Google Gemini API
+                </div>
+                <div className="p-3.5 rounded-xl bg-[#F8F7F3] dark:bg-[#161512] border border-border">
+                  <strong className="text-slate-900 dark:text-white">PDF Rendering:</strong> Server-side Puppeteer
+                </div>
+              </div>
             </section>
 
             {/* Section 6 */}
             <section className="space-y-3">
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <span className="text-emerald-700 dark:text-emerald-400">6.</span> Third-Party Service Providers
+                <span className="text-emerald-700 dark:text-emerald-400">6.</span> Exporting &amp; deleting your data
               </h2>
-              <p>
-                We do not sell, rent, or trade your personal information. We work only with vetted infrastructure partners who adhere to rigorous security standards:
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
-                <div className="p-3.5 rounded-xl bg-[#F8F7F3] dark:bg-[#161512] border border-border">
-                  <strong className="text-slate-900 dark:text-white">Authentication:</strong> Firebase / Supabase Auth
-                </div>
-                <div className="p-3.5 rounded-xl bg-[#F8F7F3] dark:bg-[#161512] border border-border">
-                  <strong className="text-slate-900 dark:text-white">Hosting &amp; Edge:</strong> Vercel Global Edge Network
-                </div>
-                <div className="p-3.5 rounded-xl bg-[#F8F7F3] dark:bg-[#161512] border border-border">
-                  <strong className="text-slate-900 dark:text-white">AI APIs:</strong> OpenAI &amp; Google Gemini Enterprise
-                </div>
-                <div className="p-3.5 rounded-xl bg-[#F8F7F3] dark:bg-[#161512] border border-border">
-                  <strong className="text-slate-900 dark:text-white">PDF Generation:</strong> Internal Sandboxed Puppeteer Engine
-                </div>
-              </div>
+              <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
+                <li><strong>Download anytime:</strong> Export your resumes as PDF or Word from the builder whenever you like.</li>
+                <li><strong>Delete local drafts:</strong> Clear site data in your browser settings or delete individual resumes from your dashboard.</li>
+                <li><strong>Delete your account:</strong> Email us from your registered address and we will delete your account and synced resumes.</li>
+              </ul>
             </section>
 
             {/* Section 7 */}
             <section className="space-y-3">
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <span className="text-emerald-700 dark:text-emerald-400">7.</span> Privacy Inquiries &amp; Contact
+                <span className="text-emerald-700 dark:text-emerald-400">7.</span> Updates &amp; contact
               </h2>
               <p>
-                For privacy requests, data export assistance, or questions regarding our security protocols, contact our Data Protection team:
+                If we make meaningful changes to this policy, we will update the date at the top of this page. For privacy questions or deletion requests, email us:
               </p>
               <div className="p-4 rounded-xl bg-[#F8F7F3] dark:bg-[#161512] border border-border text-xs font-mono space-y-1">
-                <div><strong className="text-slate-900 dark:text-white">Email:</strong> privacy@resumebabu.com</div>
+                <div><strong className="text-slate-900 dark:text-white">Privacy:</strong> privacy@resumebabu.com</div>
                 <div><strong className="text-slate-900 dark:text-white">Support:</strong> support@resumebabu.com</div>
-                <div><strong className="text-slate-900 dark:text-white">Response Time:</strong> Typically within 24–48 business hours</div>
               </div>
             </section>
           </div>
@@ -227,9 +222,9 @@ export default function PrivacyPage() {
           {/* Quick Action Card */}
           <div className="mt-16 relative overflow-hidden rounded-3xl bg-card/90 border border-border p-8 sm:p-14 text-center shadow-xs">
             <div className="absolute inset-0 pointer-events-none -z-10 bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgba(16,185,129,0.08),rgba(248,247,243,0))] dark:bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgba(16,185,129,0.06),rgba(16,15,12,0))]" />
-            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-2">Build with confidence and complete privacy<span className="text-emerald-700 dark:text-emerald-400">.</span></h3>
+            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-2">Your resume stays yours<span className="text-emerald-700 dark:text-emerald-400">.</span></h3>
             <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto mb-6">
-              Your career documents remain your private property. Free exports with zero watermarks.
+              Draft in your browser and export clean PDFs with no watermarks.
             </p>
             <Link
               href="/create"
