@@ -33,7 +33,7 @@ export async function generateStaticParams() {
 }
 
 const BLOG_SEO_TITLES: Record<string, string> = {
-  'resume-advice-guide': 'Resume Advice: The Complete Guide to Writing a Resume',
+  'resume-advice-guide': 'Resume Writing Guide: Tips That Get Interviews',
   'how-to-beat-applicant-tracking-systems-2026': 'How to Beat ATS Systems in 2026',
   'how-to-write-resume-with-no-experience': 'How to Write a Resume With No Experience',
   '120-high-impact-resume-action-verbs': '120+ Resume Action Verbs Recruiters Love',
