@@ -259,7 +259,7 @@ export default function BTechResumeBabuPage() {
                 One Builder for Campus &amp; Product Hiring<span className="text-emerald-700 dark:text-emerald-400">.</span>
               </h2>
               <p className="text-base text-slate-600 dark:text-slate-400 mt-3 font-sans">
-                Different recruiters look for completely different signals. Our builder accommodates both seamlessly.
+                Different recruiters look for different signals. Our builder handles both campus and off-campus formats without extra setup.
               </p>
             </div>
 

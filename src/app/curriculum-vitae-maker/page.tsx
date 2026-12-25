@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Curriculum Vitae Maker | Academic, Medical & Research CVs',
     description:
-      'Format comprehensive multi-page CVs with peer-reviewed publications, research grants, and teaching appointments. Free vector PDF export.',
+      'Build multi-page CVs with publications, research grants, and teaching roles. Export clean, selectable PDF files for free.',
     type: 'website',
     url: 'https://resumebabu.com/curriculum-vitae-maker',
     images: [
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Curriculum Vitae Maker | Academic, Medical & Research CVs',
     description:
-      'Format comprehensive multi-page CVs with peer-reviewed publications, research grants, and teaching appointments. Free vector PDF export.',
+      'Build multi-page CVs with publications, research grants, and teaching roles. Export clean, selectable PDF files for free.',
     images: ['https://resumebabu.com/og-image.png'],
   },
   alternates: {
@@ -114,7 +114,7 @@ export default function CurriculumVitaeMakerPage() {
         name: 'What is a Curriculum Vitae maker?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'A Curriculum Vitae (CV) maker is specialized software designed to organize comprehensive academic, medical, and scientific credentials. Unlike standard resumes, it supports multi-page formatting for publications, peer reviews, laboratory appointments, research grants, and clinical rotations.',
+          text: 'A Curriculum Vitae (CV) maker helps you organize academic, medical, and research history in one place. Unlike a 1-page resume, it supports multi-page layouts for publications, peer reviews, lab work, research grants, and clinical rotations.',
         },
       },
       {

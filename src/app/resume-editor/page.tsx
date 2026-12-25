@@ -176,7 +176,7 @@ export default function ResumeEditorPage() {
               </div>
               <h3 className="font-serif text-lg font-bold text-slate-900 dark:text-white">Drag &amp; Reorder Sections</h3>
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Put your strongest asset first. Freshers can elevate Education and Projects; experienced professionals can prioritize Experience and Leadership with 1 click.
+                Put your strongest work first. Freshers can move Education and Projects to the top; experienced candidates can lead with Work Experience and Leadership in one click.
               </p>
             </div>
 

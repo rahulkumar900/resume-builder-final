@@ -152,7 +152,7 @@ export default function AtsResumeBabuPage() {
         name: 'Can I use an ATS friendly CV template for international applications?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes. Our ATS friendly CV templates support standard international A4 dimensions, multi-page overflow tracking, and comprehensive academic, publication, and project sections that comply with UK, European, and Middle Eastern applicant tracking standards.',
+          text: 'Yes. Our ATS-friendly CV templates support A4 sizing, multi-page layouts, and dedicated sections for academic work, publications, and projects so they work with UK, European, and Middle Eastern hiring portals.',
         },
       },
       {
@@ -637,7 +637,7 @@ export default function AtsResumeBabuPage() {
                   What makes a resume template &ldquo;ATS-compliant&rdquo;?
                 </h3>
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed pl-6 font-sans">
-                  An ATS-compliant resume utilizes standard section headings (Work Experience, Education, Skills), simple linear hierarchy, selectable text layers without rasterization, and standard fonts (Inter, Helvetica, Roboto). It avoids floating text boxes, nested tables, and skill rating graphics that confuse parsers.
+                  An ATS-friendly resume uses standard section headings (Work Experience, Education, Skills), a clean reading order, selectable text, and common fonts like Inter, Helvetica, or Roboto. Skip floating text boxes, nested tables, and star-rating graphics that confuse parsers.
                 </p>
               </div>
 
@@ -657,7 +657,7 @@ export default function AtsResumeBabuPage() {
                   Can I use an ATS friendly CV template for international applications?
                 </h3>
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed pl-6 font-sans">
-                  Yes. Our ATS friendly CV templates support standard international A4 dimensions, multi-page overflow tracking, and comprehensive academic, publication, and project sections that comply with UK, European, and Middle Eastern applicant tracking standards.
+                  Yes. Our ATS-friendly CV templates support A4 sizing, multi-page layouts, and dedicated sections for academic work, publications, and projects so they work with UK, European, and Middle Eastern hiring portals.
                 </p>
               </div>
 

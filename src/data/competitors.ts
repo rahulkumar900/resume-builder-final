@@ -175,7 +175,7 @@ export const COMPETITORS: CompetitorComparison[] = [
       },
       {
         question: 'Does ResumeBabu support vector PDF export?',
-        answer: 'Yes. All resumes download as crisp, selectable vector PDFs that look sharp on any display and can be scanned effortlessly by recruiters and automated software.'
+        answer: 'Yes. Every resume exports as a crisp, selectable PDF that stays sharp on screen and reads cleanly in both hiring portals and recruiter previews.'
       }
     ]
   },

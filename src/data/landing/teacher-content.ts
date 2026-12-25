@@ -179,7 +179,7 @@ export const teacherLandingContent: RoleLandingPageContent = {
             period: 'October 2023 – February 2024 (16 Weeks)',
             bullets: [
               'Conducted daily English and Social Studies classes for 80+ Class 7 & 8 students under senior mentor supervision.',
-              'Formulated 40+ comprehensive lesson plans integrating audio-visual storytelling, drama role-play, and vocabulary flashcards that lifted student classroom engagement by 30%.',
+              'Built 40+ lesson plans using audio-visual storytelling, role-play, and vocabulary flashcards that lifted classroom engagement by 30%.',
               'Designed weekly formative quizzes and diagnostic worksheets that helped 14 underperforming students achieve passing grades in term assessments.',
               'Assisted senior faculty with morning assembly coordination, discipline supervision, and notebook checking for 120+ students.',
             ],
@@ -273,7 +273,7 @@ export const teacherLandingContent: RoleLandingPageContent = {
             bullets: [
               'Deliver rigorous CBSE Mathematics curriculum across 4 sections of Class 9 & 10 (145+ students annually), achieving 100% board exam pass rate with 42 subject distinctions in 2024.',
               'Integrated GeoGebra visual simulations and Promethean Smart Board modules, increasing daily student active participation and concept retention by 35%.',
-              'Formulated bi-weekly diagnostic skill tests and after-school remedial circles that elevated 26 borderline students from 44% to a 71% average in term finals.',
+              'Ran bi-weekly diagnostic tests and after-school remedial groups that helped 26 struggling students move from a 44% to a 71% average in term finals.',
               'Appointed House Mistress (Ganga House): coordinated 12 inter-house cultural and academic events, winning the Overall Champion Trophy for 2023–24.',
             ],
           },
@@ -454,7 +454,7 @@ export const teacherLandingContent: RoleLandingPageContent = {
           location: 'Bengaluru, Karnataka (Available immediately)',
         },
         summary:
-          'Distinguished PGT Physics Educator with 9+ years of senior secondary (Classes 11–12) teaching experience across elite CBSE and ISC institutions. Proven mentor with 4 students scoring in the 99th percentile of JEE Main / NEET Physics in 2024. Expert in laboratory investigation protocols, assertion-reason problem sets, and modern simulation tools. Authored 3 comprehensive question banks adopted across a 5-school network.',
+          'PGT Physics teacher with 9+ years of Classes 11–12 classroom experience across CBSE and ISC schools. Mentored 4 students who scored in the 99th percentile of JEE Main / NEET Physics in 2024. Runs structured lab practicals, assertion-reason problem sets, and simulation-based lessons, and authored 3 question banks adopted across a 5-school network.',
         experience: [
           {
             role: 'Head of Physics Department & PGT Physics',
@@ -565,7 +565,7 @@ export const teacherLandingContent: RoleLandingPageContent = {
     careerObjectives: [
       '"Dedicated and CTET Paper II qualified B.Ed graduate specializing in Mathematics and Physical Sciences. Seeking a TGT position at [School Name] to apply interactive smartboard tools, inquiry-based learning, and personalized remedial tutoring to foster strong foundational math skills in middle school learners."',
       '"Passionate, D.El.Ed certified Primary Teacher (CTET Paper I) with an 84% academic record and 16-week student teaching internship at Kendriya Vidyalaya. Eager to contribute foundational literacy, Jolly Phonics instruction, and joyful play-way activities to nurture early childhood learners at [School Name]."',
-      '"High-energy English Literature graduate and B.Ed fresher with proven experience as an independent tutor for Classes 8–10. Committed to utilizing communicative language teaching, multimedia storytelling, and drama role-play to elevate student reading comprehension and public speaking at [School Name]."',
+      '"English Literature graduate and B.Ed fresher with independent tutoring experience for Classes 8–10. Uses storytelling, multimedia activities, and role-play to build reading comprehension and speaking confidence at [School Name]."',
     ],
   },
 
@@ -694,7 +694,7 @@ export const teacherLandingContent: RoleLandingPageContent = {
         summary:
           'Create a dedicated block for statutory eligibility exams and continuous training workshops. This proves you are legally compliant and actively upgrading your teaching methods.',
         whyPrincipalsCare:
-          'CBSE and state boards frequently audit schools for CTET/TET qualified staff. Having verified certifications makes hiring you seamless for the school management.',
+          'CBSE and state boards regularly check schools for CTET/TET-qualified staff. Listing verified certifications makes hiring straightforward for school management.',
         keyTakeaway:
           'Specify exact paper levels (Paper I for Classes 1–5; Paper II for Classes 6–8) and the qualifying year.',
         bulletTips: [
@@ -763,7 +763,7 @@ export const teacherLandingContent: RoleLandingPageContent = {
           'Measurable score jump for struggling cohorts (e.g., "lifted 22 borderline students from 42% to 69%").',
         ],
         exampleBullet:
-          'Formulated weekly diagnostic tests and targeted after-school remedial circles that elevated 26 struggling learners from 44% to a 71% average in term finals.',
+          'Ran weekly diagnostic tests and after-school remedial groups that helped 26 struggling students move from a 44% to a 71% average in term finals.',
       },
       {
         title: '3. Departmental, Examination Cell & House Master Leadership',
@@ -904,7 +904,7 @@ export const teacherLandingContent: RoleLandingPageContent = {
           'Results-driven TGT Mathematics educator with 7 years of classroom experience delivering CBSE & ICSE curricula for Classes 7–10. Adept at turning abstract algebraic and geometric concepts into intuitive visual models using GeoGebra and Smartboard tech. Consistent record of 100% board pass rates with 35+ subject distinctions.',
         sampleBullets: [
           'Instructed 160+ Class 9 & 10 students in CBSE Mathematics, securing 100% pass rates in board finals with 38 students achieving 90%+ scores.',
-          'Introduced weekly diagnostic quizzes and targeted remedial sessions that elevated 22 underperforming students to first-class grades.',
+          'Introduced weekly diagnostic quizzes and remedial sessions that helped 22 underperforming students reach first-class grades.',
           'Mentored school math team to 1st place in Inter-School Sahodaya Mathematics Quiz 2023 competing against 24 regional institutions.',
         ],
         topSkills: [
@@ -939,7 +939,7 @@ export const teacherLandingContent: RoleLandingPageContent = {
         sampleBullets: [
           'Taught Class 11–12 Chemistry across 4 sections (140 students), generating a 99.2% class pass rate and mentoring 4 students who scored in the 99th percentile of NEET Chemistry.',
           'Supervised senior chemistry laboratory curriculum, conducting 50+ practical sessions and external board examination practicals with zero safety infractions.',
-          'Authored comprehensive question banks and chapter-wise assertion-reason modules adopted across all 3 school network branches.',
+          'Wrote question banks and chapter-wise assertion-reason modules adopted across all 3 branches of the school network.',
         ],
         topSkills: [
           'Senior Secondary Board Mastery',
@@ -1017,7 +1017,7 @@ export const teacherLandingContent: RoleLandingPageContent = {
       {
         title: 'Showcase Digital Teaching Aids & EdTech Competency',
         description:
-          'Demonstrate that you can seamlessly leverage interactive smartboards, virtual simulations, and learning management systems (LMS) to enrich conceptual understanding.',
+          'Show that you can use interactive smartboards, virtual simulations, and learning management systems (LMS) in everyday lessons.',
         concreteExample:
           'Good: "Integrated PhET virtual science labs and Google Classroom rubrics, increasing assignment completion by 40%."',
       },
@@ -1158,7 +1158,7 @@ export const teacherLandingContent: RoleLandingPageContent = {
         roleContext: 'Fresher Student Teacher (B.Ed Practicum)',
         weakText: 'Completed teaching internship and taught English to 7th class.',
         strongText:
-          'Executed 16-week teaching practicum for 80+ Class 7 & 8 students, drafting 40+ visual lesson plans that elevated classroom quiz participation by 30%.',
+          'Completed a 16-week teaching practicum for 80+ Class 7 & 8 students, drafting 40+ visual lesson plans that raised quiz participation by 30%.',
         analysis:
           'Proves duration (16 weeks), class scale (80+ students), deliverable count (40+ plans), and measurable student engagement (+30%).',
       },
@@ -1251,7 +1251,7 @@ export const teacherLandingContent: RoleLandingPageContent = {
       name: 'Junior Educator',
       badge: 'Fresher & B.Ed Ready',
       description:
-        'Elevates education, teaching practicums, and student internship experience right beneath the summary. Perfect for recent B.Ed and D.El.Ed graduates with no formal job history.',
+        'Moves your education, teaching practicums, and student internships right below the summary—ideal for recent B.Ed and D.El.Ed graduates.',
       layout: 'single',
       recommendedFor: 'B.Ed Freshers, PRT Teachers & Student Interns',
     },

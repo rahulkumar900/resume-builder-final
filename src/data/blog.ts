@@ -156,7 +156,7 @@ export const BLOG_POSTS: BlogPost[] = [
         type: 'callout',
         calloutType: 'tip',
         calloutTitle: 'Pro Strategy: The Master Resume',
-        text: 'Keep a comprehensive master resume containing your full work history, projects, and certifications. For each important job application, duplicate your master copy and tailor the bullet points to target the specific job description.',
+        text: 'Keep one master resume with your full work history, projects, and certifications. For each job you apply to, duplicate it and tailor the bullets to match the role.',
       },
       {
         type: 'heading3',
@@ -1618,7 +1618,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "United States & Canada: A \"Resume\" is a brief 1-page (or 2-page for executives) document focused strictly on relevant career highlights. A \"CV\" (Curriculum Vitae) is an exhaustive, multi-page document reserved exclusively for academic, research, scientific, and medical appointments.",
         "United Kingdom, Ireland, Australia & New Zealand: The word \"Resume\" is rarely used. \"CV\" is the default term for all corporate job applications, typically 2 pages long.",
         "European Union (EU): \"CV\" is universally standard. The EU also recognizes the Europass standardized format.",
-        "India, Middle East & Asia: Both terms are used interchangeably in corporate IT and engineering, though \"Resume\" often refers to modern 1-page formats and \"CV\" to comprehensive biodata/experience profiles."
+        "India, Middle East & Asia: Both terms are used interchangeably in corporate IT and engineering, though \"Resume\" usually means a 1-page format and \"CV\" means a longer experience profile."
       ]
     },
     {
@@ -1652,7 +1652,7 @@ export const BLOG_POSTS: BlogPost[] = [
         [
           "Tone",
           "Fast, Scannable, High-Impact Bullets",
-          "Formal, Comprehensive & Academic"
+          "Formal, Detailed & Academic"
         ],
         [
           "Lifespan",
@@ -1690,7 +1690,7 @@ export const BLOG_POSTS: BlogPost[] = [
     },
     {
       "type": "paragraph",
-      "text": "A high-converting corporate resume is a marketing document, not a comprehensive biography. It contains:"
+      "text": "A strong corporate resume highlights your best work—it is not a full biography. It should include:"
     },
     {
       "type": "bulletList",
@@ -1852,7 +1852,7 @@ export const BLOG_POSTS: BlogPost[] = [
     },
     {
       "type": "paragraph",
-      "text": "Harvard FAS Career Services instructs applicants to maintain a comprehensive \"Master Resume\" (3 to 5 pages long). This master document is your private inventory of every project, coursework milestone, job duty, award, and quantified metric you have ever accomplished."
+      "text": "Harvard FAS Career Services recommends keeping a full \"Master Resume\" (3 to 5 pages long). Treat it as your private log of every project, course milestone, job duty, award, and measurable result you have had."
     },
     {
       "type": "paragraph",
@@ -1868,7 +1868,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "type": "callout",
       "calloutType": "info",
       "calloutTitle": "Harvard Master Resume Inventory Template (Structure)",
-      "text": "Maintain this 3–5 page private repository with all career data:\n• Comprehensive Contact & Link Archive\n• All Degrees, Past GPAs, Full Coursework Lists & Capstone Abstracts\n• Master Experience Bank: 6–8 bullets per position with exact historical metrics\n• Master Project Bank: Full tech stacks, repos, architecture diagrams, and user stats\n• Complete Certification & License Registry\nWhen applying to a job, copy 10–12 targeted bullets from this master into the Harvard Ivy Classic template for a tailored 1-page submission."
+      "text": "Keep this 3–5 page private doc with all of your career notes:\n• Full Contact & Link Archive\n• All Degrees, Past GPAs, Coursework Lists & Capstone Notes\n• Master Experience Bank: 6–8 bullets per role with real numbers\n• Master Project Bank: Tech stacks, repos, architecture notes, and user stats\n• Complete Certification & License List\nWhen applying to a job, pull the 10–12 best bullets into a clean 1-page template tailored to that role."
     },
     {
       "id": "deconstructing-the-jd",
@@ -1960,7 +1960,7 @@ export const BLOG_POSTS: BlogPost[] = [
     },
     {
       "question": "What is the Harvard FAS Master Resume system?",
-      "answer": "It is a practice of keeping a single comprehensive document (3–5 pages) listing every achievement and course throughout your career, which you draw from to create tailored 1-page resumes for specific roles."
+      "answer": "It is a single 3–5 page private document listing every project, achievement, and course from your career, so you can quickly pull the most relevant points into a 1-page resume for each job."
     }
   ],
   "relatedSlugs": [

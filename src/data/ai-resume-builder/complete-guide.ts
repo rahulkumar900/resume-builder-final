@@ -3,7 +3,7 @@ export const COMPLETE_AI_RESUME_GUIDE = {
     'A resume in 2026 is evaluated by two distinct gatekeepers: automated Applicant Tracking Systems (ATS) and human executive recruiters who scan each applicant profile in less than 6 seconds.',
     'Generic AI chatbots like standard ChatGPT often generate robotic clichés such as "dynamic go-getter" or "synergistic team player", which trigger red flags for recruiters and fail automated ATS keyword parsing.',
     'A modern, high-converting resume requires quantified achievements built with Google’s X-Y-Z formula, rigorous technical keyword alignment with the target job description, and clean vector layout formatting.',
-    'In this comprehensive guide, you will learn how to leverage our free AI resume builder to write recruiter-grade bullet points, choose the optimal ATS format, avoid common AI pitfalls, and export interview-winning resumes in PDF and Microsoft Word (.docx).',
+    'This practical guide shows you how to use our free AI resume builder to draft clear bullet points, pick an ATS-friendly format, avoid generic AI phrasing, and export clean PDF and Word (.docx) files.',
   ],
 
   section1: {

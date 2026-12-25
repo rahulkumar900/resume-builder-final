@@ -46,7 +46,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
       },
       {
         title: 'Clean Dual-Column Layout',
-        desc: 'Utilizes the Prawira Modern template for high whitespace balance, ensuring recruiters scan core skills in under 6 seconds.',
+        desc: 'Uses the Prawira Modern template with generous whitespace so recruiters can scan core skills in seconds.',
       },
     ],
     skillsGrouped: {
@@ -236,7 +236,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
     experienceBullets: [
       'Solved 450+ algorithmic coding problems across LeetCode and GeeksforGeeks, maintaining an active contest rating of 1860+ (Knight).',
       'Led a 4-member student engineering team to the Grand Finale of Smart India Hackathon (SIH) 2023 out of 12,000+ participating teams.',
-      'Developed full-stack campus placement preparation portal utilized by 1,200+ students with automated mock test evaluation.',
+      'Built a full-stack campus placement prep portal used by 1,200+ students with automated mock test scoring.',
       'Completed 2-month summer internship building automated invoice validation scripts in Python, eliminating 15 hours of weekly manual data entry.',
     ],
     sampleProjects: [
@@ -500,7 +500,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
           title: 'Interactive Design System Documentation Hub',
           technologies: ['Next.js', 'Storybook', 'Tailwind CSS', 'Radix UI'],
           highlights: [
-            'Created comprehensive component documentation with interactive live code playgrounds, adopted by 35 frontend engineers.',
+            'Wrote component docs with interactive live code playgrounds, adopted by 35 frontend engineers.',
           ],
         },
       ],
@@ -851,7 +851,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
     experienceBullets: [
       'Led product roadmap from concept to launch for consumer mobile app feature, expanding Monthly Active Users (MAU) by 32% within 6 months.',
       'Spearheaded user onboarding experiment restructuring KYC verification, reducing signup drop-off by 24% and unlocking ₹12 Cr in new deposits.',
-      'Authored 40+ comprehensive Product Requirement Documents (PRDs) and led sprint planning with 14 engineers and designers.',
+      'Wrote 40+ Product Requirement Documents (PRDs) and ran sprint planning with 14 engineers and designers.',
       'Conducted 50+ customer discovery interviews to identify top unaddressed user pain points, driving 18% improvement in Net Promoter Score (NPS).',
     ],
     sampleProjects: [
@@ -906,7 +906,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
           current: true,
           highlights: [
             'Spearheaded user onboarding experiment restructuring KYC verification, reducing signup drop-off by 24% and unlocking ₹12 Cr in new deposits.',
-            'Authored 40+ comprehensive Product Requirement Documents (PRDs) and led agile sprints with 14 engineers and designers.',
+            'Wrote 40+ Product Requirement Documents (PRDs) and ran agile sprints with 14 engineers and designers.',
             'Analyzed cohort retention in Mixpanel and SQL to identify key activation triggers, boosting 30-day retention by 18%.',
           ],
         },
@@ -988,7 +988,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
     whyItWorks: [
       {
         title: 'Project-Centric Academic Showcase',
-        desc: 'Elevates full-stack software development projects to the top half to demonstrate practical production skills before formal corporate work history.',
+        desc: 'Moves full-stack software projects into the top half so recruiters see practical work before formal job history.',
       },
       {
         title: 'ATS Core CS Fundamentals',
@@ -1962,7 +1962,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
           current: true,
           highlights: [
             'Scaled quarterly ad budget across Meta and Google Ads to ₹45L, achieving ₹1.7 Crore in quarterly revenue at 3.8x average ROAS.',
-            'Boosted organic traffic from 35,000 to 80,000 monthly visitors through comprehensive programmatic SEO content clustering.',
+            'Grew organic traffic from 35,000 to 80,000 monthly visitors using programmatic SEO topic clusters.',
             'Engineered automated abandoned cart recovery email sequence in Klaviyo, generating ₹14 Lakhs in monthly incremental revenue.',
           ],
         },
@@ -2031,7 +2031,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
     whyItWorks: [
       {
         title: 'Statutory Indian Tax Mastery',
-        desc: 'Highlights comprehensive statutory ownership: GSTR-1/3B filing, Annual GST Audit (GSTR-9), TDS returns (24Q, 26Q), and Advance Tax estimations.',
+        desc: 'Shows full statutory ownership: GSTR-1/3B filing, Annual GST Audit (GSTR-9), TDS returns (24Q, 26Q), and Advance Tax estimates.',
       },
       {
         title: 'Turnover & Balance Sheet Authority',
@@ -2341,7 +2341,7 @@ export const RESUME_EXAMPLES: ResumeExample[] = [
       'Development Tools': ['Git & GitHub', 'VS Code', 'Eclipse', 'MySQL Workbench'],
     },
     experienceBullets: [
-      'Completed comprehensive 12-week software engineering academic capstone developing a full-stack campus inventory system in Java and MySQL.',
+      'Completed a 12-week software engineering capstone building a full-stack campus inventory system in Java and MySQL.',
       'Secured top 3% ranking in TCS National Qualifier Test (TCS NQT 2024) across 85,000+ pan-India engineering candidates.',
       'Solved 200+ algorithm challenges on GeeksforGeeks and LeetCode, mastering Arrays, Linked Lists, Trees, and Dynamic Programming.',
       'Served as Technical Head of College Coding Club, organizing 3 inter-college hackathons with 400+ participating student programmers.',

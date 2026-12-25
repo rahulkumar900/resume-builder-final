@@ -86,7 +86,7 @@ export default function CvMakerPage() {
       availability: 'https://schema.org/InStock',
     },
     description:
-      'Comprehensive Curriculum Vitae builder for international, executive, and academic professionals with multi-page A4 formatting and ATS optimization.',
+      'Multi-page CV builder for international, executive, and academic roles with clean A4 formatting and ATS-friendly exports.',
   };
 
   const breadcrumbJsonLd = {
@@ -141,7 +141,7 @@ export default function CvMakerPage() {
         name: 'What is the difference between a CV and a Resume?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'In the US and Canada, a resume is typically a concise 1-page summary of work history, while a CV (Curriculum Vitae) is a multi-page comprehensive record of academic credentials, research, publications, and teaching. In the UK, Europe, Australia, and India, "CV" is the standard term used for all corporate job applications regardless of length.',
+          text: 'In the US and Canada, a resume is usually a 1-page summary of work history, while a CV (Curriculum Vitae) is a longer record of academic credentials, research, publications, and teaching. In the UK, Europe, Australia, and India, "CV" simply means the standard document you send for any job.',
         },
       },
       {
@@ -238,7 +238,7 @@ export default function CvMakerPage() {
               Specialized Sections for Every Milestone<span className="text-emerald-700 dark:text-emerald-400">.</span>
             </h2>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-              From academic grants to global enterprise leadership, our CV builder supports comprehensive multi-disciplinary sections.
+              From research grants to senior leadership roles, our CV builder gives you dedicated sections for every part of your background.
             </p>
           </div>
 

@@ -222,7 +222,7 @@ export const PATHWAY_DATA = {
       {
         tag: 'PRIORITY #1',
         title: 'Project-First Architectural Flow',
-        desc: 'Elevates hands-on GitHub builds, hackathons, and technical capstones to the top third of the page where recruiters verify coding ability.',
+        desc: 'Moves hands-on GitHub projects, hackathons, and capstone builds into the top third of the page so recruiters see what you have shipped first.',
       },
       {
         tag: 'SKILL STRATEGY',
@@ -282,7 +282,7 @@ export const PATHWAY_DATA = {
       {
         tag: 'PRIORITY #1',
         title: 'P&L Ownership & Multi-Squad Scale',
-        desc: 'Elevates org-level transformation, headcount scaling from 12 to 65+ engineers, multi-million dollar vendor negotiations, and board reporting.',
+        desc: 'Brings org-level work to the front—scaling teams from 12 to 65+ engineers, leading vendor negotiations, and reporting to the board.',
       },
       {
         tag: 'SKILL STRATEGY',
@@ -292,7 +292,7 @@ export const PATHWAY_DATA = {
       {
         tag: 'PAGE DENSITY',
         title: 'Refined Executive Header Spotlight',
-        desc: 'Clean typography with dedicated executive career spotlights, suited for comprehensive multi-page chronologies.',
+        desc: 'Clean typography with dedicated executive highlights, built for longer multi-page career histories.',
       },
     ],
     beforeAfter: {

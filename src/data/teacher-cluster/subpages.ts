@@ -167,7 +167,7 @@ export const TEACHER_SUBPAGES: Record<string, SubPageData> = {
       {
         question: 'Should a fresher teacher resume be one page?',
         answer:
-          'Yes. A clean, single-page A4 resume is ideal for freshers so principals can scan your B.Ed., CTET, internship, and skills effortlessly.',
+          'Yes. A single-page A4 resume works best for freshers because principals can spot your B.Ed., CTET, internship, and subject strengths right away.',
       },
       {
         question: 'Can I include home tuition or coaching center experience?',
