@@ -394,7 +394,7 @@ export default function AtsCheckerPage() {
               Ready to build a clean, ATS-friendly resume?
             </h3>
             <p className="text-base sm:text-lg text-white/85 max-w-xl mx-auto leading-relaxed">
-              Use our free resume builder with 50 templates, live formatting checks, and instant PDF or Word download.
+              Use our free resume builder with 26 templates, live formatting checks, and instant PDF or Word download.
             </p>
             <div className="pt-2">
               <Link

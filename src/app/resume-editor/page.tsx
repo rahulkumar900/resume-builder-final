@@ -195,6 +195,60 @@ export default function ResumeEditorPage() {
           </div>
         </section>
 
+        {/* What You Can Fix Quickly */}
+        <section className="max-w-5xl mx-auto px-4 sm:px-8 pb-20">
+          <div className="bg-card/90 backdrop-blur-xs border border-border rounded-2xl p-6 sm:p-10 space-y-6">
+            <div className="space-y-2 max-w-2xl">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                What you can fix in two minutes
+              </h2>
+              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Most job seekers lose interviews to small formatting glitches rather than missing experience. Open the canvas editor and click any line directly to fix it without fighting Word margins.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm text-slate-700 dark:text-slate-300">
+              <div className="space-y-1">
+                <h3 className="font-semibold text-slate-900 dark:text-white">Tighten overflowing pages</h3>
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Adjust font size, line spacing, and section gaps until a 1.1-page spill snaps cleanly onto one balanced A4 or Letter page.
+                </p>
+              </div>
+              <div className="space-y-1">
+                <h3 className="font-semibold text-slate-900 dark:text-white">Fix broken bullets and dates</h3>
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Use rich-text formatting for bold, italic, and proper bullet lists, and pick consistent Month/Year dates with the built-in calendar popover.
+                </p>
+              </div>
+              <div className="space-y-1">
+                <h3 className="font-semibold text-slate-900 dark:text-white">Switch Education score labels</h3>
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Change between GPA, CGPA, Percentage, Grade, Score, or no label right on the page so Indian and international formats both read accurately.
+                </p>
+              </div>
+              <div className="space-y-1">
+                <h3 className="font-semibold text-slate-900 dark:text-white">Reorder sections for each role</h3>
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Duplicate your resume, move Projects or Certifications above Work Experience when tailoring, and export a fresh selectable PDF with no watermark.
+                </p>
+              </div>
+            </div>
+            <div className="pt-4 border-t border-border grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="space-y-1">
+                <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Can I edit directly on the page?</h3>
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Yes. Switch between Form mode and Canvas mode at any time. Canvas mode lets you click any heading, role, bullet, or skill on the A4 sheet and customize section settings from an inline popup.
+                </p>
+              </div>
+              <div className="space-y-1">
+                <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Are my changes saved automatically?</h3>
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Every edit saves automatically in your browser so you can close the tab and pick up where you left off. Sign in only if you want to sync resumes across devices.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Final CTA */}
         <section className="py-24 sm:py-32 px-4 sm:px-8 border-t border-border relative overflow-hidden">
           <div className="absolute inset-0 pointer-events-none -z-10 bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgba(16,185,129,0.08),rgba(248,247,243,0))] dark:bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgba(16,185,129,0.06),rgba(16,15,12,0))]" />

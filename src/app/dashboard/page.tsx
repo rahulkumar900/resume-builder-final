@@ -333,7 +333,7 @@ export default function DashboardPage() {
         <div className="bg-[#0c5c40] text-white rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 shadow-md">
           <div>
             <h3 className="text-lg font-extrabold text-white">
-              Want to try a different layout? Browse all 50 templates
+              Want to try a different layout? Browse all 26 templates
             </h3>
             <p className="text-sm text-white/80 mt-1">
               Switch between single-column, two-column, and creative layouts anytime without losing your text.

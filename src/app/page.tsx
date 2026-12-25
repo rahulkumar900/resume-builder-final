@@ -4,7 +4,7 @@ import { TechStudioLanding } from '@/components/home/TechStudioLanding';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Resume Builder with ATS Checker & 50 Templates | ResumeBabu',
+    absolute: 'Resume Builder with ATS Checker & 26 Templates | ResumeBabu',
   },
   description:
     'Online resume builder with 50 ATS-friendly resume templates, a live ATS score and job description keyword match. Download your resume as PDF or Word.',
@@ -24,14 +24,14 @@ export const metadata: Metadata = {
         url: 'https://resumebabu.com/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Resume Builder with ATS Checker & 50 Templates - ResumeBabu',
+        alt: 'Resume Builder with ATS Checker & 26 Templates - ResumeBabu',
         type: 'image/png',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Resume Builder with ATS Checker & 50 Templates | ResumeBabu',
+    title: 'Resume Builder with ATS Checker & 26 Templates | ResumeBabu',
     description:
       'Online resume builder with 50 ATS-friendly templates, a live ATS score and job description match.',
     images: ['https://resumebabu.com/og-image.png'],

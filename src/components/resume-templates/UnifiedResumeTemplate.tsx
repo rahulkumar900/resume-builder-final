@@ -25,6 +25,8 @@ interface UnifiedResumeTemplateProps {
 }
 
 export const ConcordanceRolesContext = React.createContext<string[] | null>(null);
+/** When true (e.g. template gallery/example previews), render the candidate name as a div instead of h1 to preserve single-H1 page semantics. */
+export const ResumePreviewHeadingContext = React.createContext<boolean>(false);
 
 export function buildConcordanceRoles(data: ResumeData): string[] {
   const experience = data.experience || [];
@@ -405,6 +407,7 @@ export const UnifiedResumeTemplate: React.FC<UnifiedResumeTemplateProps> = ({ da
   );
 
   const ctxRoles = React.useContext(ConcordanceRolesContext);
+  const isPreviewHeading = React.useContext(ResumePreviewHeadingContext);
   const indexedRoles = React.useMemo(
     () => ctxRoles ?? buildConcordanceRoles(data),
     [ctxRoles, data]
@@ -420,7 +423,13 @@ export const UnifiedResumeTemplate: React.FC<UnifiedResumeTemplateProps> = ({ da
   const renderHeaderBlock = () => (
     <div data-ghost-header="true" className="rb-blk e rb-hd">
       <div className="rb-av">{initials}</div>
-      <h1>{personalInfo?.fullName || 'Your Name'}</h1>
+      {isPreviewHeading ? (
+        <div className="rb-h1" role="presentation">
+          {personalInfo?.fullName || 'Your Name'}
+        </div>
+      ) : (
+        <h1>{personalInfo?.fullName || 'Your Name'}</h1>
+      )}
       {personalInfo?.jobTitle && (
         <div data-ghost-role="true" className="rb-ti">
           {personalInfo.jobTitle}
@@ -813,7 +822,7 @@ export const UnifiedResumeTemplate: React.FC<UnifiedResumeTemplateProps> = ({ da
     const singleOrder = data.sectionOrder?.singleColumn || DEFAULT_SINGLE_COLUMN_SECTIONS;
     return (
       <div className={`rb-page t-${tpl}${isTopHeader ? ' hdt' : ''}`} style={pageVars}>
-        <style dangerouslySetInnerHTML={{ __html: UNIFIED_CSS }} />
+        <style dangerouslySetInnerHTML={{ __html: UNIFIED_CSS.replace(/(^|[\s,])h1(?=\b)/gm, '$1:is(h1,.rb-h1)') }} />
         {isTopHeader && isPage1 && <div className="rb-top">{renderHeaderBlock()}</div>}
         <div className="rb-cols">
           <div data-ghost-col="single" className="rb-main">
@@ -834,7 +843,7 @@ export const UnifiedResumeTemplate: React.FC<UnifiedResumeTemplateProps> = ({ da
       className={`rb-page t-${tpl}${isTwoCol ? ' two' : ''}${isTopHeader ? ' hdt' : ''}`}
       style={pageVars}
     >
-      <style dangerouslySetInnerHTML={{ __html: UNIFIED_CSS }} />
+      <style dangerouslySetInnerHTML={{ __html: UNIFIED_CSS.replace(/(^|[\s,])h1(?=\b)/gm, '$1:is(h1,.rb-h1)') }} />
       {isTopHeader && isPage1 && <div className="rb-top">{renderHeaderBlock()}</div>}
       <div className="rb-cols">
         <div data-ghost-col="sidebar" className="rb-side">

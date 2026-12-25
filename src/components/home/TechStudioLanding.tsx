@@ -162,7 +162,7 @@ export function TechStudioLanding() {
                 The resume builder that shows <mark>what the ATS sees.</mark>
               </h1>
               <p className="l">
-                An online resume builder with 50 templates, a live ATS score and a job description match.
+                An online resume builder with 26 templates, a live ATS score and a job description match.
                 Seven guided steps take you from blank page to finished resume. Download as PDF or Word when
                 it’s ready.
               </p>
@@ -234,7 +234,7 @@ export function TechStudioLanding() {
         {/* Facts Bar */}
         <div className="facts">
           <ul>
-            <li>50 templates</li>
+            <li>26 templates</li>
             <li>PDF and Word downloads</li>
             <li>Live ATS score</li>
             <li>Job description match</li>
@@ -326,7 +326,7 @@ export function TechStudioLanding() {
           <div className="w">
             <h2>ATS-friendly resume templates for every role</h2>
             <p className="sub">
-              Choose from 50 resume templates in single-column, two-column and creative layouts. Every one
+              Choose from 26 resume templates in single-column, two-column and creative layouts. Every one
               downloads as PDF or Word.
             </p>
             <div className="tg">
@@ -337,6 +337,7 @@ export function TechStudioLanding() {
                   alt="Ribbon resume template preview"
                   loading="lazy"
                   width={420}
+                  height={594}
                 />
                 <h3>Ribbon</h3>
                 <p>
@@ -350,6 +351,7 @@ export function TechStudioLanding() {
                   alt="Meridian resume template preview"
                   loading="lazy"
                   width={420}
+                  height={594}
                 />
                 <h3>Meridian</h3>
                 <p>
@@ -363,6 +365,7 @@ export function TechStudioLanding() {
                   alt="Ledger resume template preview"
                   loading="lazy"
                   width={420}
+                  height={594}
                 />
                 <h3>Ledger</h3>
                 <p>
@@ -376,6 +379,7 @@ export function TechStudioLanding() {
                   alt="Stamp resume template preview"
                   loading="lazy"
                   width={420}
+                  height={594}
                 />
                 <h3>Stamp</h3>
                 <p>
@@ -384,7 +388,7 @@ export function TechStudioLanding() {
               </Link>
             </div>
             <div className="pills">
-              <Link href="/templates">All 50 templates</Link>
+              <Link href="/templates">All 26 templates</Link>
               <Link href="/templates/ats-friendly">ATS-friendly</Link>
               <Link href="/templates">Single column</Link>
               <Link href="/templates">Two column</Link>
@@ -1048,7 +1052,7 @@ export function TechStudioLanding() {
               <h3>How ResumeBabu helps you build an ATS-friendly resume</h3>
               <p>
                 Start in the <Link href="/create">resume builder</Link>, choose from{' '}
-                <Link href="/templates">50 resume templates</Link>, then run the{' '}
+                <Link href="/templates">26 resume templates</Link>, then run the{' '}
                 <Link href="/ats-checker">ATS resume checker</Link>. Paste a posting into{' '}
                 <Link href="/ats-checker">job description match</Link> to see which keywords are missing.
               </p>

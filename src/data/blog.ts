@@ -31,7 +31,7 @@ export interface BlogPost {
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'resume-advice-guide',
-    title: 'Resume Advice: The Complete Guide to Writing a Resume That Gets Interviews',
+    title: 'Resume Advice: Write a Resume That Gets Interviews',
     subtitle: 'Tailor your resume, choose the right format, craft quantified Google X-Y-Z bullet points, pass ATS screening, and avoid critical mistakes.',
     excerpt: 'The complete guide to actionable resume advice: learn how to tailor your resume, format for ATS algorithms, quantify achievements, write power bullets, and review before applying.',
     category: 'Resume Strategy',

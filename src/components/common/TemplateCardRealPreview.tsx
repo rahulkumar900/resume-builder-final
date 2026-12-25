@@ -4,6 +4,7 @@ import React, { useMemo, useRef, useState, useEffect } from 'react';
 import { ResumeData, TemplateId, EducationItem } from '@/types/resume';
 import { getTemplateSignatureFont } from '@/lib/templates';
 import { ResumeRenderer } from '@/components/resume-templates/ResumeRenderer';
+import { ResumePreviewHeadingContext } from '@/components/resume-templates/UnifiedResumeTemplate';
 
 interface TemplateCardRealPreviewProps {
   templateId: TemplateId;
@@ -369,7 +370,9 @@ export const TemplateCardRealPreview: React.FC<TemplateCardRealPreviewProps> = (
         }}
         className="absolute top-0 left-0 bg-white"
       >
-        <ResumeRenderer data={resumeData} activePage={1} disableGhostDOM={true} />
+        <ResumePreviewHeadingContext.Provider value={true}>
+          <ResumeRenderer data={resumeData} activePage={1} disableGhostDOM={true} />
+        </ResumePreviewHeadingContext.Provider>
       </div>
     </div>
   );

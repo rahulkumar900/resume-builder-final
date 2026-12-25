@@ -7,7 +7,7 @@ import { BLOG_POSTS } from '@/data/blog';
 import { BookOpen } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Career & Resume Strategy Blog | Ivy League & ATS Standards',
+  title: 'Resume & Career Blog: ATS & Fresher Guides',
   description:
     'Actionable career advice, Harvard FAS resume frameworks, ATS technical audits, fresher strategies, and Google XYZ formulas written by veteran recruiters.',
   keywords: [
