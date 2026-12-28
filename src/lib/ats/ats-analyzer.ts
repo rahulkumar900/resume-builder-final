@@ -1,4 +1,5 @@
 import { ResumeData, ResumeSectionId } from '@/types/resume';
+import { isValidJobRole } from '@/lib/ai/context-builder';
 import { SectionKey } from '@/types/builder';
 import {
   ACTION_VERBS_BY_CATEGORY,
@@ -290,6 +291,18 @@ export const analyzeResumeAts = (data?: ResumeData | null): AtsAuditResult => {
       title: 'Add City, State / Country Location',
       description: 'ATS search filters frequently filter by geographic radius (e.g. within 50 miles).',
       fixHint: 'Add "City, State" (e.g. "Austin, TX" or "London, UK") without street address.',
+      sectionKey: 'personal',
+    });
+  }
+
+  if (!isValidJobRole(p.jobTitle)) {
+    suggestions.push({
+      id: 'contact-missing-job-title',
+      category: 'contact',
+      severity: 'critical',
+      title: 'Missing Target Job Title',
+      description: 'Your resume header does not have a target job title yet. It is required for ATS role matching and AI suggestions.',
+      fixHint: 'Click "Target Job Title" in the header and enter the role you are applying for (e.g. "Senior Frontend Engineer").',
       sectionKey: 'personal',
     });
   }

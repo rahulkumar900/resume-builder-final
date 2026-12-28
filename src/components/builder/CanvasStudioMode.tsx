@@ -24,6 +24,8 @@ import {
 import { analyzeResumeAts } from '@/lib/ats/ats-analyzer';
 import { checkGrammar } from '@/lib/grammar/grammarEngine';
 import { aiSuggestionService } from '@/lib/ai/suggestion-service';
+import { buildAiRequestFromContext, isValidJobRole } from '@/lib/ai/context-builder';
+import { getSectionFallbackSuggestions } from '@/lib/ai/output-validator';
 import { getTemplateLayout, getDefaultSectionOrder } from '@/lib/templates/ordering';
 import { getTemplateDefaultSkillsGrouping } from '@/lib/templates/skills-sanitizer';
 import { CanvasHoverIssueCard } from '@/components/builder/canvas/CanvasHoverIssueCard';
@@ -196,20 +198,23 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
     aiOpenRef.current = aiOpen;
   }, [aiOpen]);
 
-  // Live coach tips derived from ATS analyzer
-  const coachTips = useMemo(() => {
+  // All live ATS issues derived from analyzeResumeAts (critical first, then recommended/warning)
+  const coachIssues = useMemo(() => {
     const report = analyzeResumeAts(resume);
-    const items = (report.suggestions || [])
+    return (report.suggestions || [])
       .filter((s) => s.severity !== 'good')
-      .map((s) => s.fixHint || s.description || s.title);
-
-    if (items.length === 0) {
-      return ['Your resume looks sharp. Click any text on the page to edit it directly.'];
-    }
-    return items;
+      .sort((a, b) => {
+        const rank = (sev: string) => (sev === 'critical' ? 0 : sev === 'warning' ? 1 : 2);
+        return rank(a.severity) - rank(b.severity);
+      });
   }, [resume]);
 
-  const currentTip = coachTips[tipIndex % coachTips.length];
+  const criticalIssueCount = useMemo(
+    () => coachIssues.filter((s) => s.severity === 'critical').length,
+    [coachIssues]
+  );
+
+  const currentIssue = coachIssues.length > 0 ? coachIssues[tipIndex % coachIssues.length] : null;
 
   const clearSectionAndContainerHighlights = useCallback(() => {
     if (activeSectionElRef.current) {
@@ -308,16 +313,59 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
     const doc = root.querySelector('#a4-resume-document');
     if (!doc) return;
 
+    const cssHighlights =
+      typeof window !== 'undefined' &&
+      'CSS' in window &&
+      'highlights' in window.CSS &&
+      typeof Highlight !== 'undefined'
+        ? (window.CSS as unknown as { highlights: Map<string, Highlight> }).highlights
+        : null;
+
+    const addInlineRanges = (el: HTMLElement, phrase: string, bucket: Range[]) => {
+      if (!cssHighlights || !phrase) return false;
+      const needle = phrase.toLowerCase();
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      let found = false;
+      let textNode = walker.nextNode() as Text | null;
+      while (textNode) {
+        const val = textNode.nodeValue || '';
+        const lower = val.toLowerCase();
+        let idx = lower.indexOf(needle);
+        while (idx !== -1) {
+          try {
+            const range = document.createRange();
+            range.setStart(textNode, idx);
+            range.setEnd(textNode, idx + phrase.length);
+            bucket.push(range);
+            found = true;
+          } catch {
+            // Skip invalid text range offsets
+          }
+          idx = lower.indexOf(needle, idx + phrase.length);
+        }
+        textNode = walker.nextNode() as Text | null;
+      }
+      return found;
+    };
+
     const clearAll = () => {
+      if (cssHighlights) {
+        cssHighlights.delete('canvas-spelling');
+        cssHighlights.delete('canvas-weak');
+      }
       doc
-        .querySelectorAll('.canvas-hl-weak, .canvas-hl-metric, .canvas-hl-empty, [data-canvas-placeholder]')
+        .querySelectorAll('.canvas-hl-weak, .canvas-hl-metric, .canvas-hl-empty, .canvas-hl-inline-only, [data-canvas-placeholder], [data-section-issue-label]')
         .forEach((node) => {
-          node.classList.remove('canvas-hl-weak', 'canvas-hl-metric', 'canvas-hl-empty');
+          node.classList.remove('canvas-hl-weak', 'canvas-hl-metric', 'canvas-hl-empty', 'canvas-hl-inline-only');
           node.removeAttribute('data-canvas-placeholder');
           node.removeAttribute('data-hl-kind');
           node.removeAttribute('data-hl-title');
           node.removeAttribute('data-hl-reason');
           node.removeAttribute('data-hl-fix');
+          node.removeAttribute('data-section-issue-label');
+          node.removeAttribute('data-section-issue-severity');
+          node.removeAttribute('data-section-issue-title');
+          node.removeAttribute('data-section-issue-reason');
         });
     };
 
@@ -326,6 +374,8 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
       clearAll();
       if (!enabled) return;
 
+      const spellingRanges: Range[] = [];
+      const weakRanges: Range[] = [];
       const annotatedIds = new Set<string>();
       const candidates = doc.querySelectorAll('h1, h2, h3, h4, p, li, span, div, a, td, th');
       candidates.forEach((node) => {
@@ -349,10 +399,73 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
         if (isPh) {
           el.setAttribute('data-canvas-placeholder', 'true');
           if (highlightsOn) {
-            el.classList.add('canvas-hl-empty');
-            el.setAttribute('data-hl-kind', 'empty');
-            el.setAttribute('data-hl-title', 'Placeholder text');
-            el.setAttribute('data-hl-reason', 'Click to replace this placeholder with your own.');
+            const lower = text.toLowerCase();
+            const isRolePlaceholder =
+              Boolean(el.closest('[data-ghost-role="true"]')) ||
+              /^(target job title|the role you are applying for\?)$/i.test(text);
+
+            let issueTitle = '';
+            let issueReason = '';
+
+            if (isRolePlaceholder && !isValidJobRole(resumeRef.current.personalInfo?.jobTitle)) {
+              issueTitle = 'Missing Job Title';
+              issueReason =
+                'Required for ATS role matching and AI suggestions. Click to enter your target job title.';
+            } else if (/^your name$/i.test(text)) {
+              issueTitle = 'Missing Full Name';
+              issueReason = 'Enter your full name so recruiters can identify your resume.';
+            } else if (/(^email$|you@example\.com)/i.test(lower)) {
+              issueTitle = 'Missing Email Address';
+              issueReason = 'Required so recruiters and ATS portals can reach you.';
+            } else if (/(^phone$|\+1 \(555\))/i.test(lower)) {
+              issueTitle = 'Missing Phone Number';
+              issueReason = 'Add a reachable phone number with country code.';
+            } else if (/^(location|city,\s*(state|country))$/i.test(lower)) {
+              issueTitle = 'Missing Location';
+              issueReason = 'ATS searches often filter candidates by city or region.';
+            } else if (/linkedin/i.test(lower)) {
+              issueTitle = 'Missing LinkedIn URL';
+              issueReason = 'Add your LinkedIn profile URL to boost recruiter trust.';
+            } else if (/github\.com\/username/i.test(lower)) {
+              issueTitle = 'Missing Project Link';
+              issueReason = 'Add a live demo or repository URL, or remove the link.';
+            } else if (/(write a brief|professional summary|summary here)/i.test(lower)) {
+              issueTitle = 'Missing Summary';
+              issueReason = 'Add a 2–3 sentence pitch naming your target role and key impact.';
+            } else if (/^(role title|title|job title)$/i.test(lower)) {
+              issueTitle = 'Missing Role Title';
+              issueReason = 'Enter your specific role title for this entry.';
+            } else if (/(company name|organization name)/i.test(lower)) {
+              issueTitle = 'Missing Organization';
+              issueReason = 'Enter the employer or organization name.';
+            } else if (/(degree|school or university|university name)/i.test(lower)) {
+              issueTitle = 'Missing Education Detail';
+              issueReason = 'Replace this placeholder with your degree or institution name.';
+            } else if (/(award title|issuing organization|certificate name|test name|score)/i.test(lower)) {
+              issueTitle = 'Missing Credential Detail';
+              issueReason = 'Fill in the real title, issuer, or score for this entry.';
+            } else if (/(highlight your accomplishments|delivered measurable impact|add summary or achievement)/i.test(lower)) {
+              issueTitle = 'Add Real Accomplishment';
+              issueReason = 'Replace this sample line with a specific result and metric.';
+            } else if (/^(skill|new skill|skill \d+|tag \d+)$/i.test(lower)) {
+              issueTitle = 'Missing Skill';
+              issueReason = 'Replace this placeholder with a real skill relevant to your role.';
+            } else if (/(date period|start\s*[-–]\s*end)/i.test(lower)) {
+              issueTitle = 'Missing Dates';
+              issueReason = 'Click to pick start and end dates from the calendar.';
+            }
+
+            if (issueTitle) {
+              el.classList.add('canvas-hl-weak');
+              el.setAttribute('data-hl-kind', 'weak');
+              el.setAttribute('data-hl-title', issueTitle);
+              el.setAttribute('data-hl-reason', issueReason);
+            } else {
+              el.classList.add('canvas-hl-empty');
+              el.setAttribute('data-hl-kind', 'empty');
+              el.setAttribute('data-hl-title', 'Missing detail');
+              el.setAttribute('data-hl-reason', 'Click to replace this placeholder with your own.');
+            }
           }
           return;
         }
@@ -367,7 +480,15 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
         const grammar = checkGrammar(target.value);
         if (grammar.issues.length > 0) {
           const firstIssue = grammar.issues[0];
-          el.classList.add('canvas-hl-weak');
+          let matchedInline = false;
+          for (const iss of grammar.issues) {
+            if (!iss.originalText) continue;
+            const targetBucket = iss.category === 'spelling' ? spellingRanges : weakRanges;
+            if (addInlineRanges(el, iss.originalText, targetBucket)) {
+              matchedInline = true;
+            }
+          }
+          el.classList.add(matchedInline ? 'canvas-hl-inline-only' : 'canvas-hl-weak');
           el.setAttribute('data-hl-kind', 'weak');
           el.setAttribute(
             'data-hl-title',
@@ -388,7 +509,8 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
         if (target.isHighlightBullet || target.isSummary) {
           const weakMatch = target.value.match(WEAK_PHRASE_REGEX);
           if (weakMatch) {
-            el.classList.add('canvas-hl-weak');
+            const matchedInline = addInlineRanges(el, weakMatch[0], weakRanges);
+            el.classList.add(matchedInline ? 'canvas-hl-inline-only' : 'canvas-hl-weak');
             el.setAttribute('data-hl-kind', 'weak');
             el.setAttribute('data-hl-title', 'Weak phrasing');
             el.setAttribute(
@@ -409,6 +531,62 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
           );
         }
       });
+
+      if (cssHighlights) {
+        if (spellingRanges.length > 0) {
+          cssHighlights.set('canvas-spelling', new Highlight(...spellingRanges));
+        }
+        if (weakRanges.length > 0) {
+          cssHighlights.set('canvas-weak', new Highlight(...weakRanges));
+        }
+      }
+
+      // Attach inline section-level ATS issue badges directly on Canvas sections (no modal/sidebar)
+      if (highlightsOn && coachIssues.length > 0) {
+        const grouped = new Map<string, typeof coachIssues>();
+        for (const issue of coachIssues) {
+          let secId = '';
+          if (issue.category === 'contact') secId = '__header__';
+          else if (issue.category === 'summary') secId = 'summary';
+          else if (issue.sectionKey && issue.sectionKey !== 'review') secId = issue.sectionKey;
+          if (!secId) continue;
+          const arr = grouped.get(secId) || [];
+          arr.push(issue);
+          grouped.set(secId, arr);
+        }
+
+        grouped.forEach((issues, secId) => {
+          const sectionEl =
+            secId === '__header__'
+              ? (doc.querySelector('[data-ghost-header="true"]') as HTMLElement | null)
+              : (doc.querySelector(`[data-ghost-section="${secId}"]`) as HTMLElement | null);
+          if (!sectionEl) return;
+          const critCount = issues.filter((i) => i.severity === 'critical').length;
+          const severity = critCount > 0 ? 'critical' : 'recommended';
+          const label =
+            critCount > 0
+              ? `⚠ ${critCount} critical${issues.length > critCount ? ` · ${issues.length - critCount} tip` : ''}`
+              : `${issues.length} ${issues.length === 1 ? 'tip' : 'tips'}`;
+          const sectionIssueTitle = `${secId === '__header__' ? 'Header' : secId.charAt(0).toUpperCase() + secId.slice(1)} (${issues.length} ${issues.length === 1 ? 'issue' : 'issues'})`;
+          const sectionIssueReason = issues
+            .map((i) => `• ${i.title}\n  ${i.fixHint || i.description}`)
+            .join('\n\n');
+          sectionEl.setAttribute('data-section-issue-label', label);
+          sectionEl.setAttribute('data-section-issue-severity', severity);
+          sectionEl.setAttribute('data-section-issue-title', sectionIssueTitle);
+          sectionEl.setAttribute('data-section-issue-reason', sectionIssueReason);
+          // Attach hover metadata to section heading if it isn't already highlighted
+          const headingEl =
+            secId === '__header__'
+              ? (sectionEl.querySelector('[data-ghost-role="true"], h1') as HTMLElement | null)
+              : (sectionEl.querySelector('h2, h3, .rb-sh') as HTMLElement | null);
+          if (headingEl && !headingEl.hasAttribute('data-hl-kind')) {
+            headingEl.setAttribute('data-hl-kind', 'weak');
+            headingEl.setAttribute('data-hl-title', sectionIssueTitle);
+            headingEl.setAttribute('data-hl-reason', sectionIssueReason);
+          }
+        });
+      }
     };
 
     runAnnotations();
@@ -427,8 +605,12 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
     return () => {
       observer.disconnect();
       if (rafId !== null) cancelAnimationFrame(rafId);
+      if (cssHighlights) {
+        cssHighlights.delete('canvas-spelling');
+        cssHighlights.delete('canvas-weak');
+      }
     };
-  }, [enabled, highlightsOn, displayResume]);
+  }, [enabled, highlightsOn, displayResume, coachIssues]);
 
   // Global keyboard & outside click handling
   useEffect(() => {
@@ -609,6 +791,17 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
       const toneToUse = toneOverride || aiTone;
       if (toneOverride) setAiTone(toneOverride);
       setAiOpen(true);
+
+      // Strict hard gate: require a real Job Title in the resume header before ANY AI generation
+      if (!isValidJobRole(resumeRef.current.personalInfo?.jobTitle)) {
+        setAiLoading(false);
+        setAiSuggestions([
+          'Please enter your Job Title in the resume header first before generating AI suggestions.',
+        ]);
+        showToast('Add your Job Title first');
+        return;
+      }
+
       setAiLoading(true);
       const currentText =
         (activeElRef.current?.textContent || '').replace(/\s+/g, ' ').trim() || target.value;
@@ -631,34 +824,42 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
         }
       }
 
+      const section =
+        target.aiContext?.section || (target.isSummary ? 'summary' : 'experience');
+      const req = buildAiRequestFromContext({
+        resume: resumeRef.current,
+        section,
+        entryTitle: target.aiContext?.entryTitle,
+        company: target.aiContext?.company,
+        organization: target.aiContext?.organization,
+        projectName: target.aiContext?.projectName,
+        dates: target.aiContext?.dates,
+        technologies: target.aiContext?.technologies,
+        siblingBullets: target.aiContext?.siblingBullets,
+        customSectionType: target.aiContext?.customSectionType,
+        existingContent: currentText,
+        tone: toneToUse,
+      });
+
+      // Hard gate: never generate without a real job role entered
+      if (!isValidJobRole(req.targetRole)) {
+        setAiLoading(false);
+        setAiSuggestions([
+          'Please enter your target job role in the resume header first to get tailored AI suggestions.',
+        ]);
+        showToast('Enter your target job role first');
+        return;
+      }
+
       try {
-        const section =
-          target.aiContext?.section || (target.isSummary ? 'summary' : 'experience');
-        const resp = await aiSuggestionService.generateSuggestions({
-          section,
-          targetRole: resumeRef.current.personalInfo.jobTitle || 'Professional',
-          company: target.aiContext?.company,
-          projectName: target.aiContext?.projectName,
-          tone: toneToUse,
-          existingContent: currentText,
-          forceFresh: Boolean(currentText),
-          userFocusPrompt: currentText
-            ? `Rewrite this exact ${target.section} text (${toneToUse} style) to make it sharper, fix any errors, and highlight measurable impact: "${currentText}"`
-            : undefined,
-        });
+        const resp = await aiSuggestionService.generateSuggestions(req);
         const merged = [...localSuggestions, ...(resp.suggestions || [])].filter(
           (item, idx, arr) => item && item !== currentText && arr.indexOf(item) === idx
         );
         setAiSuggestions(merged.slice(0, 4));
       } catch {
-        setAiSuggestions(
-          localSuggestions.length > 0
-            ? localSuggestions
-            : [
-                'Spearheaded cross-functional delivery, reducing turnaround time by 30% across key workflows.',
-                'Designed and shipped scalable improvements serving 10,000+ monthly active users.',
-              ]
-        );
+        const fallback = getSectionFallbackSuggestions(req);
+        setAiSuggestions(localSuggestions.length > 0 ? [...localSuggestions, ...fallback].slice(0, 4) : fallback);
       } finally {
         setAiLoading(false);
       }
@@ -1009,6 +1210,36 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
     const docEl = rawTarget.closest('#a4-resume-document');
     if (!docEl) return;
 
+    // Click on a floating right-margin section issue pill (::after pseudo-element) → show solution card
+    const issueSectionEl = rawTarget.closest('[data-section-issue-label]') as HTMLElement | null;
+    if (issueSectionEl) {
+      const sRect = issueSectionEl.getBoundingClientRect();
+      if (e.clientX >= sRect.right + 36 && e.clientY >= sRect.top - 8 && e.clientY <= sRect.top + 32) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (hoverHideTimerRef.current) {
+          clearTimeout(hoverHideTimerRef.current);
+          hoverHideTimerRef.current = null;
+        }
+        const title = issueSectionEl.getAttribute('data-section-issue-title') || 'Section issues';
+        const reason = issueSectionEl.getAttribute('data-section-issue-reason') || '';
+        const sev = issueSectionEl.getAttribute('data-section-issue-severity');
+        const headingTarget =
+          (issueSectionEl.querySelector('[data-ghost-role="true"], h1, h2, h3, .rb-sh') as HTMLElement | null) ||
+          issueSectionEl;
+        const left = Math.max(12, Math.min(window.innerWidth - 306, e.clientX - 240));
+        const top = Math.max(68, Math.min(window.innerHeight - 220, sRect.top + 26));
+        setHoverIssue({
+          element: headingTarget,
+          kind: sev === 'critical' ? 'weak' : 'metric',
+          title,
+          reason,
+          pos: { top, left },
+        });
+        return;
+      }
+    }
+
     // Prevent links (<a href=...>) inside the resume from navigating away while editing on canvas
     const anchor = rawTarget.closest('a');
     if (anchor) {
@@ -1221,11 +1452,44 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
   const handleHoverQuickSuggest = () => {
     if (!hoverIssue) return;
     const el = hoverIssue.element;
-    const matched = matchCanvasTarget(el.textContent || '', resumeRef.current);
+    const latestDisplay = applyCanvasPlaceholders(resumeRef.current);
+
+    let matched = matchCanvasTarget(el.textContent || '', latestDisplay);
+    let targetEl: HTMLElement = el;
+
+    // If the issue card was opened from a section heading/pill, target the first AI-editable field inside that section
+    if (!matched) {
+      const sectionRoot =
+        (el.closest('[data-ghost-section], [data-ghost-header="true"]') as HTMLElement | null) || el;
+      const candidates = Array.from(
+        sectionRoot.querySelectorAll('li, p, [data-ghost-role="true"], h1, span, div')
+      ) as HTMLElement[];
+
+      let fallbackMatch: { el: HTMLElement; target: CanvasEditTarget } | null = null;
+      for (const node of candidates) {
+        if (node.querySelector('h2, h3, .rb-sh')) continue;
+        const txt = (node.textContent || '').trim();
+        if (!txt) continue;
+        const m = matchCanvasTarget(txt, latestDisplay);
+        if (!m) continue;
+        if (m.aiContext || m.isHighlightBullet || m.isSummary) {
+          targetEl = node;
+          matched = m;
+          break;
+        }
+        if (!fallbackMatch) {
+          fallbackMatch = { el: node, target: m };
+        }
+      }
+      if (!matched && fallbackMatch) {
+        targetEl = fallbackMatch.el;
+        matched = fallbackMatch.target;
+      }
+    }
+
+    setHoverIssue(null);
     if (matched) {
-      activateInlineElement(el, matched, true);
-    } else {
-      setHoverIssue(null);
+      activateInlineElement(targetEl, matched, true);
     }
   };
 
@@ -1777,44 +2041,131 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
             background-color: rgba(20, 128, 90, 0.08) !important;
             border-radius: 4px;
           }
+          ::highlight(canvas-spelling) {
+            text-decoration: underline wavy #ef4444;
+            text-decoration-thickness: 1.5px;
+            background-color: rgba(239, 68, 68, 0.12);
+          }
+          ::highlight(canvas-weak) {
+            text-decoration: underline wavy #f59e0b;
+            text-decoration-thickness: 1.5px;
+            background-color: rgba(245, 158, 11, 0.14);
+          }
+          .canvas-hl-inline-only {
+            cursor: text;
+          }
           .canvas-hl-weak {
-            border-bottom: 2px dotted #f59e0b;
-            background-color: rgba(245, 158, 11, 0.08);
-            border-radius: 3px;
+            text-decoration: underline wavy #f59e0b;
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1.5px;
           }
           .canvas-hl-metric {
-            border-bottom: 2px dotted #6366f1;
-            background-color: rgba(99, 102, 241, 0.07);
-            border-radius: 3px;
+            text-decoration: underline dotted rgba(99, 102, 241, 0.65);
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1.5px;
           }
           .canvas-hl-empty {
-            border-bottom: 1px dotted rgba(100, 116, 139, 0.45);
-            border-radius: 2px;
+            text-decoration: underline dotted rgba(100, 116, 139, 0.45);
+            text-underline-offset: 3px;
+          }
+          .a4-page-sheet {
+            overflow: visible !important;
+          }
+          [data-section-issue-label] {
+            position: relative !important;
+          }
+          [data-section-issue-label]::after {
+            content: attr(data-section-issue-label);
+            position: absolute;
+            top: 0;
+            left: calc(100% + 58px);
+            font: 700 10px/1 ui-sans-serif, system-ui, sans-serif;
+            letter-spacing: 0.01em;
+            padding: 4px 8px;
+            border-radius: 9999px;
+            pointer-events: auto;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+            transition: transform 120ms ease, box-shadow 120ms ease;
+            z-index: 5;
+          }
+          [data-section-issue-label]:hover::after {
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+          }
+          [data-section-issue-severity="critical"]::after {
+            background: #fff1f2;
+            color: #be123c;
+            border: 1px solid rgba(225, 29, 72, 0.4);
+          }
+          [data-section-issue-severity="recommended"]::after {
+            background: #fffbeb;
+            color: #b45309;
+            border: 1px solid rgba(245, 158, 11, 0.45);
           }
         `}</style>
       )}
 
       {/* Live Coach & Canvas Toolbar (Desktop Canvas mode only) */}
       {enabled && (
-        <div className="hidden lg:flex shrink-0 bg-card/95 backdrop-blur-md border-b border-border px-4 py-2 items-center justify-between gap-3 z-20">
-          {/* Left: Live Coach Tip */}
+        <div className="relative hidden lg:flex shrink-0 bg-card/95 backdrop-blur-md border-b border-border px-4 py-2 items-center justify-between gap-3 z-20">
+          {/* Left: Live ATS Issues Strip (cycles ALL issues, critical first) */}
           <div className="flex items-center gap-2 min-w-0 flex-1">
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary text-[#14805a] dark:text-[#5ad1a2] font-semibold text-xs shrink-0 border border-[#14805a]/20">
-              <Sparkles className="w-3 h-3" />
-              <span>Live Coach</span>
-            </span>
-            <span className="text-xs text-foreground/90 font-medium truncate">
-              {currentTip}
-            </span>
-            {coachTips.length > 1 && (
-              <button
-                type="button"
-                onClick={() => setTipIndex((i) => i + 1)}
-                className="p-1 rounded-full hover:bg-muted text-muted-foreground hover:text-foreground transition-colors shrink-0 cursor-pointer"
-                title="Next tip"
-              >
-                <RefreshCw className="w-3.5 h-3.5" />
-              </button>
+            {currentIssue ? (
+              <>
+                <span
+                  className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-semibold text-xs shrink-0 border ${
+                    criticalIssueCount > 0
+                      ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-300/80'
+                      : 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-300/80'
+                  }`}
+                >
+                  <Sparkles className="w-3 h-3" />
+                  <span>
+                    {coachIssues.length} {coachIssues.length === 1 ? 'Issue' : 'Issues'}
+                    {criticalIssueCount > 0 ? ` (${criticalIssueCount} Critical)` : ''}
+                  </span>
+                </span>
+                <span
+                  className={`text-[10px] font-bold uppercase tracking-wide shrink-0 ${
+                    currentIssue.severity === 'critical'
+                      ? 'text-rose-600 dark:text-rose-400'
+                      : 'text-amber-700 dark:text-amber-400'
+                  }`}
+                >
+                  {currentIssue.severity}
+                </span>
+                <span className="text-xs text-foreground/90 font-medium truncate">
+                  <strong className="font-semibold text-foreground">{currentIssue.title}:</strong>{' '}
+                  {currentIssue.fixHint || currentIssue.description}
+                </span>
+                {coachIssues.length > 1 && (
+                  <div className="inline-flex items-center gap-1 shrink-0">
+                    <span className="text-[11px] font-semibold tabular-nums text-muted-foreground">
+                      {(tipIndex % coachIssues.length) + 1}/{coachIssues.length}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setTipIndex((i) => i + 1)}
+                      className="p-1 rounded-full hover:bg-muted text-muted-foreground hover:text-foreground transition-colors shrink-0 cursor-pointer"
+                      title="Next issue"
+                      aria-label="Next issue"
+                    >
+                      <RefreshCw className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                )}
+              </>
+            ) : (
+              <>
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary text-[#14805a] dark:text-[#5ad1a2] font-semibold text-xs shrink-0 border border-[#14805a]/20">
+                  <Sparkles className="w-3 h-3" />
+                  <span>All Clear</span>
+                </span>
+                <span className="text-xs text-foreground/90 font-medium truncate">
+                  Your resume passed every check. Click any text on the page to edit it directly.
+                </span>
+              </>
             )}
             <button
               type="button"
@@ -1825,7 +2176,7 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
             </button>
           </div>
 
-          {/* Right: Highlights toggle, + Add Section, Open Forms */}
+          {/* Right: Highlights toggle, + Add Section */}
           <div className="flex items-center gap-2 shrink-0 pl-3 border-l border-border/70">
             <button
               type="button"

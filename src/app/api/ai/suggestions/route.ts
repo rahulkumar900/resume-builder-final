@@ -1,16 +1,21 @@
 /**
  * @file route.ts
- * @description Next.js Route Handler for generating section-specific AI suggestions using Google Gemini.
+ * @description Next.js Route Handler for generating section-specific AI suggestions
+ * and rewriting already-written content using Google Gemini.
  *
  * SOLID Principles Alignment:
- * - Single Responsibility Principle (SRP): Dedicated solely to processing suggestion requests,
- *   prompt engineering for Gemini, and delivering structured JSON responses.
- * - Dependency Inversion: Exposes a standardized HTTP contract consumed by client suggestion services.
+ * - Single Responsibility Principle (SRP): Orchestrates request validation, cache isolation,
+ *   LLM generation, and output validation without embedding per-section prompt prose.
+ * - Open/Closed Principle (OCP): Section prompt rules live in `prompt-registry.ts`.
+ * - Dependency Inversion: Exposes a standardized HTTP contract consumed by client services.
  */
 
 import { NextResponse } from 'next/server';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { AiSuggestionRequest } from '@/lib/ai/types';
+import { isValidJobRole } from '@/lib/ai/context-builder';
+import { buildSectionPrompt } from '@/lib/ai/prompt-registry';
+import { validateAndCleanSuggestions } from '@/lib/ai/output-validator';
 import {
   fetchRoleSuggestionsFromDb,
   saveRoleSuggestionsToDb,
@@ -18,8 +23,22 @@ import {
 
 const apiKey = process.env.GEMINI_API_KEY || '';
 const genAI = apiKey ? new GoogleGenerativeAI(apiKey) : null;
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.6-flash';
 
 export const dynamic = 'force-dynamic';
+
+/** Only cache/reuse DB entries for generic, fresh generation with no user-specific text. */
+function isCacheableGenericRequest(body: AiSuggestionRequest): boolean {
+  const mode = body.mode ?? (body.existingContent?.trim() ? 'rewrite' : 'generate');
+  return (
+    mode === 'generate' &&
+    !body.forceFresh &&
+    !body.userFocusPrompt?.trim() &&
+    !body.existingContent?.trim() &&
+    !body.siblingBullets?.length &&
+    ['summary', 'experience', 'project', 'skills'].includes(body.section)
+  );
+}
 
 export async function POST(req: Request) {
   try {
@@ -27,31 +46,32 @@ export async function POST(req: Request) {
     const {
       section,
       targetRole,
-      company = 'Organization',
-      projectName = 'Flagship Project',
-      technologies = [],
       seniorityLevel = 'mid',
       tone = 'metrics',
-      userFocusPrompt,
       existingContent,
-      forceFresh = false,
+      siblingBullets,
     } = body;
 
-    if (!targetRole || !targetRole.trim()) {
+    // Hard gate: never generate without a real, non-placeholder job role
+    if (!isValidJobRole(targetRole)) {
       return NextResponse.json(
-        { error: 'Target role is required for generating tailored suggestions.' },
+        {
+          error: 'Please enter your target job role before generating AI suggestions.',
+          code: 'JOB_ROLE_REQUIRED',
+        },
         { status: 400 }
       );
     }
 
-    // Step 1: Check Supabase DB cache first (sub-50ms instant response)
-    // Only check DB if user didn't request fresh generation or custom rewrite
-    if (!forceFresh && !userFocusPrompt?.trim() && !existingContent?.trim()) {
+    const canUseDbCache = isCacheableGenericRequest(body);
+
+    // Step 1: Check Supabase DB cache for generic fresh generation only
+    if (canUseDbCache) {
       try {
         const dbResult = await fetchRoleSuggestionsFromDb({
           role: targetRole,
-          section,
-          tone,
+          section: section as 'summary' | 'experience' | 'project' | 'skills',
+          tone: tone === 'grammar' ? 'concise' : tone,
           seniority: seniorityLevel,
           limit: section === 'summary' ? 3 : 4,
         });
@@ -62,20 +82,31 @@ export async function POST(req: Request) {
             : dbResult.suggestions && dbResult.suggestions.length >= 3;
 
         if (hasEnoughSuggestions) {
-          return NextResponse.json({
-            success: true,
-            suggestions: dbResult.suggestions,
-            skillGroups: dbResult.skillGroups,
-            items: dbResult.items,
-            provider: 'database',
-          });
+          const cleaned =
+            section === 'skills'
+              ? dbResult.suggestions
+              : validateAndCleanSuggestions(dbResult.suggestions, {
+                  section,
+                  existingContent,
+                  siblingBullets,
+                });
+
+          if (section === 'skills' || cleaned.length >= 2) {
+            return NextResponse.json({
+              success: true,
+              suggestions: cleaned,
+              skillGroups: dbResult.skillGroups,
+              items: dbResult.items,
+              provider: 'database',
+            });
+          }
         }
       } catch (dbErr) {
         console.warn('DB lookup failed, proceeding to Gemini generation:', dbErr);
       }
     }
 
-    // Step 2: Fall back to Gemini generation if DB misses or fresh generation requested
+    // Step 2: Generate with Gemini using the section-specific grounded prompt
     if (!genAI || !apiKey) {
       return NextResponse.json(
         { error: 'GEMINI_API_KEY is not configured on the server.', provider: 'fallback' },
@@ -84,149 +115,49 @@ export async function POST(req: Request) {
     }
 
     const model = genAI.getGenerativeModel({
-      model: 'gemini-3.6-flash',
+      model: GEMINI_MODEL,
       generationConfig: {
         responseMimeType: 'application/json',
-        temperature: 0.7,
+        temperature: body.mode === 'rewrite' ? 0.4 : 0.65,
         maxOutputTokens: 2048,
       },
     });
 
-    let prompt = '';
-
-    switch (section) {
-      case 'skills': {
-        prompt = `
-You are an expert executive recruiter and ATS resume optimization engine.
-Analyze the target job role "${targetRole}" with seniority "${seniorityLevel}".
-Generate 3 distinct, highly relevant skill categories for a world-class resume:
-1. "Core Domain & Hard Skills" (fundamental domain competencies)
-2. "Tools, Frameworks & Technologies" (industry-standard software, platforms, libraries)
-3. "Methodologies & Professional Skills" (work methodologies, leadership, collaboration)
-
-${technologies.length > 0 ? `Incorporate or expand upon these candidate technologies: ${technologies.join(', ')}` : ''}
-
-Output strictly valid JSON with this exact schema:
-{
-  "skillGroups": [
-    {
-      "category": "Category Title",
-      "items": ["Skill 1", "Skill 2", "Skill 3", "Skill 4", "Skill 5", "Skill 6"]
-    }
-  ]
-}
-`;
-        break;
-      }
-
-      case 'experience': {
-        prompt = `
-You are a master executive resume writer.
-Generate 4 high-impact resume accomplishment bullet points for:
-- Role: ${targetRole}
-- Company: ${company}
-- Seniority: ${seniorityLevel}
-- Tone: ${tone} (metrics = quantifiable achievements & percentages; leadership = mentoring, cross-functional alignment; technical = architecture, system reliability; concise = brief, action-oriented)
-${userFocusPrompt ? `- User Focus / Specific Guidance: "${userFocusPrompt}"` : ''}
-${existingContent ? `- Polish and elevate this existing bullet: "${existingContent}"` : ''}
-
-Strict Rules:
-1. Start EVERY bullet point with a powerful past-tense action verb (e.g., Architected, Spearheaded, Engineered, Overhauled, Orchestrated, Streamlined).
-2. Follow Google's X-Y-Z formula: "Accomplished [X] as measured by [Y], by doing [Z]".
-3. Include realistic, quantifiable metrics (e.g. % improvements, dollar savings, latency drops, user scale).
-4. No generic fluff or clichés.
-
-Output strictly valid JSON with this exact schema:
-{
-  "suggestions": [
-    "string bullet 1",
-    "string bullet 2",
-    "string bullet 3",
-    "string bullet 4"
-  ]
-}
-`;
-        break;
-      }
-
-      case 'project': {
-        prompt = `
-You are an expert technical recruiter and engineering leader.
-Generate 4 compelling project accomplishment bullet points for:
-- Project Name: ${projectName}
-- Technologies: ${technologies.length > 0 ? technologies.join(', ') : 'Modern Industry Stacks'}
-- Target Role: ${targetRole}
-- Tone: ${tone}
-${userFocusPrompt ? `- Special Focus: "${userFocusPrompt}"` : ''}
-
-Strict Rules:
-1. Start each bullet with a strong action verb.
-2. Emphasize architecture, system design, performance optimizations, and user impact.
-3. Quantify throughput, latency, code coverage, or user engagement where appropriate.
-
-Output strictly valid JSON with this exact schema:
-{
-  "suggestions": [
-    "string bullet 1",
-    "string bullet 2",
-    "string bullet 3",
-    "string bullet 4"
-  ]
-}
-`;
-        break;
-      }
-
-      case 'summary':
-      default: {
-        prompt = `
-You are an executive career coach and resume strategist.
-Generate 3 distinct, compelling professional summary paragraphs (2 to 3 sentences each) for:
-- Target Role: ${targetRole}
-- Seniority: ${seniorityLevel}
-- Tone: ${tone}
-${userFocusPrompt ? `- Candidate Strengths / Specialization: "${userFocusPrompt}"` : ''}
-
-Strict Rules:
-1. Highlight unique value proposition, core domain strengths, and career impact.
-2. Ensure engaging narrative flow tailored for modern ATS and human hiring managers.
-
-Output strictly valid JSON with this exact schema:
-{
-  "suggestions": [
-    "string summary variation 1",
-    "string summary variation 2",
-    "string summary variation 3"
-  ]
-}
-`;
-        break;
-      }
-    }
-
+    const prompt = buildSectionPrompt(body);
     const result = await model.generateContent(prompt);
     const responseText = result.response.text();
     const cleanJson = responseText.replace(/```(?:json)?\s*([\s\S]*?)\s*```/g, '$1').trim();
     const parsed = JSON.parse(cleanJson);
 
-    const freshSuggestions: string[] =
+    const rawSuggestions: string[] =
       parsed.suggestions ||
       (parsed.skillGroups ? parsed.skillGroups.flatMap((g: { items: string[] }) => g.items) : []);
     const freshSkillGroups = parsed.skillGroups;
 
-    // Persist new suggestions to Supabase
-    try {
-      await saveRoleSuggestionsToDb({
-        role: targetRole,
-        section,
-        suggestions: freshSuggestions,
-        skillGroups: freshSkillGroups,
-        tone,
-        seniority: seniorityLevel,
-        source: 'gemini',
-      });
-    } catch (saveErr) {
-      console.warn('AI suggestion save failed:', saveErr);
+    const freshSuggestions =
+      section === 'skills'
+        ? rawSuggestions.map((s) => String(s).trim()).filter(Boolean)
+        : validateAndCleanSuggestions(rawSuggestions, {
+            section,
+            existingContent,
+            siblingBullets,
+          });
+
+    // Step 3: Save to global DB cache ONLY for generic fresh generation (never pollute with user rewrites)
+    if (canUseDbCache && freshSuggestions.length > 0) {
+      try {
+        await saveRoleSuggestionsToDb({
+          role: targetRole,
+          section: section as 'summary' | 'experience' | 'project' | 'skills',
+          suggestions: freshSuggestions,
+          skillGroups: freshSkillGroups,
+          tone: tone === 'grammar' ? 'concise' : tone,
+          seniority: seniorityLevel,
+          source: 'gemini',
+        });
+      } catch (saveErr) {
+        console.warn('AI suggestion save failed:', saveErr);
+      }
     }
 
     return NextResponse.json({

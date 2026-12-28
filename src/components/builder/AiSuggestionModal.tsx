@@ -52,6 +52,7 @@ import {
   CATEGORIZED_EDUCATION_SUGGESTIONS,
 } from '@/lib/editor-constants';
 import { aiSuggestionService } from '@/lib/ai/suggestion-service';
+import { isValidJobRole } from '@/lib/ai/context-builder';
 import { recordSuggestionUsage } from '@/lib/services/aiSuggestionDbService';
 import {
   AiSectionType,
@@ -239,7 +240,13 @@ export const AiSuggestionModal: React.FC<AiSuggestionModalProps> = ({
 
   // Execute generation on explicit user action via AiSuggestionService
   const handleGenerate = async (forceFresh = false) => {
-    const targetRoleToUse = currentRole || roleInput.trim() || 'Software Engineer';
+    const targetRoleToUse = (currentRole || roleInput).trim();
+    if (!isValidJobRole(targetRoleToUse)) {
+      setIsEditingRole(true);
+      setGeneratedItems([]);
+      setHasGenerated(false);
+      return;
+    }
     setIsGenerating(true);
 
     const parsedTech = aiTechInput
@@ -248,20 +255,23 @@ export const AiSuggestionModal: React.FC<AiSuggestionModalProps> = ({
       .filter(Boolean);
 
     const sectionMapping: AiSectionType =
-      type === 'bullet' || type === 'education' ? 'experience' : type;
+      type === 'education' ? 'education' : type === 'bullet' ? 'experience' : type;
+    const cleanedExisting = existingText?.trim();
 
     try {
       const res = await aiSuggestionService.generateSuggestions({
         section: sectionMapping,
+        mode: cleanedExisting ? 'rewrite' : 'generate',
         targetRole: targetRoleToUse,
-        company: aiCompany || (type === 'bullet' ? 'Tech Company' : undefined),
-        projectName: aiProject || (type === 'project' ? 'Flagship Project' : undefined),
+        company: aiCompany || undefined,
+        organization: aiCompany || undefined,
+        projectName: aiProject || undefined,
         technologies: parsedTech.length > 0 ? parsedTech : techContext,
         seniorityLevel: aiSeniority,
         tone: aiTone,
         userFocusPrompt: userFocusPrompt.trim() || undefined,
-        existingContent: existingText,
-        forceFresh,
+        existingContent: cleanedExisting || undefined,
+        forceFresh: forceFresh || Boolean(cleanedExisting),
       });
 
       setGeneratedItems(res.suggestions || []);
@@ -806,14 +816,21 @@ export const AiSuggestionModal: React.FC<AiSuggestionModalProps> = ({
                   )}
                 </div>
 
+                {/* Strict Job Title Guard Banner */}
+                {!isValidJobRole((currentRole || roleInput).trim()) && (
+                  <div className="rounded-lg border border-amber-300/80 dark:border-amber-800/60 bg-amber-50/90 dark:bg-amber-950/40 px-3 py-2 text-[11px] text-amber-900 dark:text-amber-200 font-medium">
+                    Please enter your <strong>Job Title</strong> first before generating AI suggestions.
+                  </div>
+                )}
+
                 {/* Single, Primary Action Button */}
                 <Button
                   type="button"
                   size="sm"
                   onClick={() => handleGenerate(hasGenerated)}
-                  disabled={isGenerating}
+                  disabled={isGenerating || !isValidJobRole((currentRole || roleInput).trim())}
                   className={cn(
-                    'w-full h-9 font-bold text-xs gap-1.5 shadow-sm transition-all cursor-pointer',
+                    'w-full h-9 font-bold text-xs gap-1.5 shadow-sm transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
                     hasGenerated
                       ? 'bg-purple-600 hover:bg-purple-700 text-white'
                       : 'bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white shadow-md'

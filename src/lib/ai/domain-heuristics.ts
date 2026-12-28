@@ -20,6 +20,7 @@ import {
   SeniorityLevel,
   SkillGroupSuggestion,
 } from './types';
+import { getSectionFallbackSuggestions } from './output-validator';
 
 interface RoleDomainArchetype {
   matchKeywords: string[];
@@ -350,10 +351,12 @@ export class DomainHeuristicProvider implements IAiSuggestionProvider {
       }
 
       case 'summary':
-      default: {
         suggestions = archetype.summaries(targetRole, seniority);
         break;
-      }
+
+      default:
+        suggestions = getSectionFallbackSuggestions(request);
+        break;
     }
 
     const latencyMs = Math.round(performance.now() - startTime);

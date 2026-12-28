@@ -9,9 +9,35 @@
  *   abstraction rather than concrete network or heuristic implementations.
  */
 
-export type AiSectionType = 'experience' | 'skills' | 'project' | 'summary';
+export type AiSectionType =
+  | 'summary'
+  | 'experience'
+  | 'education'
+  | 'skills'
+  | 'project'
+  | 'internship'
+  | 'volunteer'
+  | 'leadership'
+  | 'freelance'
+  | 'teaching'
+  | 'extracurricular'
+  | 'military'
+  | 'research'
+  | 'publication'
+  | 'award'
+  | 'achievement'
+  | 'certification'
+  | 'course'
+  | 'patent'
+  | 'conference'
+  | 'speaking'
+  | 'openSource'
+  | 'declaration'
+  | 'custom';
 
-export type AiTone = 'metrics' | 'leadership' | 'technical' | 'concise';
+export type AiTone = 'metrics' | 'leadership' | 'technical' | 'concise' | 'grammar';
+
+export type AiMode = 'generate' | 'rewrite';
 
 export type SeniorityLevel = 'entry' | 'mid' | 'senior' | 'lead';
 
@@ -22,17 +48,38 @@ export interface AiSuggestionRequest {
   /** Target section receiving suggestions */
   section: AiSectionType;
 
-  /** Target job title or role being pursued (required across all sections) */
+  /** Generation mode: 'generate' for fresh content, 'rewrite' for improving already-written text */
+  mode?: AiMode;
+
+  /** Target job title or role being pursued (strictly required — never defaulted to a generic placeholder) */
   targetRole: string;
 
-  /** Employer or organization name (critical context for experience bullets) */
+  /** Specific title of the active entry (job title, degree, award title, research topic, etc.) */
+  entryTitle?: string;
+
+  /** Employer, school, publisher, NGO, or issuing organization */
+  organization?: string;
+
+  /** Backwards-compatible alias for `organization` on experience items */
   company?: string;
 
-  /** Project title or feature name (required context for projects) */
+  /** Project title or feature name (context for project/openSource entries) */
   projectName?: string;
+
+  /** Date range string (e.g. "Jan 2022 – Present") used to select present vs past tense */
+  dates?: string;
 
   /** List of technologies or frameworks used (for projects and tech skills) */
   technologies?: string[];
+
+  /** Other bullets already written inside the same entry (prevents repetition) */
+  siblingBullets?: string[];
+
+  /** Candidate skills listed on the resume (keeps generated tool references grounded) */
+  resumeSkills?: string[];
+
+  /** Sub-type for custom sections (e.g. "custom_academic", "custom_statement") */
+  customSectionType?: string;
 
   /** Target seniority level (e.g. entry-level vs senior staff) */
   seniorityLevel?: SeniorityLevel;
@@ -43,7 +90,7 @@ export interface AiSuggestionRequest {
   /** Optional user-specified focus (e.g. "Focus on AWS cloud migration & cost savings") */
   userFocusPrompt?: string;
 
-  /** Existing draft text if the user wants to polish or rewrite */
+  /** Existing draft text when polishing or rewriting content */
   existingContent?: string;
 
   /** If true, bypasses the database cache and invokes fresh Gemini generation */
@@ -82,10 +129,5 @@ export interface AiSuggestionResponse {
  * Contract implemented by all AI suggestion backends (Remote LLM, Offline Heuristics, Cached Decorators).
  */
 export interface IAiSuggestionProvider {
-  /**
-   * Generates tailored suggestions based on section-specific requirements.
-   * @param request The contextual suggestion request.
-   * @returns Promise resolving to the suggestion response.
-   */
   generateSuggestions(request: AiSuggestionRequest): Promise<AiSuggestionResponse>;
 }

@@ -73,13 +73,17 @@ export class CachedSuggestionProvider implements IAiSuggestionProvider {
   private buildCacheKey(request: AiSuggestionRequest): string {
     return [
       request.section,
+      request.mode || (request.existingContent ? 'rewrite' : 'generate'),
       (request.targetRole || '').trim().toLowerCase(),
-      (request.company || '').trim().toLowerCase(),
+      (request.entryTitle || '').trim().toLowerCase(),
+      (request.organization || request.company || '').trim().toLowerCase(),
       (request.projectName || '').trim().toLowerCase(),
+      (request.dates || '').trim().toLowerCase(),
       request.tone || 'metrics',
       request.seniorityLevel || 'mid',
       (request.userFocusPrompt || '').trim().toLowerCase(),
-      (request.technologies || []).sort().join(','),
+      (request.existingContent || '').trim().toLowerCase().slice(0, 120),
+      (request.technologies || []).slice().sort().join(','),
     ].join('::');
   }
 

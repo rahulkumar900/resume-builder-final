@@ -225,7 +225,14 @@ export function matchCanvasTarget(
           multiline: true,
           quickSectionStep: 'experience',
           isHighlightBullet: true,
-          aiContext: { section: 'experience', company: item.company },
+          aiContext: {
+            section: 'experience',
+            entryTitle: item.role,
+            company: item.company,
+            organization: item.company,
+            dates: [item.startDate, item.current ? 'Present' : item.endDate].filter(Boolean).join(' – '),
+            siblingBullets: highlights,
+          },
           applyValue: (cur, next) => {
             const copy = [...(cur.experience || [])];
             if (!copy[i]) return {};
@@ -252,7 +259,14 @@ export function matchCanvasTarget(
           multiline: true,
           quickSectionStep: 'experience',
           isHighlightBullet: true,
-          aiContext: { section: 'experience', company: item.company },
+          aiContext: {
+            section: 'experience',
+            entryTitle: item.role,
+            company: item.company,
+            organization: item.company,
+            dates: [item.startDate, item.current ? 'Present' : item.endDate].filter(Boolean).join(' – '),
+            siblingBullets: highlights,
+          },
           applyValue: (cur, next) => {
             const copy = [...(cur.experience || [])];
             if (!copy[i]) {
@@ -543,7 +557,13 @@ export function matchCanvasTarget(
           multiline: true,
           quickSectionStep: 'projects',
           isHighlightBullet: true,
-          aiContext: { section: 'project', projectName: item.title },
+          aiContext: {
+            section: 'project',
+            entryTitle: item.title,
+            projectName: item.title,
+            technologies: item.technologies,
+            siblingBullets: highlights,
+          },
           applyValue: (cur, next) => {
             const copy = [...(cur.projects || [])];
             if (!copy[i]) return {};
@@ -570,7 +590,13 @@ export function matchCanvasTarget(
           multiline: true,
           quickSectionStep: 'projects',
           isHighlightBullet: true,
-          aiContext: { section: 'project', projectName: item.title },
+          aiContext: {
+            section: 'project',
+            entryTitle: item.title,
+            projectName: item.title,
+            technologies: item.technologies,
+            siblingBullets: highlights,
+          },
           applyValue: (cur, next) => {
             const copy = [...(cur.projects || [])];
             if (!copy[i]) return {};
@@ -952,7 +978,14 @@ export function matchCanvasTarget(
           multiline: true,
           quickSectionStep: 'internships',
           isHighlightBullet: true,
-          aiContext: { section: 'experience', company: item.company },
+          aiContext: {
+            section: 'internship',
+            entryTitle: item.role,
+            company: item.company,
+            organization: item.company,
+            dates: [item.startDate, item.current ? 'Present' : item.endDate].filter(Boolean).join(' – '),
+            siblingBullets: item.highlights || [],
+          },
           applyValue: (cur, next) => {
             const copy = [...(cur.internships || [])];
             if (!copy[i]) return {};
@@ -1119,7 +1152,14 @@ export function matchCanvasTarget(
             multiline: true,
             quickSectionStep: sec.key,
             isHighlightBullet: true,
-            aiContext: { section: 'experience', company: item[sec.orgField] },
+            aiContext: {
+              section: sec.key as import('@/lib/ai/types').AiSectionType,
+              entryTitle: item.role,
+              company: item[sec.orgField],
+              organization: item[sec.orgField],
+              dates: [item.startDate, item.current ? 'Present' : item.endDate].filter(Boolean).join(' – '),
+              siblingBullets: item.highlights || [],
+            },
             applyValue: (cur, next) => {
               // eslint-disable-next-line @typescript-eslint/no-explicit-any
               const copy = [...((cur[sec.key] as any[]) || [])];
@@ -2121,7 +2161,14 @@ function matchCustomSectionsTarget(
             value: item.highlights![h],
             multiline: true,
             isHighlightBullet: true,
-            aiContext: { section: 'experience', company: item.subtitle },
+            aiContext: {
+              section: 'custom',
+              entryTitle: item.title,
+              organization: item.subtitle,
+              dates: item.date,
+              siblingBullets: item.highlights || [],
+              customSectionType: cs.type,
+            },
             applyValue: (cur, next) => {
               const copy = [...(cur.customSections || [])];
               if (!copy[i]) return {};

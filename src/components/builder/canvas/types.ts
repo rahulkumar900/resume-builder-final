@@ -1,9 +1,16 @@
 import { ResumeData, ResumeSectionId } from '@/types/resume';
+import type { AiSectionType } from '@/lib/ai/types';
 
 export interface CanvasAiContext {
-  section: 'experience' | 'summary' | 'project' | 'skills';
+  section: AiSectionType;
+  entryTitle?: string;
   company?: string;
+  organization?: string;
   projectName?: string;
+  dates?: string;
+  technologies?: string[];
+  siblingBullets?: string[];
+  customSectionType?: string;
 }
 
 export interface CanvasEditTarget {

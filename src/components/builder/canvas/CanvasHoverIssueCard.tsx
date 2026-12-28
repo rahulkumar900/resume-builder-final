@@ -44,7 +44,7 @@ export function CanvasHoverIssueCard({
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       style={{ top: `${issue.pos.top}px`, left: `${issue.pos.left}px` }}
-      className="fixed z-40 w-[235px] rounded-xl bg-card/95 backdrop-blur-md border border-border shadow-lg px-2.5 py-2 space-y-1 animate-in fade-in zoom-in-95 duration-100"
+      className="fixed z-40 w-[290px] max-w-[calc(100vw-2rem)] rounded-xl bg-card/95 backdrop-blur-md border border-border shadow-xl px-3 py-2.5 space-y-1.5 animate-in fade-in zoom-in-95 duration-100"
     >
       <div className="flex items-center justify-between gap-1.5">
         <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-foreground">
@@ -74,7 +74,7 @@ export function CanvasHoverIssueCard({
           )}
         </div>
       </div>
-      <p className="text-[11px] text-muted-foreground leading-snug">{issue.reason}</p>
+      <p className="text-[11px] text-muted-foreground leading-relaxed whitespace-pre-line">{issue.reason}</p>
     </div>
   );
 }

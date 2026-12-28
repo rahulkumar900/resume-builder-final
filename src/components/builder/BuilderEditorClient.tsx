@@ -258,24 +258,28 @@ export const BuilderEditorClient: React.FC<BuilderEditorClientProps> = ({ id }) 
   // Calculate scale to fit cleanly within preview viewport without awkward overflow
   const calculateFitScale = (expandedOverride?: boolean) => {
     if (typeof window === 'undefined') return 0.75;
+    // Account for actual page width (A4 = 210mm/794px, US Letter = 215.9mm/816px)
+    const isLetter = resume?.layout?.format === 'Letter';
+    const pageWidthPx = isLetter ? 816 : 794;
+    const pageHeightPx = isLetter ? 1056 : 1123;
     const isMobile = window.innerWidth < 1024;
     if (isMobile) {
       // On mobile viewports, fit to screen width with clean margins so resume text is readable
-      const availableWidth = window.innerWidth - 16;
-      const fitMobileScale = availableWidth / 794; // 210mm is 794px at 96 DPI
-      return Math.max(0.40, Math.min(1.0, parseFloat(fitMobileScale.toFixed(2))));
+      const availableWidth = window.innerWidth - 20;
+      const fitMobileScale = availableWidth / pageWidthPx;
+      return Math.max(0.35, Math.min(1.0, parseFloat(fitMobileScale.toFixed(2))));
     }
 
     const expanded = expandedOverride ?? (isPreviewExpanded || (desktopViewMode === 'canvas' && editorMode === 'content'));
     // Available height: viewport height (100vh) - navbar (64px) - indicator badge & padding (~110px)
     const availableHeight = window.innerHeight - 64 - 110;
-    const fitScaleHeight = availableHeight / 1123; // Single A4 page height at 96 DPI is 1123px (297mm)
+    const fitScaleHeight = availableHeight / pageHeightPx;
 
     // Check available width in split layout vs expanded/canvas layout
     const availableWidth = expanded
       ? window.innerWidth - 96
       : (window.innerWidth * 0.62) - 48;
-    const fitScaleWidth = availableWidth / 794;
+    const fitScaleWidth = availableWidth / pageWidthPx;
 
     const computed = Math.min(fitScaleHeight, fitScaleWidth);
     return Math.max(0.35, Math.min(1.2, parseFloat(computed.toFixed(2))));
@@ -298,7 +302,7 @@ export const BuilderEditorClient: React.FC<BuilderEditorClientProps> = ({ id }) 
     updateScale();
     window.addEventListener('resize', updateScale);
     return () => window.removeEventListener('resize', updateScale);
-  }, [activeTab, isPreviewExpanded, desktopViewMode, editorMode]);
+  }, [activeTab, isPreviewExpanded, desktopViewMode, editorMode, resume?.layout?.format]);
 
   if (!resume) {
     return <BuilderSkeleton />;
