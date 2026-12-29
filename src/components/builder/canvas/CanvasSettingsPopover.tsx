@@ -1,16 +1,8 @@
 'use client';
 
 import React from 'react';
-import {
-  ArrowDown,
-  ArrowUp,
-  Copy,
-  Plus,
-  Settings,
-  Trash2,
-  X,
-} from 'lucide-react';
-import type { EducationScoreLabel, ResumeData } from '@/types/resume';
+import { Settings, X } from 'lucide-react';
+import type { EducationScoreLabel } from '@/types/resume';
 import { EDUCATION_SCORE_LABEL_OPTIONS } from '@/lib/educationScore';
 
 export const FLUENCY_LEVELS = [
@@ -45,24 +37,15 @@ export interface CanvasSettingsPopoverProps {
   isTagSection?: boolean;
   isTagGrouped?: boolean;
   onToggleTagGrouping?: () => void;
-  currentSkillLevel?: string;
-  onSetSkillLevel?: (level: string) => void;
-  currentFluency?: string;
-  onSetFluency?: (level: string) => void;
   eduScoreLabel?: EducationScoreLabel;
   onSetEduScoreLabel?: (label: EducationScoreLabel) => void;
-  onAddEntry?: () => void;
-  canMove: boolean;
-  moveBounds: { canMoveUp: boolean; canMoveDown: boolean };
-  onMoveOrDuplicate: (action: 'up' | 'down' | 'duplicate') => void;
-  itemDelete: { label: string; apply: () => Partial<ResumeData> } | null;
-  onDeleteItem: (apply: () => Partial<ResumeData>) => void;
   onClose: () => void;
 }
 
 /**
- * Inline section customization & entry-actions popup rendered inside Canvas mode
- * so users never have to jump back to Form mode for section settings.
+ * Inline section customization popup rendered inside Canvas mode
+ * for display/layout settings (level style, grouping, education score label).
+ * Direct entry actions (+ Entry, move, duplicate, delete) live on the outer toolbar.
  */
 export const CanvasSettingsPopover = React.memo(function CanvasSettingsPopover({
   sectionName,
@@ -74,22 +57,11 @@ export const CanvasSettingsPopover = React.memo(function CanvasSettingsPopover({
   isTagSection,
   isTagGrouped,
   onToggleTagGrouping,
-  currentSkillLevel,
-  onSetSkillLevel,
-  currentFluency,
-  onSetFluency,
   eduScoreLabel,
   onSetEduScoreLabel,
-  onAddEntry,
-  canMove,
-  moveBounds,
-  onMoveOrDuplicate,
-  itemDelete,
-  onDeleteItem,
   onClose,
 }: CanvasSettingsPopoverProps) {
-  const isSkillItem = /^skill-\d+-item-\d+$/.test(targetId);
-  const isLangItem = targetId.startsWith('lang-');
+  const isEduScoreField = /^edu-\d+-gpa$/.test(targetId);
 
   return (
     <div
@@ -178,47 +150,7 @@ export const CanvasSettingsPopover = React.memo(function CanvasSettingsPopover({
         </div>
       )}
 
-      {isSkillItem && onSetSkillLevel && (
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-[11px] font-medium text-foreground">Skill level</span>
-          <select
-            aria-label="Skill level in settings"
-            value={currentSkillLevel || ''}
-            onChange={(e) => onSetSkillLevel(e.target.value)}
-            className="px-2 py-1 rounded-md bg-muted text-foreground text-[11px] font-semibold border border-border/60 cursor-pointer focus:outline-none"
-          >
-            <option value="">No level</option>
-            {SKILL_LEVEL_OPTIONS.map((lvl) => (
-              <option key={lvl} value={lvl}>
-                {lvl}
-              </option>
-            ))}
-          </select>
-        </div>
-      )}
-
-      {isLangItem && onSetFluency && (
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-[11px] font-medium text-foreground">Fluency</span>
-          <select
-            aria-label="Language fluency in settings"
-            value={currentFluency || ''}
-            onChange={(e) => onSetFluency(e.target.value)}
-            className="px-2 py-1 rounded-md bg-muted text-foreground text-[11px] font-semibold border border-border/60 cursor-pointer focus:outline-none"
-          >
-            <option value="" disabled>
-              Select...
-            </option>
-            {FLUENCY_LEVELS.map((lvl) => (
-              <option key={lvl} value={lvl}>
-                {lvl}
-              </option>
-            ))}
-          </select>
-        </div>
-      )}
-
-      {onSetEduScoreLabel && (
+      {isEduScoreField && onSetEduScoreLabel && (
         <div className="space-y-1">
           <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
             Score Label
@@ -243,81 +175,6 @@ export const CanvasSettingsPopover = React.memo(function CanvasSettingsPopover({
               );
             })}
           </div>
-        </div>
-      )}
-
-      {(onAddEntry || canMove || itemDelete) && (
-        <div className="pt-1.5 border-t border-border/70 grid grid-cols-2 gap-1">
-          {onAddEntry && (
-            <button
-              type="button"
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={() => {
-                onClose();
-                onAddEntry();
-              }}
-              className="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-[#10b981]/10 hover:bg-[#10b981]/20 text-[#0f766e] dark:text-[#5ad1a2] text-[11px] font-semibold cursor-pointer"
-            >
-              <Plus className="w-3 h-3" />
-              <span>Add entry</span>
-            </button>
-          )}
-          {canMove && (
-            <button
-              type="button"
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={() => {
-                onClose();
-                onMoveOrDuplicate('duplicate');
-              }}
-              className="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-muted hover:bg-secondary text-foreground text-[11px] font-semibold cursor-pointer"
-            >
-              <Copy className="w-3 h-3" />
-              <span>Duplicate</span>
-            </button>
-          )}
-          {canMove && moveBounds.canMoveUp && (
-            <button
-              type="button"
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={() => {
-                onClose();
-                onMoveOrDuplicate('up');
-              }}
-              className="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-muted hover:bg-secondary text-foreground text-[11px] font-semibold cursor-pointer"
-            >
-              <ArrowUp className="w-3 h-3" />
-              <span>Move up</span>
-            </button>
-          )}
-          {canMove && moveBounds.canMoveDown && (
-            <button
-              type="button"
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={() => {
-                onClose();
-                onMoveOrDuplicate('down');
-              }}
-              className="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-muted hover:bg-secondary text-foreground text-[11px] font-semibold cursor-pointer"
-            >
-              <ArrowDown className="w-3 h-3" />
-              <span>Move down</span>
-            </button>
-          )}
-          {itemDelete && (
-            <button
-              type="button"
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={() => {
-                onClose();
-                onDeleteItem(itemDelete.apply);
-              }}
-              className="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/30 dark:hover:bg-rose-950/50 text-rose-600 text-[11px] font-semibold cursor-pointer"
-            >
-              <Trash2 className="w-3 h-3" />
-              <span>Delete</span>
-            </button>
-          )}
         </div>
       )}
     </div>

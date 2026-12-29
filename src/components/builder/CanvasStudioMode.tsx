@@ -1029,8 +1029,10 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
                   if (hasChildSame) continue;
                   const prefSec =
                     node.closest('[data-ghost-section]')?.getAttribute('data-ghost-section') || undefined;
+                  const prefCustomId =
+                    node.closest('[data-ghost-section="customSections"]')?.getAttribute('data-custom-section-id') || undefined;
                   const href = node.getAttribute('href') || undefined;
-                  const m = matchCanvasTarget(t, latestDisplay, href, prefSec);
+                  const m = matchCanvasTarget(t, latestDisplay, href, prefSec, prefCustomId);
                   if (m && !seenIds.has(m.id)) {
                     seenIds.add(m.id);
                     entries.push({ el: node, target: m });
@@ -1260,21 +1262,48 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
     // If the user clicked inside a <RichText> container (.rich-text-content),
     // try matching the whole rich-text block first, and if that doesn't match,
     // also try the specific clicked <p> / <li> child.
+    const getPreferredCustomId = (el: Element | null): string | undefined => {
+      const wrap = el?.closest('[data-ghost-section="customSections"]');
+      if (!wrap) return undefined;
+      const attrId = wrap.getAttribute('data-custom-section-id');
+      if (attrId) return attrId;
+      const titleText = wrap.querySelector('[data-ghost-section-title="true"]')?.textContent?.trim();
+      if (!titleText) return undefined;
+      const norm = titleText.toLowerCase().replace(/\s+/g, ' ');
+      const found = resumeRef.current.customSections?.find(
+        (cs) => (cs.title || '').trim().toLowerCase().replace(/\s+/g, ' ') === norm
+      );
+      return found?.id;
+    };
+
     const richTextRoot = rawTarget.closest('.rich-text-content') as HTMLElement | null;
     const clickedBlock = rawTarget.closest('li, p') as HTMLElement | null;
     const anchorHref = anchor?.getAttribute('href') || undefined;
     const preferredSection =
       rawTarget.closest('[data-ghost-section]')?.getAttribute('data-ghost-section') || undefined;
+    const preferredCustomId = getPreferredCustomId(rawTarget);
 
     let cursor: HTMLElement | null = richTextRoot && docEl.contains(richTextRoot) ? richTextRoot : rawTarget;
     let matched: CanvasEditTarget | null = null;
 
     if (richTextRoot && docEl.contains(richTextRoot)) {
-      matched = matchCanvasTarget(richTextRoot.textContent || '', displayResume, anchorHref, preferredSection);
+      matched = matchCanvasTarget(
+        richTextRoot.textContent || '',
+        displayResume,
+        anchorHref,
+        preferredSection,
+        preferredCustomId
+      );
       if (matched) {
         cursor = richTextRoot;
       } else if (clickedBlock && richTextRoot.contains(clickedBlock)) {
-        matched = matchCanvasTarget(clickedBlock.textContent || '', displayResume, anchorHref, preferredSection);
+        matched = matchCanvasTarget(
+          clickedBlock.textContent || '',
+          displayResume,
+          anchorHref,
+          preferredSection,
+          preferredCustomId
+        );
         if (matched) cursor = clickedBlock;
       }
     }
@@ -1284,7 +1313,7 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
       cursor = rawTarget;
       for (let depth = 0; depth < 6 && cursor && cursor !== docEl; depth++) {
         const txt = cursor.textContent || '';
-        matched = matchCanvasTarget(txt, displayResume, anchorHref, preferredSection);
+        matched = matchCanvasTarget(txt, displayResume, anchorHref, preferredSection, preferredCustomId);
         if (matched) break;
         cursor = cursor.parentElement;
       }
@@ -1299,7 +1328,7 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
         for (const leaf of leaves) {
           const t = (leaf.textContent || '').trim();
           if (!t) continue;
-          const m = matchCanvasTarget(t, displayResume);
+          const m = matchCanvasTarget(t, displayResume, undefined, preferredSection, preferredCustomId);
           if (m) {
             e.stopPropagation();
             setActiveSectionBlock(null);
@@ -1331,7 +1360,9 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
             rootEl.querySelectorAll('h1, h2, h3, h4, p, li, span, div, a, td, th')
           ) as HTMLElement[];
           const replacement = nodes.find((n) => {
-            const m = matchCanvasTarget(n.textContent || '', latestDisplay);
+            const prefSec = n.closest('[data-ghost-section]')?.getAttribute('data-ghost-section') || undefined;
+            const prefCid = getPreferredCustomId(n);
+            const m = matchCanvasTarget(n.textContent || '', latestDisplay, undefined, prefSec, prefCid);
             return m?.id === matched.id;
           });
           if (replacement) {
@@ -1675,17 +1706,18 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
       showToast('Entry added');
       return;
     }
+    const cur = resumeRef.current;
     if (sectionId === 'summary') {
-      const summaryVal = resume.personalInfo.summary || 'Results-driven professional with experience delivering measurable outcomes.';
+      const summaryVal = cur.personalInfo.summary || 'Results-driven professional with experience delivering measurable outcomes.';
       onChange({
         ...unhideSection('summary'),
-        personalInfo: { ...resume.personalInfo, summary: summaryVal },
+        personalInfo: { ...cur.personalInfo, summary: summaryVal },
       });
       setActiveSectionBlock(null);
       showToast('Summary added');
       return;
     }
-    const patch = buildDefaultSectionItemPatch(sectionId, resume);
+    const patch = buildDefaultSectionItemPatch(sectionId, cur);
     if (Object.keys(patch).length > 0) {
       onChange({
         ...unhideSection(sectionId),
@@ -2414,11 +2446,74 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
             setAiOpen(false);
           }}
           onAddEntry={(() => {
-            const matchedSec = matchSectionHeading(activeTarget.section);
-            if (!matchedSec || !ADDABLE_SECTION_IDS.has(matchedSec.sectionId)) return undefined;
+            const targetId = activeTarget.id;
+            // Custom sections ALWAYS add directly to their own customSections[idx] (never guess by title keywords!)
+            const customMatch = targetId.match(/^custom-(\d+)-/);
+            if (customMatch) {
+              const csIdx = parseInt(customMatch[1], 10);
+              const cs = resumeRef.current.customSections?.[csIdx];
+              if (!cs || cs.type === 'custom_statement') return undefined;
+              return () => {
+                cleanupInlineElement(true);
+                const cur = resumeRef.current;
+                const copy = [...(cur.customSections || [])];
+                const section = copy[csIdx];
+                if (!section) return;
+                const newItem = {
+                  id: `citem-${Date.now()}`,
+                  title: 'New Entry',
+                  subtitle: section.type === 'custom_academic' ? 'Institution' : 'Organization',
+                  date: '2025',
+                  description: 'Add summary or achievement details here.',
+                };
+                copy[csIdx] = { ...section, items: [...(section.items || []), newItem] };
+                onChange({ customSections: copy });
+                showToast('Entry added');
+                setActiveTarget(null);
+                setAiOpen(false);
+              };
+            }
+
+            // Standard sections ALWAYS resolve strictly by target ID prefix (never keyword substring!)
+            const prefixMap: Record<string, ResumeSectionId> = {
+              exp: 'experience',
+              edu: 'education',
+              proj: 'projects',
+              skill: 'skills',
+              cert: 'certifications',
+              intern: 'internships',
+              lang: 'languages',
+              award: 'awards',
+              ach: 'achievements',
+              course: 'courses',
+              pub: 'publications',
+              research: 'research',
+              score: 'testScores',
+              ref: 'references',
+              volunteer: 'volunteer',
+              freelance: 'freelance',
+              leadership: 'leadership',
+              teaching: 'teaching',
+              extracurricular: 'extracurricular',
+              military: 'militaryService',
+              conf: 'conferences',
+              patent: 'patents',
+              license: 'licenses',
+              org: 'organizations',
+              interest: 'interests',
+              prolink: 'professionalLinks',
+              sociallink: 'socialLinks',
+              portfolio: 'portfolio',
+              oss: 'openSource',
+              speaking: 'speaking',
+            };
+            const prefix = targetId.split('-')[0];
+            const sectionId =
+              prefixMap[prefix] || matchSectionHeading(activeTarget.section)?.sectionId;
+            if (!sectionId || !ADDABLE_SECTION_IDS.has(sectionId)) return undefined;
             return () => {
               cleanupInlineElement(true);
-              addItemForSectionId(matchedSec.sectionId);
+              addItemForSectionId(sectionId);
               setActiveTarget(null);
               setAiOpen(false);
             };

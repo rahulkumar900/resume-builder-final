@@ -270,7 +270,7 @@ describe('Canvas Editor: UI Components SSR Rendering', () => {
       </CanvasStudioMode>
     );
 
-    expect(html).toContain('Live Coach');
+    expect(html).toMatch(/Issues \(|All Clear/);
     expect(html).toContain('Highlights: On');
     expect(html).toContain('Add Section');
     expect(html).toContain('Canvas Child');
@@ -339,5 +339,42 @@ describe('Canvas Editor: UI Components SSR Rendering', () => {
       <CanvasSectionToolbar {...baseProps} isLastBlock={true} />
     );
     expect(lastHtml).toContain('Add another experience entry');
+  });
+
+  it('matches specific section headings before broad experience or certifications rules', () => {
+    expect(matchSectionHeading('Volunteer Experience')?.sectionId).toBe('volunteer');
+    expect(matchSectionHeading('Leadership Experience')?.sectionId).toBe('leadership');
+    expect(matchSectionHeading('Freelance Experience')?.sectionId).toBe('freelance');
+    expect(matchSectionHeading('Teaching Experience')?.sectionId).toBe('teaching');
+    expect(matchSectionHeading('Internship Experience')?.sectionId).toBe('internships');
+    expect(matchSectionHeading('Extracurricular Activities')?.sectionId).toBe('extracurricular');
+    expect(matchSectionHeading('Military Service')?.sectionId).toBe('militaryService');
+    expect(matchSectionHeading('Professional Licenses')?.sectionId).toBe('licenses');
+    expect(matchSectionHeading('Open Source Projects')?.sectionId).toBe('openSource');
+    expect(matchSectionHeading('Work Experience')?.sectionId).toBe('experience');
+    expect(matchSectionHeading('Certifications')?.sectionId).toBe('certifications');
+  });
+
+  it('targets the exact custom section when preferredCustomId is provided even with identical default text', () => {
+    const resume = makeBaseResume({
+      customSections: [
+        {
+          id: 'cs-1',
+          type: 'custom_timeline',
+          title: 'Key Metrics & Impact',
+          items: [{ id: 'i1', title: 'Role Title', subtitle: 'Organization Name', date: '2025' }],
+        },
+        {
+          id: 'cs-2',
+          type: 'custom_timeline',
+          title: 'Leadership Experience',
+          items: [{ id: 'i2', title: 'Role Title', subtitle: 'Organization Name', date: '2025' }],
+        },
+      ],
+    });
+
+    const target = matchCanvasTarget('Role Title', resume, undefined, 'customSections', 'cs-2');
+    expect(target?.id).toBe('custom-1-item-0-title');
+    expect(target?.section).toBe('Leadership Experience');
   });
 });

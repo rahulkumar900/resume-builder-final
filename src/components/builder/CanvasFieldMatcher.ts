@@ -33,14 +33,15 @@ export function matchCanvasTarget(
   clickedTextRaw: string,
   resume: ResumeData,
   hrefAttr?: string,
-  preferredSection?: string
+  preferredSection?: string,
+  preferredCustomId?: string
 ): CanvasEditTarget | null {
   const clicked = normalize(clickedTextRaw);
   if (!clicked || clicked.length < 1) return null;
   const hrefNorm = hrefAttr ? normalizeUrl(hrefAttr) : '';
 
   if (preferredSection === 'customSections' || preferredSection?.startsWith('custom')) {
-    const customFirst = matchCustomSectionsTarget(clicked, resume, hrefNorm);
+    const customFirst = matchCustomSectionsTarget(clicked, resume, hrefNorm, preferredCustomId);
     if (customFirst) return customFirst;
   }
 
@@ -1821,7 +1822,7 @@ export function matchCanvasTarget(
     }
   }
 
-  const customMatched = matchCustomSectionsTarget(clicked, resume, hrefNorm);
+  const customMatched = matchCustomSectionsTarget(clicked, resume, hrefNorm, preferredCustomId);
   if (customMatched) return customMatched;
 
   if (resume.declaration) {
@@ -1854,10 +1855,22 @@ export function matchCanvasTarget(
 function matchCustomSectionsTarget(
   clicked: string,
   resume: ResumeData,
-  hrefNorm: string
+  hrefNorm: string,
+  preferredCustomId?: string
 ): CanvasEditTarget | null {
-  for (let i = 0; i < (resume.customSections || []).length; i++) {
-    const cs = resume.customSections![i];
+  const all = resume.customSections || [];
+  const indices: number[] = [];
+  if (preferredCustomId) {
+    const preferredIdx = all.findIndex((cs) => cs.id === preferredCustomId);
+    if (preferredIdx >= 0) {
+      indices.push(preferredIdx);
+    }
+  }
+  for (let i = 0; i < all.length; i++) {
+    if (!indices.includes(i)) indices.push(i);
+  }
+  for (const i of indices) {
+    const cs = all[i];
     if (normalize(cs.title) === clicked) {
       return {
         id: `custom-${i}-title`,

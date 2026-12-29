@@ -20,11 +20,9 @@ import {
   Type,
   Link2,
   Calendar,
-  Layers,
   Copy,
 } from 'lucide-react';
 import { EducationScoreLabel, ResumeData } from '@/types/resume';
-import { EDUCATION_SCORE_LABEL_OPTIONS } from '@/lib/educationScore';
 import { AiTone } from '@/lib/ai/types';
 import { CanvasEditTarget } from './types';
 import {
@@ -191,18 +189,13 @@ export function CanvasInlineToolbar({
     : activeTarget.onDeleteBullet
     ? { label: 'Delete bullet', apply: () => activeTarget.onDeleteBullet!(resume) }
     : deleteCanvasItemById(activeTarget.id, resume);
-  const canOpenSettings = Boolean(
+  const hasSectionSettings = Boolean(
     onSetLevelDisplayStyle ||
-      onToggleSkillGrouping ||
-      onToggleTagGrouping ||
-      onSetEduScoreLabel ||
-      onSetSkillLevel ||
-      onSetFluency ||
-      onAddEntry ||
-      canMove ||
-      itemDelete ||
-      activeTarget.quickSectionStep
+      (activeTarget.section === 'Skills' && onToggleSkillGrouping) ||
+      (isTagSection && onToggleTagGrouping) ||
+      (/^edu-\d+-gpa$/.test(activeTarget.id) && onSetEduScoreLabel)
   );
+  const canOpenSettings = hasSectionSettings;
 
   const handleSelectAll = () => {
     const el = activeElRef.current;
@@ -347,6 +340,19 @@ export function CanvasInlineToolbar({
           </span>
         )}
 
+        {!isItemHeaderField && onAddEntry && !isDateField && !isSkillOrTagField && (
+          <button
+            type="button"
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={onAddEntry}
+            className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-muted hover:bg-secondary text-foreground text-[10px] font-semibold cursor-pointer"
+            title="Add new entry to this section"
+          >
+            <Plus className="w-3 h-3 text-[#14805a]" />
+            <span>Entry</span>
+          </button>
+        )}
+
         {canMove && (
           <div className="inline-flex items-center gap-0.5 pl-0.5 border-l border-border">
             {moveBounds.canMoveUp && (
@@ -470,67 +476,6 @@ export function CanvasInlineToolbar({
             </button>
           )}
 
-        {activeTarget.section === 'Skills' && onToggleSkillGrouping && (
-          <button
-            type="button"
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={onToggleSkillGrouping}
-            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-muted hover:bg-secondary text-foreground text-[10px] font-semibold cursor-pointer"
-            title={
-              isSkillsGrouped
-                ? 'Switch Skills to Ungrouped (flat list)'
-                : 'Switch Skills to Grouped (by category)'
-            }
-          >
-            <Layers className="w-3 h-3 text-[#14805a]" />
-            <span>{isSkillsGrouped ? 'Ungroup' : 'Group'}</span>
-          </button>
-        )}
-
-        {onSetLevelDisplayStyle && (
-          <div className="inline-flex items-center rounded-full bg-muted p-0.5 border border-border/60">
-            {(['text', 'bar', 'dots'] as const).map((opt) => (
-              <button
-                key={opt}
-                type="button"
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => onSetLevelDisplayStyle(opt)}
-                className={`px-2 py-0.5 rounded-full text-[10px] font-semibold cursor-pointer transition-colors ${
-                  (levelDisplayStyle || 'text') === opt
-                    ? 'bg-background text-foreground shadow-2xs'
-                    : 'text-muted-foreground hover:text-foreground'
-                }`}
-                title={
-                  opt === 'text'
-                    ? 'Simple text display'
-                    : opt === 'bar'
-                    ? 'Progress bar display'
-                    : '5-dot level display'
-                }
-              >
-                {opt === 'text' ? 'Text' : opt === 'bar' ? 'Bar' : 'Dots'}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {isTagSection && onToggleTagGrouping && (
-          <button
-            type="button"
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={onToggleTagGrouping}
-            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-muted hover:bg-secondary text-foreground text-[10px] font-semibold cursor-pointer"
-            title={
-              isTagGrouped
-                ? 'Disable grouping (show flat tags)'
-                : 'Enable grouping (show group title)'
-            }
-          >
-            <Layers className="w-3 h-3 text-[#14805a]" />
-            <span>{isTagGrouped ? 'Ungroup' : 'Group'}</span>
-          </button>
-        )}
-
         {activeTarget.id.startsWith('lang-') && onSetFluency && (
           <select
             aria-label="Language fluency level"
@@ -567,23 +512,7 @@ export function CanvasInlineToolbar({
           </select>
         )}
 
-        {/^edu-\d+-gpa$/.test(activeTarget.id) && onSetEduScoreLabel && (
-          <select
-            aria-label="Education score type"
-            value={eduScoreLabel || 'GPA'}
-            onChange={(e) => onSetEduScoreLabel(e.target.value as EducationScoreLabel)}
-            className="px-2 py-0.5 rounded-full bg-muted hover:bg-secondary text-foreground text-[10px] font-semibold border border-border/60 cursor-pointer focus:outline-none"
-            title="Choose GPA, CGPA, Percentage, Grade, Score, or no label"
-          >
-            {EDUCATION_SCORE_LABEL_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
-        )}
-
-        {!isDateField && !isRichTextField && itemDelete && (
+        {!isDateField && itemDelete && (
           <button
             type="button"
             onMouseDown={(e) => e.preventDefault()}
@@ -666,18 +595,8 @@ export function CanvasInlineToolbar({
           isTagSection={isTagSection}
           isTagGrouped={isTagGrouped}
           onToggleTagGrouping={onToggleTagGrouping}
-          currentSkillLevel={currentSkillLevel}
-          onSetSkillLevel={onSetSkillLevel}
-          currentFluency={currentFluency}
-          onSetFluency={onSetFluency}
           eduScoreLabel={eduScoreLabel}
           onSetEduScoreLabel={onSetEduScoreLabel}
-          onAddEntry={onAddEntry}
-          canMove={canMove}
-          moveBounds={moveBounds}
-          onMoveOrDuplicate={onMoveOrDuplicate}
-          itemDelete={itemDelete}
-          onDeleteItem={onDeleteItem}
           onClose={() => setSettingsOpen(false)}
         />
       )}

@@ -784,7 +784,12 @@ export const UnifiedResumeTemplate: React.FC<UnifiedResumeTemplateProps> = ({ da
         return (
           <React.Fragment key="customSections">
             {customSecs.map((sec) => (
-              <div key={sec.id} data-ghost-section="customSections" className="rb-blk e">
+              <div
+                key={sec.id}
+                data-ghost-section="customSections"
+                data-custom-section-id={sec.id}
+                className="rb-blk e"
+              >
                 {renderSectionTitle(sec.title || 'Additional Information')}
                 <UniversalSectionRenderer
                   omitGhostSection

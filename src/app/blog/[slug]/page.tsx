@@ -46,15 +46,15 @@ const BLOG_SEO_DESCRIPTIONS: Record<string, string> = {
   'resume-advice-guide':
     'The complete guide to actionable resume advice: learn how to tailor your resume, format for ATS algorithms, quantify achievements, and land more interviews.',
   'how-to-beat-applicant-tracking-systems-2026':
-    'Over 75% of resumes fail ATS screening. Discover Harvard FAS formatting benchmarks, parser extraction rules, and keyword strategies to beat corporate ATS filters in 2026.',
+    'Most resumes fail ATS screening. Learn Harvard FAS formatting rules, parser extraction basics, and keyword tips to reach human recruiters.',
   'how-to-write-resume-with-no-experience':
-    'Learn how to write a standout resume with no experience. Proven tips based on Harvard FAS guidelines for students and freshers to showcase projects, skills, and land interviews.',
+    'Learn how to write a standout resume with no experience. Practical tips for students and freshers to highlight projects, skills, and coursework.',
   '120-high-impact-resume-action-verbs':
     'Replace passive duty words with 120+ power verbs recruiters love. Categorized across all 8 Harvard FAS domains to make your resume stand out and pass ATS screening.',
   'top-10-resume-mistakes-costing-interviews':
-    'Avoid the top 10 resume mistakes costing you job interviews. Discover formatting, bullet point, pronoun, and ATS errors with quick fixes based on Harvard FAS standards.',
+    'Avoid the top 10 resume mistakes costing you interviews. Fix common formatting, bullet point, pronoun, and ATS errors with practical examples.',
   'how-to-tailor-resume-to-job-description':
-    'Learn how to tailor your resume to any job description in 5 minutes. Use Harvard FAS master resume principles to match top keywords and boost callback rates above 20%.',
+    'Tailor your resume to any job description in 5 minutes using master resume rules to match top keywords and improve recruiter callback rates.',
   'resume-vs-cv-complete-guide':
     'Understand key differences between a Resume and a CV. Learn length, layout, and global standards (US, UK, EU, India) based on Harvard FAS career frameworks.',
 };

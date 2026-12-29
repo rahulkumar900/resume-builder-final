@@ -1,0 +1,27 @@
+# ResumeBabu
+
+> ResumeBabu is a free, browser-based resume and CV builder with 26 ATS-friendly templates, live Canvas editing, AI bullet suggestions, real-time ATS issue checking, and vector PDF / Word (.docx) export with no watermarks or paywalls.
+
+## Core Pages
+
+- [Home](https://resumebabu.com/): Overview of the ResumeBabu studio and features.
+- [Resume Templates](https://resumebabu.com/templates): Browse 26 single-column and two-column ATS-friendly resume templates.
+- [AI Resume Builder](https://resumebabu.com/ai-resume-builder): Context-aware AI bullet writing, rewriting, and job-role tailoring.
+- [Free Resume Builder](https://resumebabu.com/free-resume-builder): Build and export print-ready PDF and Word (.docx) resumes for free.
+- [ATS Resume Builder](https://resumebabu.com/ats-resume-builder): Optimize structure, headings, and keywords for ATS parsers.
+- [Resume Examples](https://resumebabu.com/resume-examples): Role-specific sample resumes and structure guides.
+- [Resume Advice Guide](https://resumebabu.com/resume-advice-guide): Practical guide to writing clear, quantified resumes.
+- [Blog](https://resumebabu.com/blog): Articles on ATS screening, tailoring, freshers, and common mistakes.
+
+## Key Capabilities
+
+- 26 customizable, ATS-compliant templates (PDF and editable Word `.docx` exports)
+- Inline Canvas editing with floating formatting toolbar and live pagination
+- Context-aware AI suggestions (generate and rewrite modes, gated on target job role)
+- Real-time ATS & content checks highlighted inline on the page
+
+## Policies & Support
+
+- [Privacy Policy](https://resumebabu.com/privacy)
+- [Terms of Service](https://resumebabu.com/terms)
+- [Contact](https://resumebabu.com/contact)

@@ -85,40 +85,6 @@ export default function AiResumeBabuPage() {
     ],
   };
 
-  const howToJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'HowTo',
-    name: 'How to Build an ATS Resume with Our Free AI Resume Builder',
-    description:
-      'Step-by-step guide to generating an ATS-compliant, recruiter-approved resume using ResumeBabu free AI resume builder.',
-    step: [
-      {
-        '@type': 'HowToStep',
-        position: 1,
-        name: 'Select an ATS Template',
-        text: 'Choose from 50+ single-column and dual-column layouts designed to parse cleanly across Workday, Taleo, and Greenhouse.',
-      },
-      {
-        '@type': 'HowToStep',
-        position: 2,
-        name: 'Input Career Background or Job Description',
-        text: 'Paste your raw bullet points or paste your target job description for automated semantic keyword extraction.',
-      },
-      {
-        '@type': 'HowToStep',
-        position: 3,
-        name: 'Optimize with Resume AI Builder',
-        text: 'Transform passive duties into quantified achievements using Google X-Y-Z formula: Accomplished [X], measured by [Y], by doing [Z].',
-      },
-      {
-        '@type': 'HowToStep',
-        position: 4,
-        name: 'Download Free PDF & Word DOCX',
-        text: 'Export your finalized resume in print-ready vector PDF or editable Microsoft Word (.docx) format with zero paywalls.',
-      },
-    ],
-  };
-
   const faqJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -191,10 +157,6 @@ export default function AiResumeBabuPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }}
       />
       <script
         type="application/ld+json"

@@ -8,7 +8,7 @@ describe('Sitemap generation', () => {
   const routes = sitemap();
 
   it('should return a non-empty list of sitemap entries', () => {
-    expect(routes.length).toBe(63);
+    expect(routes.length).toBe(58);
   });
 
   it('should have all valid absolute URLs starting with https://resumebabu.com', () => {
