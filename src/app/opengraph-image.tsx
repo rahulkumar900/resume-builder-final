@@ -1,5 +1,3 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import { ImageResponse } from 'next/og';
 
 export const runtime = 'nodejs';
@@ -10,19 +8,7 @@ export const size = {
 };
 export const contentType = 'image/png';
 
-function loadLogoDataUrl(): string | null {
-  try {
-    const logoPath = path.join(process.cwd(), 'public', 'logo.png');
-    const buffer = fs.readFileSync(logoPath);
-    return `data:image/png;base64,${buffer.toString('base64')}`;
-  } catch {
-    return null;
-  }
-}
-
 export default function Image() {
-  const logoSrc = loadLogoDataUrl();
-
   return new ImageResponse(
     (
       <div
@@ -33,50 +19,39 @@ export default function Image() {
           flexDirection: 'column',
           alignItems: 'flex-start',
           justifyContent: 'space-between',
-          backgroundColor: '#100F0C',
+          backgroundColor: '#0b1912',
           backgroundImage:
-            'radial-gradient(ellipse 80% 60% at 50% 0%, rgba(16, 185, 129, 0.2), rgba(16, 15, 12, 0))',
+            'radial-gradient(ellipse 80% 60% at 50% 0%, rgba(20, 128, 90, 0.28), rgba(11, 25, 18, 0))',
           padding: '60px 80px',
           fontFamily: 'system-ui, -apple-system, sans-serif',
           color: '#ffffff',
         }}
       >
-        {/* Brand Header with Real Logo */}
+        {/* Brand Header — exact match to Navbar & Footer [R]esumeBabu logo */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          {logoSrc ? (
-            <img
-              src={logoSrc}
-              width={56}
-              height={56}
-              alt="ResumeBabu Logo"
-              style={{
-                width: '56px',
-                height: '56px',
-                borderRadius: '14px',
-                objectFit: 'contain',
-              }}
-            />
-          ) : (
+          <div style={{ display: 'flex', alignItems: 'center' }}>
             <div
               style={{
-                width: '56px',
-                height: '56px',
-                borderRadius: '14px',
-                backgroundColor: '#047857',
+                width: '54px',
+                height: '54px',
+                borderRadius: '12px',
+                backgroundColor: '#f2b632',
+                color: '#0f2219',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: '24px',
-                fontWeight: 'bold',
-                color: 'white',
+                fontSize: '34px',
+                fontWeight: 800,
+                lineHeight: 1,
+                marginRight: '4px',
               }}
             >
-              RB
+              R
             </div>
-          )}
-          <span style={{ fontSize: '32px', fontWeight: 'bold', letterSpacing: '-0.5px' }}>
-            Resume<span style={{ color: '#10B981' }}>Babu</span>
-          </span>
+            <span style={{ fontSize: '38px', fontWeight: 800, letterSpacing: '-0.8px', color: '#ffffff' }}>
+              esumeBabu
+            </span>
+          </div>
           <span
             style={{
               marginLeft: '12px',
