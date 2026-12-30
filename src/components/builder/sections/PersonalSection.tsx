@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { PersonalInfo } from '@/types/resume';
 import { SectionComponentProps } from '@/types/builder';
-import { Camera, Globe, Mail, Phone, MapPin, User, UploadCloud, ChevronDown, ChevronUp } from 'lucide-react';
+import { Camera, Globe, Mail, Phone, MapPin, User, UploadCloud, ChevronDown, ChevronUp, Target, X } from 'lucide-react';
 import { LinkedinIcon, GithubIcon } from '@/components/common/BrandIcons';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -13,14 +13,22 @@ import { RichTextEditor } from '@/components/ui/RichTextEditor';
 import { AiSuggestionModal } from '@/components/builder/AiSuggestionModal';
 import { JobTitleAutocomplete } from '@/components/builder/JobTitleAutocomplete';
 
-export const PersonalSection: React.FC<SectionComponentProps<PersonalInfo>> = ({
+interface PersonalSectionProps extends SectionComponentProps<PersonalInfo> {
+  hasTargetJd?: boolean;
+  onOpenJdMatch?: () => void;
+}
+
+export const PersonalSection: React.FC<PersonalSectionProps> = ({
   data,
   onChange,
   hideHeader = false,
+  hasTargetJd = false,
+  onOpenJdMatch,
 }) => {
   const [isAiModalOpen, setIsAiModalOpen] = useState(false);
   const [aiAnchorRect, setAiAnchorRect] = useState<DOMRect | null>(null);
   const [isOpen, setIsOpen] = useState(true);
+  const [jdBannerDismissed, setJdBannerDismissed] = useState(false);
 
   const updateField = (field: keyof PersonalInfo, value: string) => {
     onChange({
@@ -44,6 +52,56 @@ export const PersonalSection: React.FC<SectionComponentProps<PersonalInfo>> = ({
 
   const formBody = (
     <div className="space-y-5">
+      {/* Optional JD Match Entry Point */}
+      {onOpenJdMatch && !jdBannerDismissed && (
+        <div
+          className={
+            hasTargetJd
+              ? 'flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60'
+              : 'flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-card border border-slate-200/80 dark:border-border'
+          }
+        >
+          <div className="flex items-center gap-2.5 min-w-0">
+            <Target
+              className={
+                hasTargetJd
+                  ? 'w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0'
+                  : 'w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0'
+              }
+            />
+            <span className="text-[11.5px] sm:text-xs text-slate-700 dark:text-slate-200 leading-snug">
+              {hasTargetJd
+                ? 'Tailoring against your saved job description.'
+                : 'Applying to a specific job? Paste the JD to tailor keywords & AI tips.'}
+            </span>
+          </div>
+          <div className="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={onOpenJdMatch}
+              className={
+                hasTargetJd
+                  ? 'px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-semibold cursor-pointer whitespace-nowrap transition-colors'
+                  : 'px-2.5 py-1 rounded-lg bg-white dark:bg-muted hover:bg-slate-100 dark:hover:bg-accent border border-slate-200 dark:border-border text-slate-800 dark:text-foreground text-[11px] font-semibold cursor-pointer whitespace-nowrap transition-colors'
+              }
+            >
+              {hasTargetJd ? 'View Match' : 'JD Match'}
+            </button>
+            {!hasTargetJd && (
+              <button
+                type="button"
+                onClick={() => setJdBannerDismissed(true)}
+                className="p-1 rounded-md text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-accent cursor-pointer"
+                aria-label="Dismiss JD Match banner"
+                title="Dismiss"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* Profile Photo Banner & Quick Upload */}
       <div className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 dark:bg-card border border-slate-200/80 dark:border-border">
         <div className="flex items-center gap-3">
@@ -103,7 +161,8 @@ export const PersonalSection: React.FC<SectionComponentProps<PersonalInfo>> = ({
             </Label>
             <Input
               type="text"
-              placeholder="e.g. Rahul Kumar"
+              autoComplete="name"
+              placeholder="e.g. Elena Vance"
               value={data.fullName}
               onChange={(e) => updateField('fullName', e.target.value)}
               className="h-10 text-sm font-medium"
@@ -112,7 +171,7 @@ export const PersonalSection: React.FC<SectionComponentProps<PersonalInfo>> = ({
 
           <div className="space-y-2">
             <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-              Headline
+              Target Job Title
             </Label>
             <JobTitleAutocomplete
               value={data.jobTitle || ''}
@@ -131,6 +190,8 @@ export const PersonalSection: React.FC<SectionComponentProps<PersonalInfo>> = ({
             </Label>
             <Input
               type="email"
+              autoComplete="email"
+              inputMode="email"
               placeholder="e.g. name@example.com"
               value={data.email}
               onChange={(e) => updateField('email', e.target.value)}
@@ -144,6 +205,8 @@ export const PersonalSection: React.FC<SectionComponentProps<PersonalInfo>> = ({
             </Label>
             <Input
               type="tel"
+              autoComplete="tel"
+              inputMode="tel"
               placeholder="e.g. +1 (555) 019-2834"
               value={data.phone}
               onChange={(e) => updateField('phone', e.target.value)}
@@ -160,6 +223,7 @@ export const PersonalSection: React.FC<SectionComponentProps<PersonalInfo>> = ({
             </Label>
             <Input
               type="text"
+              autoComplete="address-level2"
               placeholder="e.g. San Francisco, CA or Remote"
               value={data.location}
               onChange={(e) => updateField('location', e.target.value)}
@@ -172,7 +236,9 @@ export const PersonalSection: React.FC<SectionComponentProps<PersonalInfo>> = ({
               Website / Portfolio
             </Label>
             <Input
-              type="text"
+              type="url"
+              autoComplete="url"
+              inputMode="url"
               placeholder="https://yourportfolio.com"
               value={data.website || ''}
               onChange={(e) => updateField('website', e.target.value)}
@@ -189,7 +255,8 @@ export const PersonalSection: React.FC<SectionComponentProps<PersonalInfo>> = ({
               <span>LinkedIn Profile</span>
             </Label>
             <Input
-              type="text"
+              type="url"
+              inputMode="url"
               placeholder="linkedin.com/in/username"
               value={data.linkedin || ''}
               onChange={(e) => updateField('linkedin', e.target.value)}
@@ -203,7 +270,8 @@ export const PersonalSection: React.FC<SectionComponentProps<PersonalInfo>> = ({
               <span>GitHub Profile</span>
             </Label>
             <Input
-              type="text"
+              type="url"
+              inputMode="url"
               placeholder="github.com/username"
               value={data.github || ''}
               onChange={(e) => updateField('github', e.target.value)}

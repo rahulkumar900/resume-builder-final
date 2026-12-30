@@ -31,7 +31,6 @@ export class PageCapacityPlanner implements ICapacityPlanner {
     switch (templateId) {
       case 'ats':
       case 'classic':
-      case 'ats':
       case 'modern':
         return {
           headerHeightPage1: spacing === 'compact' ? 110 : spacing === 'relaxed' ? 140 : 125,
@@ -39,18 +38,7 @@ export class PageCapacityPlanner implements ICapacityPlanner {
           pagePaddingVertical: basePadding,
           safetyMargin: this.defaultSafetyMargin,
         };
-      case 'modern':
-      case 'classic':
-      case 'modern':
-      case 'classic':
-        return {
-          headerHeightPage1: spacing === 'compact' ? 120 : spacing === 'relaxed' ? 150 : 135,
-          runningHeaderHeight: runningHeader,
-          pagePaddingVertical: basePadding,
-          safetyMargin: this.defaultSafetyMargin,
-        };
       case 'banner':
-      case 'modern':
       case 'side':
         return {
           headerHeightPage1: spacing === 'compact' ? 120 : spacing === 'relaxed' ? 150 : 135,
@@ -58,8 +46,6 @@ export class PageCapacityPlanner implements ICapacityPlanner {
           pagePaddingVertical: basePadding,
           safetyMargin: this.defaultSafetyMargin,
         };
-      case 'classic':
-      case 'classic':
       case 'elegant':
         return {
           headerHeightPage1: hasAvatar
@@ -69,10 +55,7 @@ export class PageCapacityPlanner implements ICapacityPlanner {
           pagePaddingVertical: basePadding,
           safetyMargin: this.defaultSafetyMargin,
         };
-      case 'side':
       case 'aurora':
-      case 'side':
-      case 'bento':
       case 'bento':
         return {
           headerHeightPage1: spacing === 'compact' ? 130 : spacing === 'relaxed' ? 165 : 145,
@@ -87,31 +70,10 @@ export class PageCapacityPlanner implements ICapacityPlanner {
           pagePaddingVertical: basePadding,
           safetyMargin: this.defaultSafetyMargin,
         };
-      case 'aurora':
-        return {
-          headerHeightPage1: spacing === 'compact' ? 180 : spacing === 'relaxed' ? 230 : 205,
-          runningHeaderHeight: runningHeader,
-          pagePaddingVertical: basePadding,
-          safetyMargin: this.defaultSafetyMargin,
-        };
-      case 'bento':
-        return {
-          headerHeightPage1: spacing === 'compact' ? 160 : spacing === 'relaxed' ? 210 : 185,
-          runningHeaderHeight: runningHeader,
-          pagePaddingVertical: basePadding,
-          safetyMargin: this.defaultSafetyMargin,
-        };
       case 'ribbon':
         return {
           headerHeightPage1: spacing === 'compact' ? 120 : spacing === 'relaxed' ? 150 : 135,
           runningHeaderHeight: 46,
-          pagePaddingVertical: basePadding,
-          safetyMargin: this.defaultSafetyMargin,
-        };
-      case 'ribbon':
-        return {
-          headerHeightPage1: spacing === 'compact' ? 130 : spacing === 'relaxed' ? 160 : 145,
-          runningHeaderHeight: 38,
           pagePaddingVertical: basePadding,
           safetyMargin: this.defaultSafetyMargin,
         };
@@ -122,20 +84,11 @@ export class PageCapacityPlanner implements ICapacityPlanner {
           pagePaddingVertical: basePadding,
           safetyMargin: this.defaultSafetyMargin,
         };
-      case 'side':
-      case 'side':
       case 'right':
         return {
           headerHeightPage1: hasAvatar
             ? (spacing === 'compact' ? 110 : spacing === 'relaxed' ? 135 : 120)
             : (spacing === 'compact' ? 85 : spacing === 'relaxed' ? 110 : 95),
-          runningHeaderHeight: runningHeader,
-          pagePaddingVertical: basePadding,
-          safetyMargin: this.defaultSafetyMargin,
-        };
-      case 'aurora':
-        return {
-          headerHeightPage1: spacing === 'compact' ? 160 : spacing === 'relaxed' ? 200 : 180,
           runningHeaderHeight: runningHeader,
           pagePaddingVertical: basePadding,
           safetyMargin: this.defaultSafetyMargin,
@@ -147,51 +100,9 @@ export class PageCapacityPlanner implements ICapacityPlanner {
           pagePaddingVertical: basePadding,
           safetyMargin: this.defaultSafetyMargin,
         };
-      case 'elegant':
-        return {
-          headerHeightPage1: spacing === 'compact' ? 120 : spacing === 'relaxed' ? 165 : 140,
-          runningHeaderHeight: runningHeader,
-          pagePaddingVertical: basePadding,
-          safetyMargin: this.defaultSafetyMargin,
-        };
-      case 'bars':
-        return {
-          headerHeightPage1: spacing === 'compact' ? 95 : spacing === 'relaxed' ? 135 : 115,
-          runningHeaderHeight: 38,
-          pagePaddingVertical: basePadding,
-          safetyMargin: this.defaultSafetyMargin,
-        };
-      case 'side':
-        return {
-          headerHeightPage1: spacing === 'compact' ? 110 : spacing === 'relaxed' ? 155 : 135,
-          runningHeaderHeight: 38,
-          pagePaddingVertical: basePadding,
-          safetyMargin: this.defaultSafetyMargin,
-        };
-      case 'classic':
-        return {
-          headerHeightPage1: spacing === 'compact' ? 95 : spacing === 'relaxed' ? 135 : 115,
-          runningHeaderHeight: 36,
-          pagePaddingVertical: basePadding,
-          safetyMargin: this.defaultSafetyMargin,
-        };
       case 'label':
         return {
           headerHeightPage1: spacing === 'compact' ? 70 : spacing === 'relaxed' ? 100 : 85,
-          runningHeaderHeight: 34,
-          pagePaddingVertical: spacing === 'compact' ? 36 : spacing === 'relaxed' ? 56 : 46,
-          safetyMargin: 10,
-        };
-      case 'bento':
-        return {
-          headerHeightPage1: spacing === 'compact' ? 105 : spacing === 'relaxed' ? 145 : 125,
-          runningHeaderHeight: 36,
-          pagePaddingVertical: basePadding,
-          safetyMargin: this.defaultSafetyMargin,
-        };
-      case 'label':
-        return {
-          headerHeightPage1: spacing === 'compact' ? 75 : spacing === 'relaxed' ? 110 : 90,
           runningHeaderHeight: 34,
           pagePaddingVertical: spacing === 'compact' ? 36 : spacing === 'relaxed' ? 56 : 46,
           safetyMargin: 10,
@@ -203,37 +114,9 @@ export class PageCapacityPlanner implements ICapacityPlanner {
           pagePaddingVertical: spacing === 'compact' ? 40 : spacing === 'relaxed' ? 60 : 50,
           safetyMargin: 10,
         };
-      case 'modern':
-        return {
-          headerHeightPage1: spacing === 'compact' ? 115 : spacing === 'relaxed' ? 150 : 130,
-          runningHeaderHeight: runningHeader,
-          pagePaddingVertical: basePadding,
-          safetyMargin: this.defaultSafetyMargin,
-        };
-      case 'monogram':
-        return {
-          headerHeightPage1: spacing === 'compact' ? 125 : spacing === 'relaxed' ? 160 : 140,
-          runningHeaderHeight: runningHeader,
-          pagePaddingVertical: basePadding,
-          safetyMargin: this.defaultSafetyMargin,
-        };
-      case 'side':
-        return {
-          headerHeightPage1: spacing === 'compact' ? 195 : spacing === 'relaxed' ? 245 : 220,
-          runningHeaderHeight: runningHeader,
-          pagePaddingVertical: basePadding,
-          safetyMargin: this.defaultSafetyMargin,
-        };
       case 'timeline':
         return {
           headerHeightPage1: spacing === 'compact' ? 160 : spacing === 'relaxed' ? 220 : 190,
-          runningHeaderHeight: 46,
-          pagePaddingVertical: basePadding,
-          safetyMargin: this.defaultSafetyMargin,
-        };
-      case 'label':
-        return {
-          headerHeightPage1: spacing === 'compact' ? 115 : spacing === 'relaxed' ? 155 : 135,
           runningHeaderHeight: 46,
           pagePaddingVertical: basePadding,
           safetyMargin: this.defaultSafetyMargin,
@@ -245,20 +128,6 @@ export class PageCapacityPlanner implements ICapacityPlanner {
           pagePaddingVertical: basePadding,
           safetyMargin: this.defaultSafetyMargin,
         };
-      case 'monogram':
-        return {
-          headerHeightPage1: spacing === 'compact' ? 155 : spacing === 'relaxed' ? 195 : 175,
-          runningHeaderHeight: 46,
-          pagePaddingVertical: basePadding,
-          safetyMargin: this.defaultSafetyMargin,
-        };
-      case 'bars':
-        return {
-          headerHeightPage1: spacing === 'compact' ? 115 : spacing === 'relaxed' ? 155 : 135,
-          runningHeaderHeight: 46,
-          pagePaddingVertical: basePadding,
-          safetyMargin: this.defaultSafetyMargin,
-        };
       case 'nova':
         return {
           headerHeightPage1: spacing === 'compact' ? 110 : spacing === 'relaxed' ? 150 : 130,
@@ -266,9 +135,6 @@ export class PageCapacityPlanner implements ICapacityPlanner {
           pagePaddingVertical: basePadding,
           safetyMargin: this.defaultSafetyMargin,
         };
-      case 'modern':
-      case 'aurora':
-      case 'classic':
       default:
         return {
           headerHeightPage1: hasAvatar

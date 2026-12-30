@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Wand2 } from 'lucide-react';
+import { Wand2, X } from 'lucide-react';
 
 export interface CanvasHoverIssueData {
   kind: 'weak' | 'metric' | 'empty';
@@ -21,6 +21,7 @@ interface CanvasHoverIssueCardProps {
   onMouseLeave: () => void;
   onQuickFix: () => void;
   onQuickSuggest: () => void;
+  onClose?: () => void;
 }
 
 export function CanvasHoverIssueCard({
@@ -30,6 +31,7 @@ export function CanvasHoverIssueCard({
   onMouseLeave,
   onQuickFix,
   onQuickSuggest,
+  onClose,
 }: CanvasHoverIssueCardProps) {
   const dotClass =
     issue.kind === 'weak'
@@ -70,6 +72,17 @@ export function CanvasHoverIssueCard({
             >
               <Wand2 className="w-2.5 h-2.5" />
               <span>Suggest</span>
+            </button>
+          )}
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              className="p-0.5 rounded-full hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer"
+              aria-label="Close issue card"
+              title="Close"
+            >
+              <X className="w-3 h-3" />
             </button>
           )}
         </div>

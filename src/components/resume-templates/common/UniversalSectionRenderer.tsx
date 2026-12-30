@@ -927,6 +927,51 @@ export const UniversalSectionRenderer: React.FC<UniversalSectionRendererProps> =
       );
     }
 
+    case 'declaration': {
+      const decl = data.declaration;
+      const legacyText = (data as unknown as { declarationText?: string }).declarationText;
+      const text = (decl?.text || legacyText || '').trim();
+      const place = (decl?.place || '').trim();
+      const date = (decl?.date || '').trim();
+      const signatureName = (decl?.signatureName || '').trim();
+      if (!text && !place && !date && !signatureName) return null;
+
+      return (
+        <div key="declaration" data-ghost-section={ghostSec('declaration')}>
+          {renderHeader(sectionTitle || 'Declaration', secId)}
+          <div data-ghost-item="declaration-0" className="rb-it break-inside-avoid">
+            {text && (
+              <div className="mb-3 leading-relaxed">
+                <RichText content={text} />
+              </div>
+            )}
+            {(place || date || signatureName) && (
+              <div className="flex items-end justify-between gap-4 mt-3 text-[11px]">
+                <div className="space-y-0.5 rb-sub">
+                  {place && (
+                    <div>
+                      <span className="font-semibold">Place:</span> <span>{place}</span>
+                    </div>
+                  )}
+                  {date && (
+                    <div>
+                      <span className="font-semibold">Date:</span> <span>{date}</span>
+                    </div>
+                  )}
+                </div>
+                {signatureName && (
+                  <div className="text-right min-w-[120px]">
+                    <div className="border-b border-current/40 mb-1 h-4" />
+                    <div className="font-semibold">{signatureName}</div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
     default:
       return null;
   }

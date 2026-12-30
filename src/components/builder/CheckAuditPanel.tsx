@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   Award,
   AlertCircle,
@@ -42,7 +42,15 @@ export const CheckAuditPanel: React.FC<CheckAuditPanelProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<TabType>('issues');
   const [filter, setFilter] = useState<FilterType>('all');
-  const [jobDescription, setJobDescription] = useState<string>('');
+  const [jobDescription, setJobDescription] = useState<string>(
+    () => resume.targetJob?.jobDescription || ''
+  );
+  useEffect(() => {
+    const saved = resume.targetJob?.jobDescription || '';
+    if (saved && saved !== jobDescription) {
+      setJobDescription(saved);
+    }
+  }, [resume.targetJob?.jobDescription]);
   const [copiedPlainText, setCopiedPlainText] = useState<boolean>(false);
   const [addedSkills, setAddedSkills] = useState<Set<string>>(new Set());
 

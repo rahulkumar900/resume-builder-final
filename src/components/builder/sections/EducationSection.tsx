@@ -221,7 +221,7 @@ export const EducationSection: React.FC<SectionComponentProps<EducationItem[]>> 
         </div>
         <RichTextEditor
           value={getHtmlForEdu(edu)}
-          placeholder="• Course Curriculum: Law Enforcement Ethics, Foundations in Criminal Law...&#10;• Honors: Dean's Honor List, Academic Excellence Award..."
+          placeholder="Relevant coursework, honors, thesis, or academic achievements..."
           minHeight="110px"
           onOpenAiSuggestions={(rect) => openAiModal(idx, rect)}
           aiButtonLabel="AI Suggestions"

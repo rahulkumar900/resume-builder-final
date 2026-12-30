@@ -103,6 +103,7 @@ export interface BuildCanvasAiRequestInput {
   tone?: AiTone;
   mode?: AiMode;
   targetRoleOverride?: string;
+  forceFresh?: boolean;
   userFocusPrompt?: string;
 }
 
@@ -138,6 +139,6 @@ export function buildAiRequestFromContext(input: BuildCanvasAiRequestInput): AiS
     tone: input.tone || 'metrics',
     existingContent: cleanedExisting || undefined,
     userFocusPrompt: input.userFocusPrompt?.trim() || undefined,
-    forceFresh: mode === 'rewrite' || Boolean(input.userFocusPrompt?.trim()),
+    forceFresh: Boolean(input.forceFresh) || mode === 'rewrite' || Boolean(input.userFocusPrompt?.trim()),
   };
 }

@@ -360,8 +360,9 @@ export const analyzeResumeAts = (data?: ResumeData | null): AtsAuditResult => {
       });
     }
 
-    // Role target match
-    if (p.jobTitle && summaryRaw.toLowerCase().includes(p.jobTitle.toLowerCase().trim())) {
+    // Role target match (normalize hyphens and extra whitespace so "Full - Stack" matches "Full-Stack")
+    const normMatch = (s: string) => s.toLowerCase().replace(/[-–—_\s]+/g, ' ').trim();
+    if (p.jobTitle && normMatch(summaryRaw).includes(normMatch(p.jobTitle))) {
       summaryScore += 3;
     } else {
       summaryScore += 1;
@@ -711,7 +712,7 @@ export const analyzeResumeAts = (data?: ResumeData | null): AtsAuditResult => {
       severity: 'recommended',
       title: 'Two-Column Layout in Use',
       description: 'While our templates use linear DOM order, conservative corporate ATS parsers (e.g. Taleo, old Workday instances) achieve the highest parsing accuracy on single-column formats like "ATS Classical" or "Vienna".',
-      fixHint: 'For large enterprise portals, you can switch template to "ATS Classical" or "Vienna" with 1 click in Review.',
+      fixHint: 'For large enterprise portals, you can switch template to "ATS Classical" or "Vienna" with 1 click in Design.',
       sectionKey: 'review',
     });
   }

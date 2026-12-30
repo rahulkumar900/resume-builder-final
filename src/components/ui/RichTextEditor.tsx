@@ -449,7 +449,7 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
     editorProps: {
       attributes: {
         class: cn(
-          'prose prose-sm max-w-none focus:outline-none dark:prose-invert text-slate-900 dark:text-slate-100 text-sm leading-relaxed p-3.5 font-normal min-h-[var(--editor-min-height)]',
+          'prose prose-sm max-w-none w-full min-w-0 break-words [overflow-wrap:anywhere] focus:outline-none dark:prose-invert text-slate-900 dark:text-slate-100 text-sm leading-relaxed p-3.5 font-normal min-h-[var(--editor-min-height)]',
           '[&_p]:text-slate-900 dark:[&_p]:text-slate-100',
           '[&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1 [&_ul]:my-1.5',
           '[&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-1 [&_ol]:my-1.5',
@@ -729,10 +729,10 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
         }
       `}</style>
 
-      {/* 1. Sleek, Minimal Single-Line Toolbar (Never Overflows) */}
-      <div className="border-b border-slate-100 dark:border-border bg-slate-50/70 dark:bg-muted/50 px-2 sm:px-2.5 py-1.5 flex items-center justify-between gap-1.5 text-slate-700 dark:text-slate-300">
+      {/* 1. Responsive Toolbar (wraps cleanly on narrow mobile screens, single-line on desktop) */}
+      <div className="border-b border-slate-100 dark:border-border bg-slate-50/70 dark:bg-muted/50 px-2 sm:px-2.5 py-1.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-1 sm:gap-1.5 min-w-0 text-slate-700 dark:text-slate-300">
         {/* Left Side: Standard Essential Formatting Controls */}
-        <div className="flex items-center gap-0.5 shrink-0">
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-0.5 min-w-0">
           <Button
             type="button"
             variant="ghost"
@@ -756,7 +756,7 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
             <Redo2 className="h-3.5 w-3.5" />
           </Button>
 
-          <div className="mx-1 h-4 w-px bg-slate-200 dark:bg-border" />
+          <div className="hidden sm:block mx-1 h-4 w-px bg-slate-200 dark:bg-border" />
 
           <Button
             type="button"
@@ -800,7 +800,7 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
             <UnderlineIcon className="h-3.5 w-3.5" />
           </Button>
 
-          <div className="mx-1 h-4 w-px bg-slate-200 dark:bg-border" />
+          <div className="hidden sm:block mx-1 h-4 w-px bg-slate-200 dark:bg-border" />
 
           <Button
             type="button"
@@ -871,37 +871,18 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
             </button>
           )}
 
-          {/* AI Prompt Drawer Trigger - Compact Icon Button */}
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={() => {
-              setIsPromptBarOpen((prev) => !prev);
-              setImprovementResult(null);
-            }}
-            className={cn(
-              'h-7 w-7 p-0 rounded-lg transition-all cursor-pointer shrink-0',
-              isPromptBarOpen
-                ? 'bg-purple-600 text-white shadow-xs'
-                : 'text-purple-700 dark:text-purple-300 hover:bg-purple-100/70 dark:hover:bg-purple-950/50'
-            )}
-            title="Ask AI to improve or polish"
-          >
-            <Sparkles className="h-3.5 w-3.5" />
-          </Button>
-
-          {/* Static Library Catalog Trigger */}
+          {/* Single Unified AI Suggestions Trigger (removes duplicate AI buttons) */}
           {showAiButton && (
             <Button
               type="button"
               variant="ghost"
               size="sm"
               onClick={handleOpenAi}
-              className="h-7 w-7 p-0 text-slate-400 hover:text-slate-800 dark:hover:text-foreground hover:bg-slate-200/70 dark:hover:bg-accent rounded-lg cursor-pointer shrink-0"
-              title={aiButtonLabel || 'Browse Suggestions Library'}
+              className="inline-flex items-center gap-1 h-7 px-2 text-purple-700 dark:text-purple-300 hover:bg-purple-100/70 dark:hover:bg-purple-950/50 rounded-lg text-[11px] font-semibold cursor-pointer shrink-0 transition-colors"
+              title={aiButtonLabel || 'AI Suggestions'}
             >
-              <BookOpen className="h-3.5 w-3.5" />
+              <Sparkles className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">AI Suggest</span>
             </Button>
           )}
         </div>
@@ -1035,7 +1016,7 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
 
       {/* 4. Editor Editable Canvas */}
       <div
-        className="relative flex-1 cursor-text bg-white dark:bg-card rounded-b-xl text-slate-900 dark:text-foreground overflow-y-auto"
+        className="relative flex-1 min-w-0 cursor-text bg-white dark:bg-card rounded-b-xl text-slate-900 dark:text-foreground overflow-y-auto overflow-x-hidden"
         onClick={(e) => {
           const target = e.target as HTMLElement;
           const highlightEl = target.closest('.inline-improvement-highlight') as HTMLElement;

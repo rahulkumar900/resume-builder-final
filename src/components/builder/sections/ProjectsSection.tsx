@@ -182,7 +182,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         </div>
         <RichTextEditor
           value={getHtmlForProject(proj)}
-          placeholder="• Architected full-stack cloud platform serving 10k+ daily users...&#10;• Implemented secure authentication and payment billing..."
+          placeholder="Describe what you built, technologies used, and user/performance impact..."
           minHeight="110px"
           onOpenAiSuggestions={(rect) => openAiModal(idx, rect)}
           aiButtonLabel="AI Suggestions"

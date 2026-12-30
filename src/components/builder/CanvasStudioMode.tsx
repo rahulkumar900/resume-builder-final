@@ -159,7 +159,9 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
   const [aiOpen, setAiOpen] = useState(false);
   const [aiLoading, setAiLoading] = useState(false);
   const [aiSuggestions, setAiSuggestions] = useState<string[]>([]);
+  const [aiProvider, setAiProvider] = useState<string | null>(null);
   const [aiTone, setAiTone] = useState<AiTone>('metrics');
+  const aiReqIdRef = useRef(0);
 
   const containerRef = useRef<HTMLDivElement>(null);
   const toolbarRef = useRef<HTMLDivElement>(null);
@@ -787,7 +789,7 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
   ]);
 
   const handleFetchAiSuggestions = useCallback(
-    async (target: CanvasEditTarget, toneOverride?: AiTone) => {
+    async (target: CanvasEditTarget, toneOverride?: AiTone, forceFresh = false) => {
       const toneToUse = toneOverride || aiTone;
       if (toneOverride) setAiTone(toneOverride);
       setAiOpen(true);
@@ -795,6 +797,7 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
       // Strict hard gate: require a real Job Title in the resume header before ANY AI generation
       if (!isValidJobRole(resumeRef.current.personalInfo?.jobTitle)) {
         setAiLoading(false);
+        setAiProvider(null);
         setAiSuggestions([
           'Please enter your Job Title in the resume header first before generating AI suggestions.',
         ]);
@@ -802,6 +805,7 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
         return;
       }
 
+      const reqId = ++aiReqIdRef.current;
       setAiLoading(true);
       const currentText =
         (activeElRef.current?.textContent || '').replace(/\s+/g, ' ').trim() || target.value;
@@ -839,11 +843,13 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
         customSectionType: target.aiContext?.customSectionType,
         existingContent: currentText,
         tone: toneToUse,
+        forceFresh,
       });
 
       // Hard gate: never generate without a real job role entered
       if (!isValidJobRole(req.targetRole)) {
         setAiLoading(false);
+        setAiProvider(null);
         setAiSuggestions([
           'Please enter your target job role in the resume header first to get tailored AI suggestions.',
         ]);
@@ -853,15 +859,19 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
 
       try {
         const resp = await aiSuggestionService.generateSuggestions(req);
+        if (reqId !== aiReqIdRef.current) return;
         const merged = [...localSuggestions, ...(resp.suggestions || [])].filter(
           (item, idx, arr) => item && item !== currentText && arr.indexOf(item) === idx
         );
+        setAiProvider(resp.provider || 'gemini');
         setAiSuggestions(merged.slice(0, 4));
       } catch {
+        if (reqId !== aiReqIdRef.current) return;
         const fallback = getSectionFallbackSuggestions(req);
+        setAiProvider('heuristic');
         setAiSuggestions(localSuggestions.length > 0 ? [...localSuggestions, ...fallback].slice(0, 4) : fallback);
       } finally {
-        setAiLoading(false);
+        if (reqId === aiReqIdRef.current) setAiLoading(false);
       }
     },
     []
@@ -2280,6 +2290,7 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
           onMouseLeave={handleCanvasMouseLeave}
           onQuickFix={handleHoverQuickFix}
           onQuickSuggest={handleHoverQuickSuggest}
+          onClose={() => setHoverIssue(null)}
         />
       )}
 
@@ -2431,6 +2442,7 @@ export const CanvasStudioMode: React.FC<CanvasStudioModeProps> = ({
           aiLoading={aiLoading}
           aiTone={aiTone}
           aiSuggestions={aiSuggestions}
+          aiProvider={aiProvider}
           onCloseAi={() => setAiOpen(false)}
           onFetchAi={handleFetchAiSuggestions}
           onApplyAi={handleApplyAiSuggestion}

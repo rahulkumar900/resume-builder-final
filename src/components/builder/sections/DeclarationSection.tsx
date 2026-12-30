@@ -205,7 +205,7 @@ export const DeclarationSection: React.FC<DeclarationSectionProps> = ({
           <Input
             value={currentSignatory}
             onChange={(e) => updateField('signatureName', e.target.value)}
-            placeholder="e.g. Vikram Nair"
+            placeholder="e.g. Your Full Name"
             className="text-sm"
           />
         </div>

@@ -54,8 +54,9 @@ interface CanvasInlineToolbarProps {
   aiLoading: boolean;
   aiTone: AiTone;
   aiSuggestions: string[];
+  aiProvider?: string | null;
   onCloseAi: () => void;
-  onFetchAi: (target: CanvasEditTarget, tone?: AiTone) => void;
+  onFetchAi: (target: CanvasEditTarget, tone?: AiTone, forceFresh?: boolean) => void;
   onApplyAi: (suggestion: string) => void;
   onCommitAndClose: () => void;
   onAddBullet: () => void;
@@ -90,6 +91,7 @@ export function CanvasInlineToolbar({
   aiLoading,
   aiTone,
   aiSuggestions,
+  aiProvider,
   onCloseAi,
   onFetchAi,
   onApplyAi,
@@ -184,10 +186,18 @@ export function CanvasInlineToolbar({
   const isPlaceholderBullet = Boolean(
     activeTarget.onDeleteBullet && isPlaceholderText(activeTarget.value)
   );
+  const deleteLabel =
+    activeTarget.section === 'Skills'
+      ? 'Delete skill'
+      : activeTarget.id.includes('-tag')
+      ? 'Delete tag'
+      : activeTarget.id.startsWith('lang-')
+      ? 'Delete language'
+      : 'Delete bullet';
   const itemDelete = isPlaceholderBullet
     ? null
     : activeTarget.onDeleteBullet
-    ? { label: 'Delete bullet', apply: () => activeTarget.onDeleteBullet!(resume) }
+    ? { label: deleteLabel, apply: () => activeTarget.onDeleteBullet!(resume) }
     : deleteCanvasItemById(activeTarget.id, resume);
   const hasSectionSettings = Boolean(
     onSetLevelDisplayStyle ||
@@ -314,43 +324,42 @@ export function CanvasInlineToolbar({
       style={{
         top: `${pos.top}px`,
         left: `${pos.left}px`,
-        maxWidth: pos.maxWidth ? `min(${pos.maxWidth}px, calc(100vw - 2rem))` : undefined,
       }}
-      className="fixed z-50 pointer-events-none max-w-[calc(100vw-2rem)] animate-in fade-in zoom-in-95 duration-150"
+      className="fixed z-50 pointer-events-none max-w-[calc(100vw-1.5rem)] animate-in fade-in zoom-in-95 duration-150"
     >
       <div
         className={`pointer-events-auto ${
           pos.placement === 'below' ? '' : '-translate-y-full'
-        } inline-flex flex-wrap items-center gap-1 rounded-full bg-card/95 backdrop-blur-md border border-border shadow-lg px-1.5 py-1`}
+        } inline-flex flex-nowrap items-center gap-0.5 whitespace-nowrap overflow-x-auto no-scrollbar max-w-full rounded-full bg-card/95 backdrop-blur-md border border-border shadow-lg px-1.5 py-1`}
       >
         {isItemHeaderField && onAddEntry ? (
           <button
             type="button"
             onMouseDown={(e) => e.preventDefault()}
             onClick={onAddEntry}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#10b981] hover:bg-[#059669] text-white text-[11px] font-bold cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#10b981] hover:bg-[#059669] text-white text-[11px] font-bold cursor-pointer transition-colors shrink-0"
             title="Add new entry to this section"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Entry</span>
           </button>
+        ) : showRichFormat ? (
+          activeTarget.isHighlightBullet && activeTarget.onAddBullet ? (
+            <button
+              type="button"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={onAddBullet}
+              className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-muted hover:bg-secondary text-foreground text-[10px] font-semibold cursor-pointer shrink-0"
+              title="Add bullet point"
+            >
+              <Plus className="w-3 h-3 text-[#14805a]" />
+              <span>Bullet</span>
+            </button>
+          ) : null
         ) : (
-          <span className="px-2 py-0.5 rounded-full bg-secondary text-[#14805a] dark:text-[#5ad1a2] text-[10px] font-bold max-w-[125px] truncate">
+          <span className="px-2 py-0.5 rounded-full bg-secondary text-[#14805a] dark:text-[#5ad1a2] text-[10px] font-bold max-w-[96px] truncate shrink-0">
             {activeTarget.label}
           </span>
-        )}
-
-        {!isItemHeaderField && onAddEntry && !isDateField && !isSkillOrTagField && (
-          <button
-            type="button"
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={onAddEntry}
-            className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-muted hover:bg-secondary text-foreground text-[10px] font-semibold cursor-pointer"
-            title="Add new entry to this section"
-          >
-            <Plus className="w-3 h-3 text-[#14805a]" />
-            <span>Entry</span>
-          </button>
         )}
 
         {canMove && (
@@ -607,6 +616,7 @@ export function CanvasInlineToolbar({
           aiLoading={aiLoading}
           aiTone={aiTone}
           aiSuggestions={aiSuggestions}
+          aiProvider={aiProvider}
           onFetchAi={onFetchAi}
           onApplyAi={onApplyAi}
           onClose={onCloseAi}

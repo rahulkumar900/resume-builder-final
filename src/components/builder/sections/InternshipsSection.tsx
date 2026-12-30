@@ -245,7 +245,7 @@ export const InternshipsSection: React.FC<InternshipsSectionProps> = ({
 
         <RichTextEditor
           value={getHtmlForInt(item)}
-          placeholder="• Assisted in building customer-facing dashboard using React and TypeScript...&#10;• Reduced unit test run times by 20% by refactoring test fixtures..."
+          placeholder="Describe features shipped, projects supported, and measurable outcomes..."
           minHeight="110px"
           onOpenAiSuggestions={(rect) => openAiModal(idx, rect)}
           aiButtonLabel="AI Suggestions"

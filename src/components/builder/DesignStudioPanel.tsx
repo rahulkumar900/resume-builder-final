@@ -453,7 +453,7 @@ export const DesignStudioPanel: React.FC<DesignStudioPanelProps> = ({
                           {t.name}
                         </div>
                         <div className="flex items-center justify-between mt-1 text-[10px] text-slate-500 dark:text-muted-foreground font-medium">
-                          <span className="capitalize">{t.layout || 'single'} Col</span>
+                          <span className="capitalize whitespace-nowrap shrink-0">{t.layout || 'single'} Col</span>
                           {t.isPro ? (
                             <span className="text-amber-700 bg-amber-100 font-bold px-1.5 py-0.2 rounded">
                               PRO

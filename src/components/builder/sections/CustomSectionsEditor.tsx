@@ -486,7 +486,7 @@ export const CustomSectionsEditor: React.FC<CustomSectionsEditorProps> = ({
                             Narrative Content
                           </label>
                           <span className="text-[10px] text-muted-foreground">
-                            {(sec.content || sec.items?.[0]?.description || '').length} chars
+                            {(sec.content || sec.items?.[0]?.description || '').replace(/<[^>]*>/g, '').trim().length} chars
                           </span>
                         </div>
                         <RichTextEditor
@@ -663,12 +663,16 @@ export const CustomSectionsEditor: React.FC<CustomSectionsEditorProps> = ({
                                 </div>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                   <Input
+                                    type="email"
+                                    inputMode="email"
                                     value={item.email || ''}
                                     onChange={(e) => updateItem(sIdx, iIdx, { email: e.target.value })}
                                     placeholder="Email address"
                                     className="text-xs"
                                   />
                                   <Input
+                                    type="tel"
+                                    inputMode="tel"
                                     value={item.phone || ''}
                                     onChange={(e) => updateItem(sIdx, iIdx, { phone: e.target.value })}
                                     placeholder="Phone number"
@@ -731,6 +735,8 @@ export const CustomSectionsEditor: React.FC<CustomSectionsEditorProps> = ({
                                   />
                                   {normType === 'showcase' || normType === 'publication' ? (
                                     <Input
+                                      type="url"
+                                      inputMode="url"
                                       value={item.link || ''}
                                       onChange={(e) => updateItem(sIdx, iIdx, { link: e.target.value })}
                                       placeholder="URL / DOI (optional)"

@@ -496,6 +496,7 @@ export const BuilderEditorClient: React.FC<BuilderEditorClientProps> = ({ id }) 
               onScore={() => setEditorMode('check')}
               onOpenDesignStudio={() => handleSwitchMode('design')}
               onOpenJobTailor={() => setIsJobTailorModalOpen(true)}
+              onOpenJdMatch={() => handleSwitchMode('match')}
               onOpenGrammar={() => setIsGrammarModalOpen(true)}
               isDownloading={isDownloading}
             />

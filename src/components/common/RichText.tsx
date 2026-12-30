@@ -26,14 +26,14 @@ export const RichText: React.FC<RichTextProps> = ({
     return (
       <Component
         className={cn(
-          'rich-text-content leading-relaxed',
+          'rich-text-content leading-relaxed max-w-full min-w-0 break-words [overflow-wrap:anywhere]',
           '[&_b]:font-bold [&_strong]:font-bold',
           '[&_i]:italic [&_em]:italic',
           '[&_u]:underline',
           '[&_ul]:list-disc [&_ul]:pl-4 [&_ul]:space-y-1 [&_ul]:my-0.5',
           '[&_ol]:list-decimal [&_ol]:pl-4 [&_ol]:space-y-1 [&_ol]:my-0.5',
-          '[&_li]:leading-normal',
-          '[&_a]:text-emerald-700 dark:[&_a]:text-emerald-400 [&_a]:underline',
+          '[&_li]:leading-normal [&_li]:break-words [&_li]:[overflow-wrap:anywhere]',
+          '[&_a]:text-emerald-700 dark:[&_a]:text-emerald-400 [&_a]:underline [&_a]:break-all',
           '[&_p]:mb-1 last:[&_p]:mb-0',
           className
         )}
@@ -42,5 +42,9 @@ export const RichText: React.FC<RichTextProps> = ({
     );
   }
 
-  return <Component className={className}>{normalized}</Component>;
+  return (
+    <Component className={cn('max-w-full min-w-0 break-words [overflow-wrap:anywhere]', className)}>
+      {normalized}
+    </Component>
+  );
 };

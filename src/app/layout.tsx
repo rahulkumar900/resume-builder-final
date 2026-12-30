@@ -200,17 +200,10 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: 'https://resumebabu.com/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'ResumeBabu - 100% Free AI Resume Builder & ATS Checker',
-        type: 'image/png',
-      },
-      {
         url: 'https://resumebabu.com/opengraph-image',
         width: 1200,
         height: 630,
-        alt: 'ResumeBabu - Free AI Resume Builder & ATS Checker',
+        alt: 'ResumeBabu - 100% Free AI Resume Builder & ATS Resume Checker',
         type: 'image/png',
       },
     ],
@@ -221,7 +214,7 @@ export const metadata: Metadata = {
     description:
       'Create an ATS-friendly resume tailored to any job description. 100% free forever with real-time vector PDF export.',
     creator: '@resumebabu',
-    images: ['https://resumebabu.com/og-image.png'],
+    images: ['https://resumebabu.com/opengraph-image'],
   },
   robots: {
     index: true,

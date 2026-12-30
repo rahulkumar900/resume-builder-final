@@ -345,7 +345,18 @@ h1, h2, h3 {
   }
 }
 
-/* Rich text editor and rendered resume list styles with guaranteed indentation */
+/* Rich text editor and rendered resume list styles with guaranteed indentation and safe wrapping */
+.rich-text-content,
+.rich-text-content p,
+.rich-text-content li,
+[contenteditable],
+.ProseMirror {
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 .rich-text-content ul,
 [contenteditable] ul,
 #a4-resume-document ul,

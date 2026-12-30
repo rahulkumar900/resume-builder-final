@@ -243,7 +243,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
 
         <RichTextEditor
           value={getHtmlForExp(exp)}
-          placeholder="• Architected distributed system cutting p99 latency by 45%...&#10;• Led sprint delivery for team of 6 engineers..."
+          placeholder="Highlight measurable accomplishments, scope, and impact..."
           minHeight="140px"
           onOpenAiSuggestions={(rect) => openAiModal(idx, rect)}
           aiButtonLabel="AI Suggestions"

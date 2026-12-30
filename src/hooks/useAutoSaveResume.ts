@@ -85,6 +85,25 @@ export function useAutoSaveResume(
   const handleChange = useCallback((updated: Partial<ResumeData>) => {
     if (!latestResumeRef.current) return;
     const current = latestResumeRef.current;
+
+    // Ignore no-op updates (e.g. Canvas focus/blur committing unchanged text) so
+    // Undo history and cloud auto-save only fire when data actually changes.
+    const hasActualChange = (Object.keys(updated) as (keyof ResumeData)[]).some((key) => {
+      const prevVal = current[key];
+      const nextVal = updated[key];
+      if (Object.is(prevVal, nextVal)) return false;
+      if (
+        typeof prevVal === 'object' &&
+        prevVal !== null &&
+        typeof nextVal === 'object' &&
+        nextVal !== null
+      ) {
+        return JSON.stringify(prevVal) !== JSON.stringify(nextVal);
+      }
+      return true;
+    });
+    if (!hasActualChange) return;
+
     let nextResume: ResumeData = { ...current, ...updated };
 
     // Migrate layout and styles if switching templates

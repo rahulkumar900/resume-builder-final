@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 import { ResumeData } from '@/types/resume';
 import { SectionKey } from '@/types/builder';
@@ -19,6 +19,7 @@ import { FinalReviewSection } from './sections/FinalReviewSection';
 import { GenericSectionEditor } from './sections/GenericSectionEditor';
 import { ShareResumeModal } from '@/components/builder/ShareResumeModal';
 import { calculateOverallCompleteness } from '@/lib/section-progress';
+import { analyzeJobDescriptionFit } from '@/lib/ats/jd-analyzer';
 import {
   getTemplateLayout,
   getDefaultColumnForSection,
@@ -36,6 +37,7 @@ interface BuilderFormProps {
   onScore?: () => void;
   onOpenDesignStudio?: () => void;
   onOpenJobTailor?: () => void;
+  onOpenJdMatch?: () => void;
   onOpenGrammar?: () => void;
   isDownloading?: boolean;
 }
@@ -68,6 +70,7 @@ export const BuilderForm: React.FC<BuilderFormProps> = ({
   onScore,
   onOpenDesignStudio,
   onOpenJobTailor,
+  onOpenJdMatch,
   onOpenGrammar,
   isDownloading = false,
 }) => {
@@ -254,6 +257,12 @@ export const BuilderForm: React.FC<BuilderFormProps> = ({
     }
   };
 
+  const jdMatchScore = useMemo(() => {
+    const jd = resume.targetJob?.jobDescription;
+    if (!jd || jd.trim().length < 20) return null;
+    return analyzeJobDescriptionFit(jd, resume).overallScore;
+  }, [resume]);
+
   const renderSection = (key: SectionKey) => {
     switch (key) {
       case 'personal':
@@ -262,6 +271,11 @@ export const BuilderForm: React.FC<BuilderFormProps> = ({
             key="personal"
             data={resume.personalInfo}
             onChange={(personalInfo) => onChange({ personalInfo })}
+            hasTargetJd={Boolean(
+              resume.targetJob?.jobDescription &&
+                resume.targetJob.jobDescription.trim().length >= 20
+            )}
+            onOpenJdMatch={onOpenJdMatch}
           />
         );
       case 'experience':
@@ -430,6 +444,8 @@ export const BuilderForm: React.FC<BuilderFormProps> = ({
         onGoToReview={() => setActiveTab('review')}
         onDownloadPdf={onDownloadPdf}
         onShare={() => setIsShareModalOpen(true)}
+        onOpenJdMatch={onOpenJdMatch}
+        jdMatchScore={jdMatchScore}
         isDownloading={isDownloading}
       />
 

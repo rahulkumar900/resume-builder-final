@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { SectionKey, NavItemConfig } from '@/types/builder';
-import { ChevronLeft, ChevronRight, Sparkles, Download, Share2, Loader2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Sparkles, Download, Share2, Loader2, Target } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 interface FixedBottomNavProps {
@@ -15,6 +15,8 @@ interface FixedBottomNavProps {
   onGoToReview: () => void;
   onDownloadPdf?: () => void;
   onShare?: () => void;
+  onOpenJdMatch?: () => void;
+  jdMatchScore?: number | null;
   isDownloading?: boolean;
 }
 
@@ -28,6 +30,8 @@ export const FixedBottomNav: React.FC<FixedBottomNavProps> = ({
   onGoToReview,
   onDownloadPdf,
   onShare,
+  onOpenJdMatch,
+  jdMatchScore,
   isDownloading = false,
 }) => {
   const isReview = activeTab === 'review';
@@ -66,6 +70,21 @@ export const FixedBottomNav: React.FC<FixedBottomNavProps> = ({
 
       {isReview ? (
         <div className="flex items-center gap-2 shrink-0">
+          {onOpenJdMatch && (
+            <Button
+              type="button"
+              variant="outline"
+              size="default"
+              onClick={onOpenJdMatch}
+              className="gap-1.5 font-semibold text-slate-700 dark:text-slate-200 border-slate-300 dark:border-border shadow-xs px-2.5 sm:px-3.5 min-h-[42px] active:scale-[0.98] cursor-pointer"
+            >
+              <Target className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+              <span className="hidden sm:inline">
+                {typeof jdMatchScore === 'number' ? `JD Match (${jdMatchScore}%)` : 'JD Match'}
+              </span>
+            </Button>
+          )}
+
           {onShare && (
             <Button
               type="button"
@@ -115,17 +134,33 @@ export const FixedBottomNav: React.FC<FixedBottomNavProps> = ({
           <ChevronRight className="w-4 h-4" />
         </Button>
       ) : (
-        <Button
-          type="button"
-          variant="default"
-          size="default"
-          onClick={onGoToReview}
-          className="bg-emerald-700 hover:bg-emerald-800 text-white gap-1.5 sm:gap-2 font-bold shadow-md shadow-emerald-700/20 px-4 sm:px-5 shrink-0 min-h-[42px] active:scale-[0.98] cursor-pointer"
-        >
-          <Sparkles className="w-4 h-4 text-emerald-200" />
-          <span>Review</span>
-          <ChevronRight className="w-4 h-4" />
-        </Button>
+        <div className="flex items-center gap-2 shrink-0">
+          {onOpenJdMatch && (
+            <Button
+              type="button"
+              variant="outline"
+              size="default"
+              onClick={onOpenJdMatch}
+              className="gap-1.5 font-semibold text-slate-700 dark:text-slate-200 border-slate-300 dark:border-border shadow-xs px-2.5 sm:px-3.5 min-h-[42px] active:scale-[0.98] cursor-pointer"
+            >
+              <Target className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+              <span className="hidden sm:inline">
+                {typeof jdMatchScore === 'number' ? `JD Match (${jdMatchScore}%)` : 'JD Match'}
+              </span>
+            </Button>
+          )}
+          <Button
+            type="button"
+            variant="default"
+            size="default"
+            onClick={onGoToReview}
+            className="bg-emerald-700 hover:bg-emerald-800 text-white gap-1.5 sm:gap-2 font-bold shadow-md shadow-emerald-700/20 px-4 sm:px-5 shrink-0 min-h-[42px] active:scale-[0.98] cursor-pointer"
+          >
+            <Sparkles className="w-4 h-4 text-emerald-200" />
+            <span>Review</span>
+            <ChevronRight className="w-4 h-4" />
+          </Button>
+        </div>
       )}
     </div>
   );

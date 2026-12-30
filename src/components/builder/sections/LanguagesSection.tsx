@@ -47,7 +47,11 @@ export const LanguagesSection: React.FC<LanguagesSectionProps> = ({
       proficiency: 'Native',
     };
     onChange([...data, newLang]);
-    setMobileEditingId(newLang.id);
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+      setMobileEditingId(newLang.id);
+    } else {
+      setExpandedDesktopIds((prev) => new Set(prev).add(newLang.id));
+    }
   };
 
   const updateLanguage = (index: number, updated: Partial<LanguageItem>) => {

@@ -1,5 +1,8 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { ImageResponse } from 'next/og';
 
+export const runtime = 'nodejs';
 export const alt = 'ResumeBabu - 100% Free AI Resume Builder & ATS Resume Checker';
 export const size = {
   width: 1200,
@@ -7,7 +10,19 @@ export const size = {
 };
 export const contentType = 'image/png';
 
+function loadLogoDataUrl(): string | null {
+  try {
+    const logoPath = path.join(process.cwd(), 'public', 'logo.png');
+    const buffer = fs.readFileSync(logoPath);
+    return `data:image/png;base64,${buffer.toString('base64')}`;
+  } catch {
+    return null;
+  }
+}
+
 export default function Image() {
+  const logoSrc = loadLogoDataUrl();
+
   return new ImageResponse(
     (
       <div
@@ -26,26 +41,41 @@ export default function Image() {
           color: '#ffffff',
         }}
       >
-        {/* Brand Header */}
+        {/* Brand Header with Real Logo */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <div
-            style={{
-              width: '48px',
-              height: '48px',
-              borderRadius: '12px',
-              backgroundColor: '#047857',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '24px',
-              fontWeight: 'bold',
-              color: 'white',
-            }}
-          >
-            RB
-          </div>
-          <span style={{ fontSize: '28px', fontWeight: 'bold', letterSpacing: '-0.5px' }}>
-            Resume<span style={{ color: '#10B981' }}>Builder</span>
+          {logoSrc ? (
+            <img
+              src={logoSrc}
+              width={56}
+              height={56}
+              alt="ResumeBabu Logo"
+              style={{
+                width: '56px',
+                height: '56px',
+                borderRadius: '14px',
+                objectFit: 'contain',
+              }}
+            />
+          ) : (
+            <div
+              style={{
+                width: '56px',
+                height: '56px',
+                borderRadius: '14px',
+                backgroundColor: '#047857',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: '24px',
+                fontWeight: 'bold',
+                color: 'white',
+              }}
+            >
+              RB
+            </div>
+          )}
+          <span style={{ fontSize: '32px', fontWeight: 'bold', letterSpacing: '-0.5px' }}>
+            Resume<span style={{ color: '#10B981' }}>Babu</span>
           </span>
           <span
             style={{

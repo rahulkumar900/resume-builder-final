@@ -262,7 +262,7 @@ export const GenericSectionEditor: React.FC<GenericSectionEditorProps> = ({
                   description: html,
                 })
               }
-              placeholder="• Led impactful initiatives and contributed to team goals...&#10;• Streamlined processes and delivered key outcomes..."
+              placeholder="Led impactful initiatives, contributed to team goals, and delivered measurable outcomes..."
               minHeight="100px"
               defaultBulletList={true}
             />

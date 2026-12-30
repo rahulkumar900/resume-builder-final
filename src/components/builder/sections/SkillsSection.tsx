@@ -344,8 +344,8 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
                   className={cn(
                     'text-[10px] px-1.5 py-0.5 rounded-full font-semibold border',
                     enableGrouping
-                      ? 'bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800'
-                      : 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800'
+                      ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
+                      : 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
                   )}
                 >
                   {enableGrouping ? 'Category + Comma Separated' : 'Skill Name & Level'}
@@ -554,7 +554,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
                         >
                           <GripVertical className="w-4 h-4" />
                         </div>
-                        <span className="w-6 h-6 rounded-md bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 flex items-center justify-center font-bold text-xs border border-blue-200/60 dark:border-blue-800">
+                        <span className="w-6 h-6 rounded-md bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-bold text-xs border border-emerald-200/60 dark:border-emerald-800">
                           #{idx + 1}
                         </span>
                         <span className="font-bold text-xs text-slate-700 dark:text-slate-300">
@@ -596,7 +596,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
                         <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                           Level
                         </Label>
-                        <span className="text-xs font-bold text-purple-700 dark:text-purple-300">
+                        <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300">
                           {skill.level} ({currentScore}/5)
                         </span>
                       </div>
@@ -617,9 +617,9 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
                               className={cn(
                                 'py-2 px-1 text-center rounded-lg text-[11px] font-bold transition-all cursor-pointer',
                                 isSelected
-                                  ? 'bg-purple-600 text-white shadow-xs'
+                                  ? 'bg-emerald-600 text-white shadow-xs'
                                   : isFilled
-                                  ? 'bg-purple-100 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300'
+                                  ? 'bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300'
                                   : 'bg-white dark:bg-card text-slate-500 hover:bg-slate-50 dark:hover:bg-muted'
                               )}
                               title={`${lvl.label} (${lvl.score}/5)`}
@@ -648,7 +648,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
           <button
             type="button"
             onClick={addFlatSkill}
-            className="w-full py-3 px-4 rounded-2xl border-2 border-dashed border-slate-200 dark:border-border hover:border-blue-500/60 dark:hover:border-blue-500/60 hover:bg-blue-50/40 dark:hover:bg-blue-950/20 text-slate-700 dark:text-slate-200 hover:text-blue-700 dark:hover:text-blue-400 font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-2xs cursor-pointer"
+            className="w-full py-3 px-4 rounded-2xl border-2 border-dashed border-slate-200 dark:border-border hover:border-emerald-500/60 dark:hover:border-emerald-500/60 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 text-slate-700 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-400 font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-2xs cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Add Another Skill</span>
