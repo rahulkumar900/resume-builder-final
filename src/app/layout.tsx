@@ -2,21 +2,6 @@ import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import {
   Inter,
-  Roboto,
-  Source_Sans_3,
-  Poppins,
-  Montserrat,
-  Lato,
-  Raleway,
-  Rubik,
-  Open_Sans,
-  EB_Garamond,
-  Playfair_Display,
-  Outfit,
-  Plus_Jakarta_Sans,
-  Source_Serif_4,
-  Lora,
-  Merriweather,
   Bricolage_Grotesque,
   Figtree,
   Caveat,
@@ -35,101 +20,6 @@ const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-inter',
-});
-
-const roboto = Roboto({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-roboto',
-});
-
-const sourcesans = Source_Sans_3({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-sourcesans',
-});
-
-const poppins = Poppins({
-  weight: ['300', '400', '500', '600', '700'],
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-poppins',
-});
-
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-montserrat',
-});
-
-const lato = Lato({
-  weight: ['300', '400', '700', '900'],
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-lato',
-});
-
-const raleway = Raleway({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-raleway',
-});
-
-const rubik = Rubik({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-rubik',
-});
-
-const opensans = Open_Sans({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-opensans',
-});
-
-const garamond = EB_Garamond({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-garamond',
-});
-
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-playfair',
-});
-
-const outfit = Outfit({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-outfit',
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-jakarta',
-});
-
-const sourceSerif4 = Source_Serif_4({
-  style: ['normal', 'italic'],
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-source-serif',
-});
-
-const lora = Lora({
-  weight: ['400', '600', '700'],
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-lora',
-});
-
-const merriweather = Merriweather({
-  weight: ['400', '700'],
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-merriweather',
 });
 
 const bricolage = Bricolage_Grotesque({
@@ -158,7 +48,7 @@ export const metadata: Metadata = {
     template: '%s | ResumeBabu',
   },
   description:
-    'Build an ATS-compliant resume tailored to any job. Free with 30 ATS templates, real-time A4 pagination, and instant vector PDF export without paywalls.',
+    'Build an ATS-compliant resume tailored to any job. Free with 26 ATS templates, real-time A4 pagination, and instant vector PDF export without paywalls.',
   applicationName: 'ResumeBabu',
   authors: [{ name: 'ResumeBabu Editorial Team', url: 'https://resumebabu.com/about' }],
   keywords: [
@@ -193,7 +83,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'ResumeBabu - 100% Free AI Resume Builder & ATS Resume Checker',
     description:
-      'Create an ATS-friendly resume tailored to any job description. 30 ATS templates, real-time A4 page-split, vector PDF export without watermark or payment.',
+      'Create an ATS-friendly resume tailored to any job description. 26 ATS templates, real-time A4 page-split, vector PDF export without watermark or payment.',
     url: 'https://resumebabu.com',
     siteName: 'ResumeBabu',
     locale: 'en_US',
@@ -285,7 +175,7 @@ const rootStructuredData = {
         availability: 'https://schema.org/InStock',
       },
       featureList: [
-        '30 ATS-Compliant Resume & CV Templates',
+        '26 ATS-Compliant Resume & CV Templates',
         'Real-Time A4 Multi-Page Split Visualizer (GhostDOM)',
         'Instant ATS Keyword Scoring and Duplicate Detection',
         'Targeted Job Description Tailoring Engine',
@@ -304,15 +194,9 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`h-full antialiased ${inter.variable} ${roboto.variable} ${sourcesans.variable} ${poppins.variable} ${montserrat.variable} ${lato.variable} ${raleway.variable} ${rubik.variable} ${opensans.variable} ${garamond.variable} ${playfair.variable} ${outfit.variable} ${jakarta.variable} ${sourceSerif4.variable} ${lora.variable} ${merriweather.variable} ${bricolage.variable} ${figtree.variable} ${caveat.variable}`}
+      className={`h-full antialiased ${inter.variable} ${bricolage.variable} ${figtree.variable} ${caveat.variable}`}
     >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..800&family=Manrope:wght@200..800&family=Space+Grotesk:wght@400..700&display=swap"
-        />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var m=localStorage.getItem('theme')||localStorage.getItem('shadcn-theme-mode');var p=localStorage.getItem('shadcn-theme-preset')||'emerald';var d=m==='dark'||(m!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}else{document.documentElement.classList.remove('dark');document.documentElement.style.colorScheme='light';}document.documentElement.setAttribute('data-theme',p);}catch(e){}})();`,

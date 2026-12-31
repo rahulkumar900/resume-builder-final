@@ -323,7 +323,19 @@ const UNIFIED_CSS = `
 .rb-page.t-concordance .rb-kp,.rb-page.t-concordance .rb-rfs{padding-left:58px}
 `;
 
+const RESUME_FONTS_HREF =
+  'https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Fraunces:opsz,wght@9..144,300..800&family=Lato:wght@300;400;700;900&family=Lora:wght@400;600;700&family=Manrope:wght@200..800&family=Merriweather:wght@400;700&family=Montserrat:wght@400..700&family=Open+Sans:wght@400..700&family=Outfit:wght@400..700&family=Playfair+Display:wght@400..700&family=Plus+Jakarta+Sans:wght@400..700&family=Poppins:wght@300;400;500;600;700&family=Raleway:wght@400..700&family=Roboto:wght@400;500;700&family=Rubik:wght@400..700&family=Source+Sans+3:wght@400..700&family=Source+Serif+4:ital,wght@0,400..700;1,400..700&family=Space+Grotesk:wght@400..700&display=swap';
+
 export const UnifiedResumeTemplate: React.FC<UnifiedResumeTemplateProps> = ({ data }) => {
+  React.useEffect(() => {
+    if (typeof document === 'undefined' || document.getElementById('rb-resume-fonts')) return;
+    const link = document.createElement('link');
+    link.id = 'rb-resume-fonts';
+    link.rel = 'stylesheet';
+    link.href = RESUME_FONTS_HREF;
+    document.head.appendChild(link);
+  }, []);
+
   const tpl: TemplateId = (data.templateId || 'classic') as TemplateId;
   const isTwoCol = TWO_COL_TEMPLATES.has(tpl);
   const isTopHeader = TOP_HEADER_TEMPLATES.has(tpl);
